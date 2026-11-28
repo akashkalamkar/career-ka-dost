@@ -77,7 +77,7 @@ const ARTICLES = POSTS.map((p) => ({
   title: p.title,
   detail: p.category,
   href: `/blog/${p.slug}`,
-  keywords: `${p.excerpt} ${p.body.map((b) => b.text ?? (b.items || []).join(' ')).join(' ')}`,
+  keywords: `${p.excerpt} ${p.body.map((b) => b.text ?? (b.items || (b.rows || []).flat()).join(' ')).join(' ')}`,
 }))
 
 const DOWNLOADS = RESOURCE_CLASSES.flatMap((c) =>

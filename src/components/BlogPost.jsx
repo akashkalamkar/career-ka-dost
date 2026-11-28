@@ -128,7 +128,7 @@ export function BlogPost({ slug }) {
     <article ref={articleRef} className="py-16 md:py-24">
       <ReadingProgress target={articleRef} />
       <div className={`${container} grid gap-12 lg:grid-cols-12`}>
-        <div className="lg:col-span-8">
+        <div className="min-w-0 lg:col-span-8">
           <a href="/blog" className="inline-flex items-center gap-2 text-sm font-bold text-ink-soft hover:text-ink">
             <ArrowIcon className="h-5 w-5 rotate-180" />
             All articles
@@ -165,6 +165,35 @@ export function BlogPost({ slug }) {
                     </li>
                   ))}
                 </ul>
+              ) : b.type === 'table' ? (
+                <div key={i}>
+                  {b.head.length > 3 ? <p className="mb-2 text-sm text-mute md:hidden">Swipe the table sideways to see all columns.</p> : null}
+                  <div className="overflow-x-auto border border-line bg-white">
+                  <table className={`w-full border-collapse text-left text-base leading-snug ${b.head.length > 3 ? 'min-w-[38rem]' : ''}`}>
+                    {b.caption ? <caption className="caption-top px-4 pt-3 text-left text-sm text-mute">{b.caption}</caption> : null}
+                    <thead>
+                      <tr className="bg-paper-2">
+                        {b.head.map((h) => (
+                          <th key={h} scope="col" className="px-4 py-3 font-display font-extrabold text-ink">
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {b.rows.map((r) => (
+                        <tr key={r.join('|')} className="border-t border-line align-top">
+                          {r.map((c, k) => (
+                            <td key={k} className={`px-4 py-3 ${k === b.strong ? 'font-semibold text-ink' : ''}`}>
+                              <RichText text={c} />
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  </div>
+                </div>
               ) : (
                 <p key={i}>
                   <RichText text={b.text} />

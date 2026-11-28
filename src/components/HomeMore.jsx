@@ -84,6 +84,19 @@ export function HomeMore() {
             </li>
           ))}
         </ul>
+        <p className="mt-6 font-semibold">Comparing colleges in Nagpur?</p>
+        <ul className="mt-3 flex flex-wrap gap-3">
+          {[
+            ['/blog/medical-colleges-in-nagpur-mbbs-bds-bams', 'Medical colleges in Nagpur (MBBS, BDS, BAMS)'],
+            ['/blog/engineering-colleges-in-nagpur-admission', 'Engineering colleges in Nagpur'],
+          ].map(([href, label]) => (
+            <li key={href}>
+              <a href={href} className="inline-block border border-ink/20 bg-white px-4 py-2 text-sm font-semibold transition hover:-translate-y-0.5 hover:border-brand-deep hover:bg-brand">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
 
         <h2 className="mt-12 font-display text-2xl font-extrabold">Our services</h2>
         <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
