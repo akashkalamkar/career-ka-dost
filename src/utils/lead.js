@@ -8,9 +8,9 @@ export const EMPTY_LEAD = {
   concern: '',
 }
 
-export function buildLeadMessage(siteName, values) {
+export function buildLeadMessage(siteName, values, service = '') {
   return [
-    `Hi ${siteName}, I'd like to book a counselling session.`,
+    service ? `Hi ${siteName}, I'd like to book: ${service}.` : `Hi ${siteName}, I'd like to book a counselling session.`,
     `Student name: ${values.studentName}`,
     `Phone: ${values.phone}`,
     `Email: ${values.email}`,

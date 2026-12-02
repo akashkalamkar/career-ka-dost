@@ -61,6 +61,11 @@ export const PAGES = {
     fullTitle: 'Book a Career Counsellor – Nagpur & Online | Career Ka Dost',
     description: 'Book career counselling with Career Ka Dost: Buty Chambers, Sitabuldi, Nagpur (Mon-Sat, 10 am-6 pm) or online across India. Call, WhatsApp or send the form.',
   },
+  '/book-counselling': {
+    title: 'Book a session',
+    fullTitle: 'Book a Counselling Session | Career Ka Dost, Nagpur',
+    description: 'Book a one-to-one career counselling session with Career Ka Dost: fill a short form and we reply on WhatsApp. Sitabuldi, Nagpur office or online. Rated 4.9 on Google.',
+  },
   '/stream-quiz': {
     title: 'Stream quiz',
     fullTitle: 'Which Stream After 10th? Free Quiz | Career Ka Dost',

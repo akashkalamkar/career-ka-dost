@@ -11,6 +11,7 @@ import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { HomeMore } from './components/HomeMore'
 import { LeadForm } from './components/LeadForm'
+import { BookCounselling } from './components/BookCounselling'
 import { LeadGateModal } from './components/LeadGateModal'
 import { LegalPage } from './components/LegalPage'
 import { Pricing } from './components/Pricing'
@@ -88,6 +89,7 @@ const ROUTES = {
       <MoreInfo page="/contact" />
     </>
   ),
+  '/book-counselling': () => <BookCounselling />,
   '/sitemap': () => <SitemapPage />,
   '/refund-policy': () => <LegalPage doc={REFUND_POLICY} current="/refund-policy" />,
   '/terms': () => <LegalPage doc={TERMS} current="/terms" />,

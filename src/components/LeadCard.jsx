@@ -12,9 +12,12 @@ import { CapIcon, LockIcon } from './icons'
  * THE booking form. The same component is used for the pop-up and for the Contact page,
  * so both always look and behave exactly the same.
  *
- * @param {{ source: 'lead-form' | 'lead-modal', idPrefix: string, onSubmitted?: () => void, onClose?: () => void, titleId?: string }} props
+ * `source` is what the "Source" column of the leads sheet shows ('lead-modal' = Welcome pop-up, 'lead-form' = Contact
+ * page form; any other text is shown as it is). `service` (optional) is the service chosen on the Pricing page.
+ *
+ * @param {{ source: string, idPrefix: string, service?: string, onSubmitted?: () => void, onClose?: () => void, titleId?: string }} props
  */
-export function LeadCard({ source, idPrefix, onSubmitted, onClose, titleId }) {
+export function LeadCard({ source, idPrefix, service = '', onSubmitted, onClose, titleId }) {
   const [values, setValues] = useState(EMPTY_LEAD)
   const [submitted, setSubmitted] = useState(false)
 
@@ -28,7 +31,7 @@ export function LeadCard({ source, idPrefix, onSubmitted, onClose, titleId }) {
     setSubmitted(true)
     submitLead({ source, ...values })
     trackEvent('generate_lead', { form: source })
-    openWhatsApp({ phoneE164: SITE.whatsappE164, message: buildLeadMessage(SITE.name, values) })
+    openWhatsApp({ phoneE164: SITE.whatsappE164, message: buildLeadMessage(SITE.name, values, service) })
     onSubmitted?.()
   }
 
@@ -75,9 +78,15 @@ export function LeadCard({ source, idPrefix, onSubmitted, onClose, titleId }) {
           <p id={titleId} className="font-display text-xl font-extrabold leading-tight md:text-2xl">
             Book counselling
           </p>
-          <p className="mt-0.5 text-sm leading-snug text-ink-soft">
-            Career guidance for every student: Class 9 to 12, engineering, medical, Law, BBA, MBA, B.Sc, BCA and more.
-          </p>
+          {service ? (
+            <p className="mt-0.5 text-sm leading-snug text-ink-soft">
+              You are booking: <strong className="text-ink">{service}</strong>
+            </p>
+          ) : (
+            <p className="mt-0.5 text-sm leading-snug text-ink-soft">
+              Career guidance for every student: Class 9 to 12, engineering, medical, Law, BBA, MBA, B.Sc, BCA and more.
+            </p>
+          )}
         </div>
       </div>
       <div className="grid gap-6 p-6 md:p-10">

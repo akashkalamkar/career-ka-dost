@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { OPEN_LEAD_EVENT } from '../utils/leadForm'
+import { BOOK_PATH, OPEN_LEAD_EVENT } from '../utils/leadForm'
 import { LeadCard } from './LeadCard'
 
 const STORAGE_KEY = 'ckd_lead_gate_done'
@@ -32,6 +32,7 @@ export function LeadGateModal() {
   // against a site on phones). It opens by itself after 10 seconds, once per visit; never on the staff portal.
   const [open, setOpen] = useState(false)
   const [session, setSession] = useState(0)
+  const [service, setService] = useState('')
 
   const dismiss = useCallback(() => {
     persistDismissed()
@@ -39,15 +40,21 @@ export function LeadGateModal() {
   }, [])
 
   useEffect(() => {
-    if (readDismissed() || window.location.pathname.startsWith('/admin')) return
+    // Not on the staff portal, and not on the booking page (it already shows the same form).
+    const skip = () => window.location.pathname.startsWith('/admin') || window.location.pathname.replace(/\/+$/, '') === BOOK_PATH
+    if (readDismissed() || skip()) return
     const timer = window.setTimeout(() => {
-      if (!readDismissed() && !window.location.pathname.startsWith('/admin')) setOpen(true)
+      if (!readDismissed() && !skip()) {
+        setService('')
+        setOpen(true)
+      }
     }, 10000)
     return () => window.clearTimeout(timer)
   }, [])
 
   useEffect(() => {
-    function onOpen() {
+    function onOpen(e) {
+      setService(e.detail?.service || '')
       setSession((n) => n + 1)
       setOpen(true)
     }
@@ -95,7 +102,15 @@ export function LeadGateModal() {
             <path d="M18 6 6 18M6 6l12 12" strokeLinecap="round" />
           </svg>
         </button>
-        <LeadCard key={session} source="lead-modal" idPrefix="gate-" titleId={titleId} onSubmitted={persistDismissed} onClose={dismiss} />
+        <LeadCard
+          key={session}
+          source={service ? `Pricing page: ${service}` : 'lead-modal'}
+          service={service}
+          idPrefix="gate-"
+          titleId={titleId}
+          onSubmitted={persistDismissed}
+          onClose={dismiss}
+        />
       </div>
     </div>,
     document.body,

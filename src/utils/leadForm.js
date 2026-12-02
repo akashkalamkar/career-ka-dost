@@ -3,19 +3,27 @@ import { trackEvent } from './analytics'
 /** Name of the browser event that asks the booking pop-up to open. */
 export const OPEN_LEAD_EVENT = 'ckd:open-lead'
 
-export function openLeadForm() {
-  window.dispatchEvent(new CustomEvent(OPEN_LEAD_EVENT))
+/** The booking landing page: the same form as the pop-up, on its own page (also the address for Google and Meta ads). */
+export const BOOK_PATH = '/book-counselling'
+
+/** Opens the booking pop-up. `service` (optional) is the service the visitor chose, e.g. on the Pricing page. */
+export function openLeadForm({ service = '' } = {}) {
+  window.dispatchEvent(new CustomEvent(OPEN_LEAD_EVENT, { detail: { service } }))
 }
 
 /**
- * Spread onto a "Book counselling" link: it opens the same booking form as a pop-up.
- * The href still goes to the Contact page if scripts are blocked or the link is opened in a new tab.
+ * Spread onto a "Book counselling" link: it opens the booking page (/book-counselling).
+ * On that page itself, it jumps to the first field of the form instead.
  */
 export const bookProps = {
-  href: '/contact',
+  href: BOOK_PATH,
   onClick: (e) => {
-    e.preventDefault()
     trackEvent('book_counselling_click')
-    openLeadForm()
+    if (window.location.pathname.replace(/\/+$/, '') === BOOK_PATH) {
+      e.preventDefault()
+      const first = document.getElementById('book-studentName')
+      first?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      first?.focus({ preventScroll: true })
+    }
   },
 }

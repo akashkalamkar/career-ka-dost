@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
 import { Brand } from './Brand'
 import { btnPrimary, container } from '../config/ui'
-import { bookProps, openLeadForm } from '../utils/leadForm'
+import { bookProps } from '../utils/leadForm'
 import { DailyNotice } from './DailyNotice'
 import { SearchPanel } from './SiteSearch'
 import { LockIcon, SearchIcon } from './icons'
@@ -98,16 +98,16 @@ export function Header({ path = '/' }) {
                 {item.icon ? <item.icon className="h-6 w-6" /> : item.label}
               </a>
             ))}
-            <button
-              type="button"
+            <a
+              {...bookProps}
               className={`${btnPrimary} my-4 w-full`}
-              onClick={() => {
+              onClick={(e) => {
                 setOpen(false)
-                openLeadForm()
+                bookProps.onClick(e)
               }}
             >
               Book counselling
-            </button>
+            </a>
           </div>
         </nav>
       ) : null}
