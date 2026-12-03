@@ -84,8 +84,8 @@ export const TERMS = {
 
 export const PRIVACY = {
   title: 'Privacy Policy',
-  /** Changed 1 Nov 2026 (Google Analytics added); the other pages keep LEGAL_UPDATED. */
-  updated: '1 November 2026',
+  /** Changed 1 Nov 2026 (Google Analytics added) and 3 Dec 2026 (Meta Pixel added); the other pages keep LEGAL_UPDATED. */
+  updated: '3 December 2026',
   intro: 'We respect your privacy. This page explains what information we collect through this website and how we use it.',
   sections: [
     {
@@ -106,13 +106,14 @@ export const PRIVACY = {
     },
     {
       h: 'Third parties',
-      p: ['This website uses Google (for example Google Maps and Google Sheets) and WhatsApp. Their own privacy policies apply to how they handle data.'],
+      p: ['This website uses Google (for example Google Maps and Google Sheets), Meta (Facebook and Instagram) and WhatsApp. Their own privacy policies apply to how they handle data.'],
     },
     {
       h: 'Cookies and browser storage',
       p: [
-        'We do not use advertising cookies. Your browser remembers for the current visit that you have closed the booking pop-up, so it does not appear again.',
+        'Your browser remembers for the current visit that you have closed the booking pop-up, so it does not appear again.',
         'We use Google Analytics to understand how visitors use this website (for example which pages are viewed). It collects anonymous usage information through cookies; we do not use it to identify you.',
+        'We use the Meta Pixel to measure our Facebook and Instagram ads and to show our ads to people who have visited this website. It uses cookies and records which pages are viewed and when the booking form is sent. When you send the form, Meta may receive a scrambled (hashed) form of the phone number or email you entered, to match the visit to a Facebook or Instagram account. You can control the ads you see in your Facebook or Instagram ad settings.',
       ],
     },
     {

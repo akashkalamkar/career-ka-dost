@@ -46,6 +46,12 @@ export const SITE = {
    */
   gaMeasurementId: 'G-KDN0CHHWSW',
   /**
+   * Meta (Facebook / Instagram) Pixel ID, also called "Dataset ID" (Meta Events Manager > Data sources >
+   * Settings). Sends PageView on every page, Lead when the booking form is sent and Contact on WhatsApp /
+   * Call taps, for Meta ads. Empty = nothing from Meta is loaded. The staff portal is never tracked.
+   */
+  metaPixelId: '1670965731495096',
+  /**
    * The "Ask for reviews" link from the Google Business Profile (looks like https://g.page/r/.../review).
    * Empty = the "Review us on Google" buttons are hidden.
    */
