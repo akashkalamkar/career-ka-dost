@@ -83,7 +83,7 @@ export const STATS = [
   { value: '20,000+', label: 'Students counselled across India', icon: 'users' },
   { value: '5,000+', label: 'Youth trained in soft skills and placement readiness', icon: 'board' },
   { value: '4.9', label: 'Google rating', icon: 'star' },
-  { value: 'DMIT + AI', label: 'Scientific, assessment-based guidance', icon: 'chip' },
+  { value: 'DMIT + AI', label: 'Assessment reports, explained by a counsellor', icon: 'chip' },
 ]
 
 

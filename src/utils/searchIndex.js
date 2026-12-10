@@ -38,7 +38,7 @@ const SECTIONS = [
   { title: 'Our Vision', href: '/about', anchor: 'about', keywords: 'vision goal trusted career guidance partner' },
   { title: 'Our Mission', href: '/about', anchor: 'about', keywords: 'mission clarity confidence correct direction aptitude interests' },
   { title: 'Meet the founder: Bharat Rai', href: '/about', anchor: 'founder', keywords: 'founder bharat rai engineer mba symbiosis counsellor awards manthan oxford speakers niwcyd iim nagpur mced' },
-  { title: 'Why choose Career Ka Dost', href: '/about', anchor: 'why-us', keywords: 'why choose us trust friends personalised scientific ai dmit nema google rating' },
+  { title: 'Why choose Career Ka Dost', href: '/about', anchor: 'why-us', keywords: 'why choose us trust friends personalised assessments ai dmit nema google rating' },
   { title: 'How it works: four steps', href: '/about', anchor: 'how-it-works', keywords: 'how it works process steps get in touch share profile plan choose' },
   { title: 'Psychometric Aptitude Test', href: '/career-test', anchor: 'career-test', keywords: 'psychometric aptitude test career test online start take strengths abilities' },
   { title: 'Career Interest Inventory', href: '/career-test', anchor: 'career-test', keywords: 'career interest inventory test online start take interests' },

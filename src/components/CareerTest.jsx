@@ -9,7 +9,7 @@ import { Tilt } from './Tilt'
 
 const steps = [
   { icon: ClipboardIcon, t: 'Take the test', d: 'Choose a test with the button below, or scan the QR code in our brochure.' },
-  { icon: ChipIcon, t: 'Get your insights', d: 'DMIT and NEMA AI assessments highlight your strengths, interests and learning style.' },
+  { icon: ChipIcon, t: 'Get your insights', d: 'Your test results give a starting point for a conversation about your strengths and interests.' },
   { icon: UsersIcon, t: 'Talk it through', d: 'Discuss the results with a counsellor, with your parents if you like, and turn them into a plan.' },
 ]
 

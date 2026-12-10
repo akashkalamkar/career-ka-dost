@@ -5,7 +5,7 @@ import { Tilt } from './Tilt'
 const reasons = [
   { title: 'We treat students like friends', desc: 'We listen, understand and guide like a true friend who cares.' },
   { title: 'Personalised guidance', desc: 'Tailored advice based on your aptitude, interests, personality and goals.' },
-  { title: 'Scientific and AI-based assessments', desc: 'DMIT and NEMA AI assessments for accurate career insights.' },
+  { title: 'Assessments as a starting point', desc: 'DMIT and NEMA AI reports start the conversation. Your interests, marks and goals decide the plan.' },
   { title: 'Beyond JEE and NEET', desc: 'Explore many career options beyond the conventional choices.' },
   { title: 'For students and parents', desc: 'We guide both students and parents at every step.' },
   { title: 'Rated 4.9 on Google', desc: 'Trusted by the families we have guided across India.' },
@@ -18,7 +18,7 @@ export function WhyChooseUs() {
         <SectionHeading
           eyebrow="Why Career Ka Dost"
           title="Guidance you can trust, because this decision shapes decades."
-          subtitle="We combine proven assessments with a personal approach, so no career decision is made in confusion or under pressure."
+          subtitle="We combine assessments with a personal approach, so no career decision is made in confusion or under pressure."
         />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {reasons.map((r, i) => (

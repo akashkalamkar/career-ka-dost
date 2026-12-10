@@ -35,7 +35,7 @@ export const FAQS = [
   {
     category: 'Services',
     q: 'What is a DMIT report and how do you use it?',
-    a: 'DMIT is an assessment used to understand a student’s strengths and learning style. We combine DMIT and NEMA AI assessments with a conversation about interests, marks and goals. It is one input into the decision, never the only one.',
+    a: 'DMIT (Dermatoglyphics Multiple Intelligence Test) produces a report on learning style and strengths from a student’s fingerprint patterns. Independent, peer-reviewed research has not established that fingerprints predict talent or success, so we use the report as one conversation starter, together with NEMA AI assessments and a discussion of interests, marks and goals. It is one input into the decision, never the only one.',
   },
   {
     category: 'Services',

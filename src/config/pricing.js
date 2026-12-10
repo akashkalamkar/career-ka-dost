@@ -26,9 +26,9 @@ export const PRICING_CATEGORIES = [
       {
         name: 'DMIT',
         note: '(Test & Report Counselling)',
-        for: 'Students who want a scientific starting point',
-        text: 'Expert counselling based on your DMIT report, to align your career with your innate potential.',
-        includes: ['DMIT assessment report', 'Expert counselling on the report', 'Career aligned to your potential'],
+        for: 'Students and parents who want a structured starting point for a conversation',
+        text: 'A DMIT report explained by a counsellor, as one starting point for a conversation about strengths, interests and options.',
+        includes: ['DMIT assessment report', 'Expert counselling on the report', 'Next steps based on interests, marks and goals'],
         originalPrice: '₹4,000',
         price: '₹2,000',
         unit: 'per student',
