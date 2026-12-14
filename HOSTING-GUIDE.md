@@ -37,7 +37,7 @@ CKD Website/
 ### Inside `1-WEBSITE-TO-HOST/` (what must stay together)
 ```
 index.html                the page; must be at the TOP of the hosted folder
-favicon.png, favicon.svg, icons.svg
+favicon.png, apple-touch-icon.png, icons.svg
 assets/index-*.js, index-*.css   the app code and styling (file names change with every build)
 images/                   logo.png, logo-mark.png, founder.png
   achievers/              6 student photos (Results page)

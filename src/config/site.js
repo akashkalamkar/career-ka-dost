@@ -6,7 +6,7 @@ export const SITE = {
   /** Small, light copy of the logo mark for the header and footer (the full one above is used on bills). */
   logoSmallUrl: '/images/logo-mark-small.webp',
   tagline: 'Ask before you decide',
-  phoneDisplay: '+91 9503821010',
+  phoneDisplay: '+91 95038 21010',
   phoneDisplay2: '+91 9272397879',
   /** Website display of the two numbers (spaced like the Google profile). Bills and invoices keep using phoneDisplay above. */
   phonePretty: '+91 95038 21010',
@@ -21,15 +21,16 @@ export const SITE = {
   email: 'careerkadost@gmail.com',
   websiteDisplay: 'www.careerkadost.com',
   instagramUrl: 'https://www.instagram.com/careerkadost',
+  facebookUrl: 'https://www.facebook.com/careerkadost',
   /** Confirmed by the owner (29 Oct 2026) to open the Career Ka Dost channel. */
-  youtubeUrl: 'https://www.youtube.com/@CareerKaDost',
+  youtubeUrl: 'https://www.youtube.com/@careerkadost',
   /** Add your LinkedIn page URL here and a LinkedIn icon appears in the footer and Contact page. */
   linkedinUrl: 'https://www.linkedin.com/company/careerkadost',
   /** The "Scan for psychometric test" QR code in the brochure points here. */
   addressLine:
     '2nd Floor, Buty Chambers, Opposite Fortune Mall, Sitabuldi, Nagpur, Maharashtra 440012',
   /** Google Maps (short link) */
-  mapsUrl: 'https://maps.app.goo.gl/FohdQ5gyy5rdRBw48',
+  mapsUrl: 'https://maps.app.goo.gl/nU8SxFTfxJun2gm49',
   /** Interactive embed (no API key). Update the `q=` text if the office moves. */
   mapEmbedUrl:
     'https://www.google.com/maps?q=Buty+Chambers%2C+opposite+Fortune+Mall%2C+Sitabuldi%2C+Nagpur%2C+Maharashtra+440012&z=16&output=embed',

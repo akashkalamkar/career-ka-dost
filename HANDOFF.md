@@ -14,7 +14,7 @@ Written 21 Oct 2026. Read this first, then continue the work. Everything below i
 
 - **Client:** Kalpak Dorlikar works for **Career Ka Dost**, a career-counselling company in **Nagpur, India**. Founder / owner: **Bharat Rai**.
 - **Project:** a marketing website (React) plus a staff attendance and leave portal (hidden behind a lock icon in the header, backed by Google Apps Script and a Google Sheet).
-- **Contacts on the site:** phone +91 9503821010 and +91 9272397879, email careerkadost@gmail.com, Instagram `careerkadost`, YouTube `@CareerKaDost`. All in `src/config/site.js`.
+- **Contacts on the site:** see "Master business details (NAP)" in the 14 Dec 2026 section at the end of this file. All in `src/config/site.js` and the business schema in `index.html`.
 - **Working style of the user:** short, often typo-filled messages (capital letters when excited). Wants direct copy-paste instructions, no VS Code, plain-English answers, and wants things shown on localhost first. Said clearly: do not add employees on their behalf, Bharat Rai will add them himself.
 
 ## 2. Tech stack
@@ -461,3 +461,23 @@ This is NOT what the original packaging recipe (section 11) assumed - it predate
 - /faq DMIT answer now gives the full form and the same research sentence as the DMIT page FAQ. searchIndex keyword "scientific" -> "assessments".
 - Do not bring back "scientific", "accurate", "proven" or "innate potential" for DMIT. Unused leftovers src/i18n/hi.js and mr.js still contain the old text (nothing imports them).
 - Checked: no "scientific" left in the built pages except the FAQ question "Is the DMIT test scientific?". Lint clean, portal tests 333/333, build 55 pages, phone screenshots of home, about, pricing OK.
+
+## 14 Dec 2026: NAP consistency (same business details on website, Google, Facebook, Instagram, YouTube)
+**Master business details (NAP) - use EXACTLY these everywhere; owner decisions 14 Dec 2026:**
+- Name: Career Ka Dost (long form, also the locked Google profile name: Career Ka Dost | Career Counselling). Tagline: Ask before you decide.
+- Address: 2nd Floor, Buty Chambers, Opposite Fortune Mall, Sitabuldi, Nagpur, Maharashtra 440012 (do NOT add ", India" on the site; schema has addressCountry IN).
+- Phone: +91 95038 21010 (links tel:+919503821010; schema telephone +919503821010). Alternate +91 92723 97879: keep, ONLY as "Alternate number", never as the main number. On the Google profile the primary number must be +91 95038 21010.
+- WhatsApp https://wa.me/919503821010 · Email careerkadost@gmail.com · Website https://www.careerkadost.com
+- Google Maps: https://maps.app.goo.gl/nU8SxFTfxJun2gm49 (the older links FohdQ5gyy5rdRBw48 and CfPyMR75UqJGrcSw5 open the same place but are no longer used). Pin: 21.1413256, 79.0815155.
+- Instagram https://www.instagram.com/careerkadost (no trailing slash) · Facebook https://www.facebook.com/careerkadost · YouTube https://www.youtube.com/@careerkadost (lowercase) · LinkedIn https://www.linkedin.com/company/careerkadost (ours, keep).
+- Hours: Monday to Saturday, 10 am to 6 pm; closed Sunday. Languages: English, Hindi, Marathi. Service area: Nagpur office + online across India.
+- Claims: keep the wording "20,000+ students counselled across India" and "5,000+ youth trained in soft skills and placement readiness". Review count in site.js (googleReviewCount, now 141) is updated by hand; the owner will send the current number.
+
+**What changed (commits 31b15dd and 023ba17):**
+- site.js: phoneDisplay "+91 95038 21010" (was "+91 9503821010"; legal pages, bills); new facebookUrl; youtubeUrl lowercase; mapsUrl -> nU8SxFTfxJun2gm49.
+- index.html business schema: hasMap and sameAs use the new Maps link; Facebook added to sameAs; YouTube lowercase; new "geo" GeoCoordinates 21.1413256 / 79.0815155. New <link rel="apple-touch-icon"> to public/apple-touch-icon.png (180x180, logo mark on white).
+- Facebook icon (FacebookIcon in icons.jsx, Facebook blue tile) in SocialLinks.jsx, so it shows in the footer and on Contact.
+- Deleted public/favicon.svg (unused Vite default). The owner must delete it by hand in the GitHub Desktop folder (copying a zip never deletes files).
+- MHT CET checklist PDF (public/resources/mht-cet/...pdf): the footer link text and clickable link on all 3 pages now use nU8SxFTfxJun2gm49 (edited with pypdf; text otherwise identical, only the link strip changed when rendered). The PDF footer still says "2nd floor ... opposite Fortune Mall" and "Or call us at 9503821010" - remaking the PDF would be needed to match the master list exactly; owner not asked yet.
+- Checked: 153 JSON-LD blocks parse; no old Maps link, "@CareerKaDost" or favicon.svg in the build; Facebook icon on Contact + footer (phone and laptop), privacy page shows +91 95038 21010, tel links unchanged. Lint clean, portal tests 333/333, build 55 pages. Facebook/YouTube/Maps links not opened from here (blocked) - owner to tap each once.
+- Audit notes still open (not done, owner did not ask): no twitter:title/description/image (falls back to Open Graph); sitemap has lastmod only for blog posts; meta keywords tag is harmless (Google ignores it). Never add aggregateRating (self-written ratings) to the schema.

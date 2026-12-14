@@ -1,6 +1,6 @@
 import { SITE } from '../config/site'
 import { mailtoUrl, onEmailClick } from '../utils/email'
-import { GmailIcon, InstagramIcon, LinkedInIcon, PhoneIcon, WhatsAppIcon, YouTubeIcon } from './icons'
+import { FacebookIcon, GmailIcon, InstagramIcon, LinkedInIcon, PhoneIcon, WhatsAppIcon, YouTubeIcon } from './icons'
 
 const INSTAGRAM_GRADIENT = 'radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%)'
 
@@ -13,6 +13,7 @@ function socialLinks() {
     { label: 'WhatsApp', href: `https://wa.me/${SITE.whatsappE164}`, icon: WhatsAppIcon, external: true, tile: 'bg-[#25d366] text-white' },
     { label: 'Call us', href: `tel:${SITE.phoneTel}`, icon: PhoneIcon, tile: 'bg-[#1b9e57] text-white' },
     { label: 'Instagram', href: SITE.instagramUrl, icon: InstagramIcon, external: true, tile: 'text-white', style: { background: INSTAGRAM_GRADIENT } },
+    { label: 'Facebook', href: SITE.facebookUrl, icon: FacebookIcon, external: true, tile: 'bg-[#1877f2] text-white' },
     { label: 'YouTube', href: SITE.youtubeUrl, icon: YouTubeIcon, external: true, tile: 'bg-[#ff0000] text-white' },
     { label: 'LinkedIn', href: SITE.linkedinUrl, icon: LinkedInIcon, external: true, tile: 'bg-[#0a66c2] text-white' },
     { label: 'Email', href: mailtoUrl(), icon: GmailIcon, onClick: onEmailClick, tile: 'border border-line bg-white', big: true },
