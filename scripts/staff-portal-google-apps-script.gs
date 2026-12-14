@@ -33,7 +33,7 @@
  *   - 5 wrong passwords lock that username for 15 minutes.
  */
 
-const SCRIPT_VERSION = 'portal-v17'
+const SCRIPT_VERSION = 'portal-v18'
 const TZ = 'Asia/Kolkata'
 const LATE_FROM_MINUTES = 10 * 60 + 10 // 10:10 AM
 const SESSION_HOURS = 12
@@ -1634,10 +1634,11 @@ function removeHoliday(user, req) {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Daily backup (30 Oct 2026, owner's request): a full copy of this whole Google Sheet (every tab) is saved
-// into the owner's Google Drive EVERY NIGHT, under "Career Ka Dost - Staff Portal Backups", in one
-// sub-folder per month (e.g. "2026-10"). No backup is ever deleted. Turn it on once by running
-// installBackupTrigger from the Apps Script editor (Google will ask permission to use Drive).
+// Monthly backup (portal-v18, 14 Dec 2026, owner's request; it was daily from 30 Oct 2026): a full copy of
+// this whole Google Sheet (every tab) is saved into the owner's Google Drive ONCE A MONTH, on the 1st at
+// about 1 AM (so it holds everything up to the end of the month before), under "Career Ka Dost - Staff
+// Portal Backups", in one sub-folder per month (e.g. "2026-12"). No backup is ever deleted. Turn it on (or
+// switch an old daily backup to monthly) by running installBackupTrigger once from the Apps Script editor.
 // ---------------------------------------------------------------------------------------------
 
 const BACKUP_FOLDER = 'Career Ka Dost - Staff Portal Backups'
@@ -1647,7 +1648,7 @@ function folderIn_(parent, name) {
   return found.hasNext() ? found.next() : parent.createFolder(name)
 }
 
-/** Makes one backup copy now. Also what the nightly trigger runs. Safe to run by hand any time. */
+/** Makes one backup copy now. Also what the monthly trigger runs. Safe to run by hand any time. */
 function backupNow() {
   const ss = SpreadsheetApp.getActiveSpreadsheet()
   const now = new Date()
@@ -1659,14 +1660,14 @@ function backupNow() {
   return name
 }
 
-/** Run this ONCE from the Apps Script editor to turn the daily backup on. Safe to re-run. */
+/** Run this ONCE from the Apps Script editor to turn the monthly backup on. It also removes the old daily one. Safe to re-run. */
 function installBackupTrigger() {
   ScriptApp.getProjectTriggers().forEach(function (t) {
     if (t.getHandlerFunction() === 'backupNow') ScriptApp.deleteTrigger(t)
   })
-  ScriptApp.newTrigger('backupNow').timeBased().everyDays(1).atHour(23).create()
+  ScriptApp.newTrigger('backupNow').timeBased().onMonthDay(1).atHour(1).create()
   backupNow()
-  Logger.log('Daily backup turned on: every night at about 11 PM, into Google Drive > ' + BACKUP_FOLDER + ' (one folder per month, nothing is ever deleted). A first copy was made just now.')
+  Logger.log('Monthly backup turned on: on the 1st of every month at about 1 AM, into Google Drive > ' + BACKUP_FOLDER + ' (one folder per month, nothing is ever deleted). The daily backup is off. A first copy was made just now.')
 }
 
 // ---------------------------------------------------------------------------------------------

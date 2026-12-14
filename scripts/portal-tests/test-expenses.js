@@ -164,7 +164,7 @@ const evalGs = (code) => fetch(B + '/__eval?code=' + encodeURIComponent(code)).t
   r = await post({ action: 'addHoliday', token: o, date: '2026-11-09', name: 'Diwali' })
   t('a removed holiday can be added again', r.ok && r.custom.length === 1, r)
 
-  // ---------------- backup (daily, nothing ever deleted, one sub-folder per month) ----------------
+  // ---------------- backup (monthly since portal-v18, nothing ever deleted, one sub-folder per month) ----------------
   await clock('2026-11-10T23:00:00')
   await evalGs('backupNow()')
   let d = await driveDump()
@@ -173,19 +173,21 @@ const evalGs = (code) => fetch(B + '/__eval?code=' + encodeURIComponent(code)).t
   const nov = main && main.folders.find((f) => f.name === '2026-11')
   t("the backup goes into that month's sub-folder", nov && nov.files.length === 1 && /2026-11-10 23-00/.test(nov.files[0].name), main)
   t('the backup is a copy of the whole sheet, every tab', nov && ['Staff', 'Attendance', 'Expenses', 'Holidays'].every((tab) => nov.files[0].tabs.includes(tab)), nov && nov.files)
+  // An old daily trigger (portal-v15 to v17) is replaced, not kept next to the monthly one.
+  await evalGs("ScriptApp.newTrigger('backupNow').timeBased().everyDays(1).atHour(23).create()")
   await evalGs('installBackupTrigger()')
   await evalGs('installBackupTrigger()')
   d = await driveDump()
-  t('installing the backup twice still leaves exactly one trigger', d.triggers.filter((x) => x.fn === 'backupNow').length === 1, d.triggers)
-  t('the backup runs every day, at night', d.triggers[0].everyDays === 1 && d.triggers[0].hour === 23, d.triggers)
-  for (let day = 11; day <= 30; day++) { await clock('2026-11-' + day + 'T23:00:00'); await evalGs('backupNow()') }
-  await clock('2026-12-01T23:00:00'); await evalGs('backupNow()')
+  t('installing the backup twice still leaves exactly one trigger (the old daily one is gone)', d.triggers.filter((x) => x.fn === 'backupNow').length === 1, d.triggers)
+  const bt = d.triggers.find((x) => x.fn === 'backupNow')
+  t('the backup runs once a month, on the 1st at about 1 AM (not every day)', bt.monthDay === 1 && bt.hour === 1 && !bt.everyDays, d.triggers)
+  for (const when of ['2026-12-01T01:00:00', '2027-01-01T01:00:00']) { await clock(when); await evalGs('backupNow()') }
   d = await driveDump()
   const months = d.folders[0].folders
-  t('the main folder is reused and each month gets one sub-folder', d.folders.length === 1 && months.map((f) => f.name).join() === '2026-11,2026-12', months.map((f) => f.name))
+  t('the main folder is reused and each month gets one sub-folder', d.folders.length === 1 && months.map((f) => f.name).join() === '2026-11,2026-12,2027-01', months.map((f) => f.name))
   const all = months.flatMap((f) => f.files)
-  t('no backup is ever deleted (all 24 copies kept)', all.length === 24 && all.every((x) => !x.trashed), all.length)
-  t('December starts its own folder', months[1].files.length === 1 && /2026-12-01/.test(months[1].files[0].name), months[1])
+  t('no backup is ever deleted (all copies kept)', all.length === 5 && all.every((x) => !x.trashed), all.length)
+  t('the 1 December backup has its own folder', months[1].files.length === 1 && /2026-12-01 01-00/.test(months[1].files[0].name), months[1])
 
   console.log(`\n${pass} passed, ${bad} failed`)
   process.exit(bad ? 1 : 0)
