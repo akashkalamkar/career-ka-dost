@@ -65,7 +65,7 @@ export const SITE = {
 export const FOUNDER = {
   name: 'Bharat Rai',
   role: 'Founder, Career Ka Dost',
-  photo: '/images/founder.webp',
+  photo: '/images/founder-hd.webp',
   summary: 'Engineer & MBA (Symbiosis, Pune) · Certified Career Counsellor · Corporate Trainer · Public Speaker',
   highlights: [
     'Career guidance and NEET/JEE counselling expert',
