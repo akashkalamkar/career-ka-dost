@@ -33,7 +33,7 @@
  *   - 5 wrong passwords lock that username for 15 minutes.
  */
 
-const SCRIPT_VERSION = 'portal-v18'
+const SCRIPT_VERSION = 'portal-v19'
 const TZ = 'Asia/Kolkata'
 const LATE_FROM_MINUTES = 10 * 60 + 10 // 10:10 AM
 const SESSION_HOURS = 12
@@ -1668,6 +1668,77 @@ function installBackupTrigger() {
   ScriptApp.newTrigger('backupNow').timeBased().onMonthDay(1).atHour(1).create()
   backupNow()
   Logger.log('Monthly backup turned on: on the 1st of every month at about 1 AM, into Google Drive > ' + BACKUP_FOLDER + ' (one folder per month, nothing is ever deleted). The daily backup is off. A first copy was made just now.')
+}
+
+// ---------------------------------------------------------------------------------------------
+// Fresh start (portal-v19, owner's request of 21 Dec 2026: "new employees, new bills - delete all previous
+// records"). A ONE-TIME clean-up, run by hand from the Apps Script editor (choose startFresh, click Run):
+//   1. First a full copy of the whole Sheet is saved to Google Drive > "Career Ka Dost - Staff Portal
+//      Backups" (same as backupNow). If that copy fails, nothing is cleared.
+//   2. Every row under the headings is removed from Attendance, Leaves, DailyReports, Invoices and Expenses.
+//   3. Every employee login is removed from Staff; only the owner (role "owner") stays.
+//   4. Bill numbers start again at CKD-0001. Holidays and the Daily Notice PDFs are not touched.
+// It refuses to run a second time, so new records can never be wiped by mistake later. This was a one-time
+// exception: from now on the rule is again "employees are discontinued, never deleted".
+// ---------------------------------------------------------------------------------------------
+
+const FRESH_START_TABS = [ATTENDANCE_SHEET, LEAVE_SHEET, REPORT_SHEET, INVOICE_SHEET, EXPENSE_SHEET]
+
+function startFresh() {
+  const props = PropertiesService.getScriptProperties()
+  const done = props.getProperty('freshStartDone')
+  if (done) {
+    Logger.log('NOT RUN: the fresh start was already done (' + done + '). It can only be done once, so new records are never wiped by mistake.')
+    return { ok: false, already: done }
+  }
+  const lock = LockService.getScriptLock()
+  lock.waitLock(30000)
+  try {
+    const backup = backupNow() // stops here (throws) if the copy cannot be made, before anything is cleared
+    const ss = SpreadsheetApp.getActiveSpreadsheet()
+    const cleared = []
+    FRESH_START_TABS.forEach(function (name) {
+      const sheet = ss.getSheetByName(name)
+      if (!sheet || sheet.getLastRow() < 2) return
+      const last = sheet.getLastRow()
+      if (sheet.getMaxRows() <= last) sheet.insertRowsAfter(last, 1) // Sheets refuses to delete every row under a frozen heading
+      sheet.deleteRows(2, last - 1)
+      cleared.push(name + ': ' + (last - 1) + ' rows')
+    })
+    const removed = []
+    const owners = {}
+    const staff = ss.getSheetByName(STAFF_SHEET)
+    if (staff && staff.getLastRow() >= 2) {
+      const rows = staff.getRange(2, 1, staff.getLastRow() - 1, STAFF_HEADERS.length).getValues()
+      for (let i = rows.length - 1; i >= 0; i--) {
+        const username = String(rows[i][0]).toLowerCase()
+        if (String(rows[i][2]).toLowerCase() === 'owner') { owners[username] = true; continue }
+        removed.push(String(rows[i][1]) + ' (' + username + ')')
+        staff.deleteRow(i + 2)
+      }
+    }
+    const all = props.getProperties()
+    Object.keys(all).forEach(function (k) {
+      if (k.indexOf('S_') !== 0) return
+      try {
+        if (!owners[JSON.parse(all[k]).u]) props.deleteProperty(k) // removed employees are logged out everywhere
+      } catch (err) {
+        props.deleteProperty(k)
+      }
+    })
+    props.setProperty('invoiceSeq', '0')
+    const when = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm')
+    props.setProperty('freshStartDone', when + ' (backup: ' + backup + ')')
+    staffMemo = null
+    attendanceMemo = null
+    leavesMemo = null
+    reportsMemo = null
+    Logger.log('Fresh start done ' + when + '. Backup copy: ' + backup + '. Cleared: ' + (cleared.join(', ') || 'nothing to clear') +
+      '. Logins removed: ' + (removed.join(', ') || 'none') + '. Next bill number: ' + INVOICE_PREFIX + '-0001.')
+    return { ok: true, backup: backup, cleared: cleared, removed: removed }
+  } finally {
+    lock.releaseLock()
+  }
 }
 
 // ---------------------------------------------------------------------------------------------

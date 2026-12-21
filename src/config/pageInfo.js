@@ -58,6 +58,8 @@ export const PAGE_INFO = {
       'Need a paper for a subject that is not listed yet? Ask us on WhatsApp and we will share it when it is ready.',
     ] },
     { type: 'p', text: 'All papers on this page are free for students of Class 9, 10, 11 and 12. You can download them, print them or solve them on screen.' },
+    { type: 'h', text: 'Class 10 sample papers and MHT CET resources' },
+    { type: 'p', text: 'Class 10 students will find subject-wise sample papers to practise under exam conditions. Class 12 students preparing for MHT CET can use the MHT CET tab, and should read the official [MHT CET 2027 exam pattern and syllabus](/blog/mht-cet-2027-exam-date-registration-syllabus), including the list of Class 11 chapters that are tested. Choosing a stream after Class 10? Try the free [stream quiz](/stream-quiz).' },
     { type: 'h', text: 'Beyond marks: plan your next step' },
     { type: 'p', text: 'Good marks open doors, but choosing the right door matters just as much. Class 9 and 10 students can take the free [stream quiz](/stream-quiz) and read about [career counselling after 10th](/career-counselling-after-10th-nagpur). Class 11 and 12 students can explore [career counselling after 12th](/career-counselling-after-12th-nagpur), [MHT CET counselling](/mht-cet-counselling-nagpur) and [NEET counselling](/neet-counselling-maharashtra).' },
   ],

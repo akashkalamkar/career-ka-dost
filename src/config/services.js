@@ -39,7 +39,7 @@ export const SERVICES = [
       ["Which engineering admission guidance is best for MHT CET students?", "Look for a service that builds your college list from previous years' official cut-offs, helps you fill the CAP option form carefully and supports you after every round. Our guide on how to choose JEE and JoSAA counselling guidance lists the questions to ask any counsellor."],
       ["Do you offer engineering career counselling in Nagpur?", "Yes. We help students choose an engineering branch and college, and then guide them through MHT CET CAP rounds and JoSAA, in person at our Sitabuldi, Nagpur office or online."],
     ],
-    blog: ['engineering-colleges-in-nagpur-admission', 'mht-cet-cap-round-process-maharashtra-engineering-admission', 'how-to-choose-jee-josaa-counselling-guidance'],
+    blog: ['mht-cet-2027-exam-date-registration-syllabus', 'mht-cet-cutoff-nagpur-engineering-colleges', 'engineering-colleges-in-nagpur-admission', 'mht-cet-cap-round-process-maharashtra-engineering-admission', 'how-to-choose-jee-josaa-counselling-guidance'],
   },
   {
     slug: 'josaa-counselling-nagpur',
@@ -73,7 +73,7 @@ export const SERVICES = [
       ["Where can I check the JoSAA registration and schedule?", "On the official portal, josaa.nic.in. The schedule, rounds and rules are announced every year."],
       ["What is the fee for JoSAA counselling guidance in Nagpur?", "Our Engineering Counselling fee, which covers JoSAA and MHT CET, is on the services and fees page and is confirmed with you before you pay."],
     ],
-    blog: ['josaa-counselling-explained-for-parents', 'how-to-choose-jee-josaa-counselling-guidance', 'mht-cet-cap-round-process-maharashtra-engineering-admission'],
+    blog: ['josaa-counselling-explained-for-parents', 'vnit-nagpur-cutoff-josaa', 'how-to-choose-jee-josaa-counselling-guidance', 'mht-cet-cap-round-process-maharashtra-engineering-admission'],
   },
   {
     slug: 'neet-counselling-maharashtra',
@@ -120,6 +120,7 @@ export const SERVICES = [
       'maharashtra-neet-counselling-rounds-explained',
       'government-vs-private-mbbs-maharashtra-fees',
       'neet-category-domicile-maharashtra',
+      'how-to-choose-neet-counselling-guidance-nagpur',
     ],
   },
   {

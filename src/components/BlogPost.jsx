@@ -136,7 +136,8 @@ export function BlogPost({ slug }) {
           <p className="mt-8 text-xs font-bold uppercase tracking-[0.18em] text-brass">{post.category}</p>
           <h1 className="mt-3 text-balance font-display text-4xl font-extrabold leading-[1.1] tracking-tight md:text-5xl">{post.title}</h1>
           <p className="mt-5 text-mute">
-            {formatDate(post.date)} &middot; {post.readTime}
+            {formatDate(post.date)}
+            {post.updated && post.updated !== post.date ? <> &middot; Updated {formatDate(post.updated)}</> : null} &middot; {post.readTime}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <span className="h-1 w-16 bg-brand" aria-hidden />

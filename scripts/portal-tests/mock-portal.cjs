@@ -29,6 +29,12 @@ class Sheet {
   getMaxRows() { return this.maxRows }
   getRange(r, c, nr = 1, nc = 1) { return new Range(this, r, c, nr, nc) }
   appendRow(vals) { this.rows.push(vals.slice()) }
+  insertRowsAfter(after, n) { this.maxRows += n }
+  deleteRows(start, n) {
+    if (start <= 2 && start + n - 1 >= this.maxRows) throw new Error('You can\'t delete all the rows on the sheet.') // like Sheets: one row under the frozen heading must stay
+    this.rows.splice(start - 1, n); this.maxRows -= n
+  }
+  deleteRow(r) { this.deleteRows(r, 1) }
   setFrozenRows() {}
   setConditionalFormatRules(r) { this.rules = r }
 }

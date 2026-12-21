@@ -7,7 +7,9 @@ import { allPaths, SITE_URL } from './src/seo.js'
 import { prerender } from './scripts/prerender.js'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
-const lastmod = Object.fromEntries(POSTS.map((p) => [`/blog/${p.slug}`, p.date]))
+// lastmod: the post's `updated` date if it has one, else its publish date; the blog list gets the newest of them.
+const lastmod = Object.fromEntries(POSTS.map((p) => [`/blog/${p.slug}`, p.updated || p.date]))
+lastmod['/blog'] = Object.values(lastmod).sort().at(-1)
 
 /** Writes sitemap.xml at build time, so every page and every blog post is listed for Google without upkeep. */
 function sitemap() {

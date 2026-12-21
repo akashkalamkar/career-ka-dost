@@ -20,8 +20,10 @@ export const SERVICES = [
 /** Shown on the printed invoice footer. */
 export const INVOICE = {
   prefix: 'CKD',
-  signatureUrl: '/images/signature.png',
-  signatureName: 'Bharat Rai', // PLACEHOLDER signature image - replace public/images/signature.png with the real one later
+  // Signature: left BLANK on purpose (21 Dec 2026 - the old picture was not the owner's signature). When the real
+  // one is ready, put it in public/images/ (e.g. signature.png) and write '/images/signature.png' here.
+  signatureUrl: '',
+  signatureName: 'Bharat Rai',
   signatureRole: 'Founder, Career Ka Dost',
   footerNote: 'Thank you for choosing Career Ka Dost. This is a computer-generated receipt.',
   // QR code printed on every bill; it opens https://www.careerkadost.com/ (made once, checked by scanning).

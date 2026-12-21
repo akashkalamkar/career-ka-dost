@@ -64,7 +64,7 @@ export const PAGES = {
   '/book-counselling': {
     title: 'Book a session',
     fullTitle: 'Book a Counselling Session | Career Ka Dost, Nagpur',
-    description: 'Book a one-to-one career counselling session with Career Ka Dost: fill a short form and we reply on WhatsApp. Sitabuldi, Nagpur office or online. Rated 4.9 on Google.',
+    description: 'Book a one-to-one career counselling session: fill a short form and we reply on WhatsApp. At our Sitabuldi, Nagpur office or online. Rated 4.9 on Google.',
   },
   '/stream-quiz': {
     title: 'Stream quiz',
@@ -132,7 +132,7 @@ export function pageMeta(path) {
           headline: post.title,
           description: post.excerpt,
           datePublished: post.date,
-          dateModified: post.date,
+          dateModified: post.updated || post.date,
           inLanguage: 'en-GB',
           url,
           mainEntityOfPage: url,

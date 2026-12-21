@@ -255,7 +255,11 @@ export function PrintableInvoice({ invoice, ref }) {
           </div>
         </div>
         <div className="text-center">
-          <img src={INVOICE.signatureUrl} alt="" className="mx-auto h-16 object-contain" />
+          {INVOICE.signatureUrl ? (
+            <img src={INVOICE.signatureUrl} alt="" className="mx-auto h-16 object-contain" />
+          ) : (
+            <div className="mx-auto h-16 w-44" aria-hidden />
+          )}
           <p className="mt-1 border-t border-ink/30 pt-1 text-sm font-bold">{INVOICE.signatureName}</p>
           <p className="text-xs text-mute">{INVOICE.signatureRole}</p>
         </div>

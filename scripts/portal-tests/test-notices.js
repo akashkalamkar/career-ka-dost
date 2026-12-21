@@ -60,7 +60,7 @@ const t = (name, cond, extra) => { cond ? pass++ : bad++; console.log((cond ? 'P
   t('uploaded PDF is viewable by anyone with the link', acc.find(([n]) => n === 'NEET_UG_2026_Notices_01-11-2026.pdf')[1] === 'ANYONE_WITH_LINK', acc)
   await clock('off')
   r = await (await fetch(B)).json()
-  t('version is portal-v18', r.version === 'portal-v18', r)
+  t('version is portal-v19', r.version === 'portal-v19', r)
 
   console.log(`\n${pass} passed, ${bad} failed`)
   process.exit(bad ? 1 : 0)
