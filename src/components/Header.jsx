@@ -10,7 +10,7 @@ const nav = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
   { label: 'Pricing', href: '/pricing' },
-  { label: 'Career Test', href: '/career-test' },
+  { label: 'Career DNA Test', href: '/career-test' },
   { label: 'Results', href: '/results' },
   { label: 'Free Resources', href: '/resources' },
   { label: 'Blog', href: '/blog' },

@@ -22,7 +22,7 @@ const PAGES = [
   { title: 'About us', href: '/about', keywords: 'about us company who we are vision mission founder why choose process how it works' },
   { title: 'Career counselling in Nagpur', href: '/career-counselling-in-nagpur', keywords: 'career counselling in nagpur career counsellor career guidance sitabuldi near me students parents after 10th 12th all services' },
   { title: 'Pricing and services', href: '/pricing', keywords: 'pricing price fees cost services plans packages charges rates' },
-  { title: 'Career Test', href: '/career-test', keywords: 'career test psychometric assessment aptitude quiz dmit' },
+  { title: 'Career DNA Test', href: '/career-test', keywords: 'career dna test career test psychometric assessment aptitude quiz dmit' },
   { title: 'Results and testimonials', href: '/results', keywords: 'results testimonials reviews achievers success stories rating toppers' },
   { title: 'Free Resources', href: '/resources', keywords: 'free resources sample papers downloads pdf practice question papers study material' },
   { title: 'Blog', href: '/blog', keywords: 'blog articles guides news reading' },

@@ -82,9 +82,9 @@ export const FOUNDER = {
 
 export const STATS = [
   { value: '20,000+', label: 'Students counselled across India', icon: 'users' },
-  { value: '5,000+', label: 'Youth trained in soft skills and placement readiness', icon: 'board' },
+  { value: '2023', label: 'Founded in Sitabuldi, Nagpur', icon: 'board' },
   { value: '4.9', label: 'Google rating', icon: 'star' },
-  { value: 'DMIT + AI', label: 'Assessment reports, explained by a counsellor', icon: 'chip' },
+  { value: '3 languages', label: 'Sessions in English, Hindi and Marathi', icon: 'chat' },
 ]
 
 

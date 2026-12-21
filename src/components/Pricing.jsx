@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { PRICING_CATEGORIES, SERVICE_FINDER } from '../config/pricing'
+import { OFFER, offerServiceText, useOfferActive, withOffer } from '../config/offer'
 import { SERVICES } from '../config/services'
 import { btnPrimary, container } from '../config/ui'
 import { slug } from '../utils/searchIndex'
@@ -11,6 +12,7 @@ import { ArrowIcon } from './icons'
 
 /** "Book this service" / "Get a quote": the booking form first (saved to the leads sheet), then WhatsApp, as everywhere else. */
 function book(plan) {
+  if (plan.offer) return openLeadForm({ service: offerServiceText(), source: `${OFFER.source} (Pricing page)` })
   const name = plan.note ? `${plan.name} ${plan.note}` : plan.name
   openLeadForm({ service: plan.price ? `${name} (${plan.price})` : `${name} - price on request` })
 }
@@ -57,10 +59,17 @@ function Finder() {
   )
 }
 
-function PlanCard({ plan }) {
+function PlanCard({ plan: basePlan }) {
+  const plan = withOffer(basePlan, useOfferActive())
   const hasPrice = Boolean(plan.price)
   return (
     <Tilt as="article" id={`plan-${slug(plan.name)}`} className="flex flex-col border border-line border-t-4 border-t-brand bg-white p-7 hover:shadow-2xl">
+      {plan.offer ? (
+        <p className="-mx-7 -mt-7 mb-5 bg-brand px-7 py-2 text-sm font-extrabold [transform:translateZ(14px)]">
+          <span aria-hidden>🎄 </span>
+          {plan.offer.title}: {plan.offer.validText}
+        </p>
+      ) : null}
       {plan.tag ? <p className="text-xs font-bold uppercase tracking-[0.14em] text-brass [transform:translateZ(14px)]">{plan.tag}</p> : null}
       <h3 className="mt-1 font-display text-2xl font-extrabold leading-tight [transform:translateZ(28px)]">{plan.name}</h3>
       {plan.note ? <p className="mt-1 text-base font-bold text-brass [transform:translateZ(20px)]">{plan.note}</p> : null}

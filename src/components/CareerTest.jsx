@@ -13,7 +13,17 @@ const steps = [
   { icon: UsersIcon, t: 'Talk it through', d: 'Discuss the results with a counsellor, with your parents if you like, and turn them into a plan.' },
 ]
 
-const forWho = ['Class 9 and 10 students choosing a stream', 'Class 11 and 12 students unsure about a course', 'Parents who want a calm, structured starting point', 'Anyone feeling stuck between several careers']
+const forWho = ['Class 9 and 10 students choosing a stream', 'Class 11 and 12 students unsure about a course', 'Students after graduation unsure of their career direction', 'Parents who want a calm, structured starting point']
+
+/** What the Career DNA Test includes, as described on the Google Business Profile (Products). Keep the two the same. */
+const includes = [
+  ['Interest analysis', 'To find what the student enjoys.'],
+  ['Personality analysis', 'To understand traits and strengths.'],
+  ['A detailed career recommendation report', 'Options for stream, course or career, in plain language.'],
+  ['A future roadmap', 'Clear next steps for the career journey.'],
+  ['Counsellor explains the report', 'To the student and parents, linked to practical course and career options, so the result is a plan and not just a score.'],
+  ['Confidential', 'At our Sitabuldi, Nagpur office or online, in English, Hindi or Marathi.'],
+]
 
 /** Pop-up that lets the student choose which test to take. Each one opens its Google Form in a new tab. */
 function TestChooser({ onClose }) {
@@ -32,7 +42,7 @@ function TestChooser({ onClose }) {
       <div className="relative max-h-[90svh] w-full max-w-xl overflow-y-auto border-t-4 border-brand bg-white shadow-2xl">
         <div className="flex items-start justify-between gap-4 bg-paper-2 p-6">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brass">Career test</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brass">Career DNA Test</p>
             <h2 className="mt-1 font-display text-2xl font-extrabold leading-tight md:text-3xl">Which test would you like to take?</h2>
           </div>
           <button ref={closeRef} type="button" onClick={onClose} className="shrink-0 border-2 border-brand-deep bg-white px-4 py-2 text-sm font-bold transition hover:bg-brand">
@@ -77,9 +87,9 @@ export function CareerTest() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <SectionHeading as="h1"
-              eyebrow="Career test"
-              title="Your career starts with one test."
-              subtitle="Not sure where to begin? Take our psychometric assessment and see which paths fit you best, then talk it through with a counsellor who knows what to do next."
+              eyebrow="Psychometric test for students"
+              title="Career DNA Test"
+              subtitle="A psychometric test for students after 10th, 12th and graduation, to choose a stream, course or career with clarity. Take the test online, then talk the report through with a counsellor who knows what to do next."
             />
             <div className="-mt-6 flex flex-col gap-3 sm:flex-row">
               <button type="button" onClick={() => setChoosing(true)} className={btnPrimary}>
@@ -87,7 +97,7 @@ export function CareerTest() {
               </button>
               <button
                 type="button"
-                onClick={() => openWhatsApp({ phoneE164: SITE.whatsappE164, message: `Hi ${SITE.name}, I took the psychometric test and would like to discuss my results.` })}
+                onClick={() => openWhatsApp({ phoneE164: SITE.whatsappE164, message: `Hi ${SITE.name}, I took the Career DNA Test and would like to discuss my results.` })}
                 className={btnOutline}
               >
                 Discuss my results
@@ -125,6 +135,18 @@ export function CareerTest() {
             </Tilt>
           ))}
         </ol>
+
+        <div className="mt-16">
+          <h2 className="font-display text-3xl font-extrabold tracking-tight">What the Career DNA Test includes</h2>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {includes.map(([t, d]) => (
+              <li key={t} className="border-l-4 border-brand bg-paper-2 p-5">
+                <p className="font-display text-lg font-extrabold">{t}</p>
+                <p className="mt-1 text-ink-soft">{d}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <p className="mt-10 max-w-3xl text-sm leading-relaxed text-ink-soft">
           A psychometric test is a starting point for a conversation, not a final verdict. Marks, rank, budget and genuine interest all matter too.

@@ -7,7 +7,7 @@ const MAIN = [
   ['/career-counselling-in-nagpur', 'Career counselling in Nagpur'],
   ['/about', 'About us'],
   ['/pricing', 'Services and fees'],
-  ['/career-test', 'Career test'],
+  ['/career-test', 'Career DNA Test'],
   ['/results', 'Results and testimonials'],
   ['/resources', 'Free resources'],
   ['/blog', 'Blog'],

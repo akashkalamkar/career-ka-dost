@@ -8,7 +8,7 @@ const reasons = [
   { title: 'Assessments as a starting point', desc: 'DMIT and NEMA AI reports start the conversation. Your interests, marks and goals decide the plan.' },
   { title: 'Beyond JEE and NEET', desc: 'Explore many career options beyond the conventional choices.' },
   { title: 'For students and parents', desc: 'We guide both students and parents at every step.' },
-  { title: 'Rated 4.9 on Google', desc: 'Trusted by the families we have guided across India.' },
+  { title: 'Rated 4.9 on Google', desc: 'Read what the families we have guided say on Google.' },
 ]
 
 export function WhyChooseUs() {

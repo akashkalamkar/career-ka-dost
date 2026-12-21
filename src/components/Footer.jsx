@@ -17,7 +17,7 @@ const EXPLORE = [
   { label: 'Career counselling in Nagpur', href: '/career-counselling-in-nagpur' },
   { label: 'About us', href: '/about' },
   { label: 'Pricing', href: '/pricing' },
-  { label: 'Career Test', href: '/career-test' },
+  { label: 'Career DNA Test', href: '/career-test' },
   { label: 'Results & testimonials', href: '/results' },
   { label: 'Free Resources', href: '/resources' },
   { label: 'Blog', href: '/blog' },
@@ -77,7 +77,8 @@ export function Footer() {
 
         <div className="lg:col-span-3">
           <p className={head}>Contact</p>
-          <ul className="mt-5 space-y-4 text-sm">
+          <p className="mt-5 text-sm font-extrabold text-ink">{SITE.fullName}</p>
+          <ul className="mt-4 space-y-4 text-sm">
             <li className="flex items-start gap-3">
               <span className={iconWrap}>
                 <PhoneIcon className="h-[20px] w-[20px] text-[#1b9e57]" />

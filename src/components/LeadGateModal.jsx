@@ -33,6 +33,7 @@ export function LeadGateModal() {
   const [open, setOpen] = useState(false)
   const [session, setSession] = useState(0)
   const [service, setService] = useState('')
+  const [source, setSource] = useState('')
 
   const dismiss = useCallback(() => {
     persistDismissed()
@@ -46,6 +47,7 @@ export function LeadGateModal() {
     const timer = window.setTimeout(() => {
       if (!readDismissed() && !skip()) {
         setService('')
+        setSource('')
         setOpen(true)
       }
     }, 10000)
@@ -55,6 +57,7 @@ export function LeadGateModal() {
   useEffect(() => {
     function onOpen(e) {
       setService(e.detail?.service || '')
+      setSource(e.detail?.source || '')
       setSession((n) => n + 1)
       setOpen(true)
     }
@@ -104,7 +107,7 @@ export function LeadGateModal() {
         </button>
         <LeadCard
           key={session}
-          source={service ? `Pricing page: ${service}` : 'lead-modal'}
+          source={source || (service ? `Pricing page: ${service}` : 'lead-modal')}
           service={service}
           idPrefix="gate-"
           titleId={titleId}

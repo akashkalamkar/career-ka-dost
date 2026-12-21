@@ -1,10 +1,11 @@
 import { POSTS } from '../config/blog'
 import { PRICING_CATEGORIES } from '../config/pricing'
+import { OFFER, offerServiceText, useOfferActive, withOffer } from '../config/offer'
 import { SERVICES } from '../config/services'
 import { SITE } from '../config/site'
 import { GOOGLE_REVIEWS, TESTIMONIALS } from '../config/testimonials'
 import { btnInk, btnPrimary, container } from '../config/ui'
-import { bookProps } from '../utils/leadForm'
+import { bookProps, openLeadForm } from '../utils/leadForm'
 import { openWhatsApp } from '../utils/whatsapp'
 import { RichText } from './BlogPost'
 import { ArrowIcon, WhatsAppIcon } from './icons'
@@ -27,11 +28,18 @@ const REVIEWS_FOR = {
 const planNamed = (name) => PRICING_CATEGORIES.flatMap((c) => c.plans).find((p) => p.name === name)
 
 /** The fee box: the same price as on the Pricing page (crossed-out original, then the price). */
-function Fee({ plan }) {
+function Fee({ plan: basePlan, note }) {
+  const plan = withOffer(basePlan, useOfferActive())
   const hasPrice = plan && plan.price
   return (
     <div className="border-t-8 border-brand bg-paper-2 p-7">
       <p className="text-xs font-bold uppercase tracking-[0.2em] text-brass">Fee</p>
+      {plan && plan.offer ? (
+        <p className="mt-3 inline-block bg-brand px-3 py-1 text-sm font-extrabold">
+          <span aria-hidden>🎄 </span>
+          {plan.offer.title}: {plan.offer.validText}
+        </p>
+      ) : null}
       {hasPrice ? (
         <p className="mt-3 flex flex-wrap items-baseline gap-3">
           {plan.originalPrice ? <span className="text-xl font-bold text-mute line-through">{plan.originalPrice}</span> : null}
@@ -43,9 +51,16 @@ function Fee({ plan }) {
           {plan && plan.priceText && plan.priceText !== 'N/A' ? plan.priceText : 'On request - contact us for a quote'}
         </p>
       )}
-      <a {...bookProps} className={`${btnPrimary} mt-6 w-full`}>
-        Book counselling
-      </a>
+      {plan && plan.offer ? (
+        <button type="button" onClick={() => openLeadForm({ service: offerServiceText(), source: `${OFFER.source} (DMIT page)` })} className={`${btnPrimary} mt-6 w-full`}>
+          Book at {plan.offer.price}
+        </button>
+      ) : (
+        <a {...bookProps} className={`${btnPrimary} mt-6 w-full`}>
+          Book counselling
+        </a>
+      )}
+      {note ? <p className="mt-4 text-sm font-semibold leading-relaxed text-ink">{note}</p> : null}
       <a href="/pricing" className="mt-4 block text-center text-sm font-bold underline decoration-brand decoration-2 underline-offset-4">
         See all services and fees
       </a>
@@ -68,7 +83,12 @@ export function ServicePage({ slug }) {
         <div className={container}>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-brass">{s.eyebrow}</p>
           <h1 className="mt-3 max-w-3xl text-balance font-display text-4xl font-extrabold leading-[1.1] tracking-tight md:text-6xl">{s.h1}</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">{s.intro}</p>
+          {s.gbp ? (
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">
+              <strong className="text-ink">{s.gbp[0]}:</strong> {s.gbp[1]}
+            </p>
+          ) : null}
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">{s.intro}</p>
           <p className="mt-6 text-sm font-bold">
             <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 underline decoration-brand decoration-2 underline-offset-4">
               <span className="text-brass" aria-hidden>
@@ -167,7 +187,7 @@ export function ServicePage({ slug }) {
 
           <aside className="lg:col-span-4">
             <div className="space-y-8 lg:sticky lg:top-28">
-              <Fee plan={plan} />
+              <Fee plan={plan} note={s.feeNote} />
               {s.checklist ? (
                 <a href={s.checklist} className="block border-2 border-brand-deep bg-white p-5 transition hover:bg-brand/20">
                   <span className="text-xs font-bold uppercase tracking-[0.18em] text-brass">Free checklist</span>

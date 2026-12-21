@@ -143,6 +143,24 @@ export function BlogPost({ slug }) {
             <span className="h-1 w-16 bg-brand" aria-hidden />
             <ShareWhatsApp what="article" text={post.title} url={url} />
           </div>
+          {post.data ? (
+            // Cut-off / admission-data articles: where the numbers come from, which round, and when they were last checked.
+            <div className="mt-6 border-l-4 border-brand bg-paper-2 p-5 text-base leading-relaxed text-ink-soft">
+              <p>
+                <strong className="text-ink">Data last updated:</strong> {formatDate(post.data.updated)}
+              </p>
+              <p className="mt-1">
+                <strong className="text-ink">Source:</strong> {post.data.source}
+              </p>
+              <p className="mt-1">
+                <strong className="text-ink">Rounds:</strong> {post.data.rounds}
+              </p>
+              <p className="mt-2 text-sm">The figures come from the official lists. Counselling is a separate, paid service.</p>
+              <a href={post.data.cta[1]} className="mt-3 inline-block font-bold text-ink underline decoration-brand decoration-2 underline-offset-4">
+                {post.data.cta[0]} →
+              </a>
+            </div>
+          ) : null}
           <Contents headings={headings} />
 
           <div className="mt-10 space-y-5 text-lg leading-[1.85] text-ink-soft">

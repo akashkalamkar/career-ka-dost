@@ -6,9 +6,12 @@ export const OPEN_LEAD_EVENT = 'ckd:open-lead'
 /** The booking landing page: the same form as the pop-up, on its own page (also the address for Google and Meta ads). */
 export const BOOK_PATH = '/book-counselling'
 
-/** Opens the booking pop-up. `service` (optional) is the service the visitor chose, e.g. on the Pricing page. */
-export function openLeadForm({ service = '' } = {}) {
-  window.dispatchEvent(new CustomEvent(OPEN_LEAD_EVENT, { detail: { service } }))
+/**
+ * Opens the booking pop-up. `service` (optional) is the service the visitor chose, e.g. on the Pricing page.
+ * `source` (optional) is what the "Source" column of the leads sheet shows (e.g. an offer's name).
+ */
+export function openLeadForm({ service = '', source = '' } = {}) {
+  window.dispatchEvent(new CustomEvent(OPEN_LEAD_EVENT, { detail: { service, source } }))
 }
 
 /**

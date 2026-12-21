@@ -25,6 +25,7 @@ import { MoreInfo } from './components/MoreInfo'
 import { SitemapPage } from './components/SitemapPage'
 import { NagpurHub } from './components/NagpurHub'
 import { NotFound } from './components/NotFound'
+import { OfferStrip } from './components/OfferStrip'
 import { PRIVACY, REFUND_POLICY, TERMS } from './config/legal'
 import { SERVICES } from './config/services'
 import { applyPendingJump } from './utils/jump'
@@ -192,6 +193,7 @@ function App({ initialPath }) {
   return (
     <div className="min-h-svh bg-paper text-ink antialiased">
       <LeadGateModal />
+      <OfferStrip path={route.key} />
       <Header path={route.key} />
       <main>
         {route.key !== '/admin' ? <Breadcrumbs path={route.path} /> : null}

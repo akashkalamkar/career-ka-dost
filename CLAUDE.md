@@ -2,9 +2,10 @@
 
 This project is the website and staff portal of **Career Ka Dost** (career counselling, Nagpur). It was built and redesigned over a long earlier session. You are continuing that work.
 
-**Before doing anything, read these two files completely:**
+**Before doing anything, read these three files completely:**
 1. `HANDOFF.md` - full history, current state, staff portal rules, open items, decisions that are final, gotchas.
 2. `HOSTING-GUIDE.md` - what every folder/file is for and how to put the site online.
+3. `CKD_MASTER_RULES_AND_WORKFLOW.md` - the owner's master rules (21 Dec 2026): the Google Business Profile facts are the truth and the website follows them (name, address, phone, hours, the 15 service names, prices, claims, schema). Never suggest GBP changes; never use "best", "No. 1", "top", "guaranteed", "100%", "scientifically validated" as claims; keep "job/salary/placement" keywords out.
 
 Then confirm the project works:
 ```bash

@@ -18,7 +18,7 @@ export function NotFound() {
             ['/pricing', 'Services and fees'],
             ['/blog', 'Career guidance blog'],
             ['/stream-quiz', 'Free stream quiz'],
-            ['/career-test', 'Career test'],
+            ['/career-test', 'Career DNA Test'],
             ['/contact', 'Book counselling'],
             ...SERVICES.slice(0, 4).map((s) => [`/${s.slug}`, s.menu]),
           ].map(([href, label]) => (

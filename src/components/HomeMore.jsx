@@ -13,7 +13,7 @@ export function HomeMore() {
     <section className="border-t border-line bg-paper-2 py-16 md:py-20">
       <div className={container}>
         <div className="max-w-3xl">
-          <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight md:text-4xl">A trusted career counsellor in Nagpur - and online across India</h2>
+          <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight md:text-4xl">Career counsellor in Nagpur - and online across India</h2>
           <p className="mt-5 text-lg leading-relaxed text-ink-soft">
             Career Ka Dost offers career guidance and career counselling in Nagpur. We help students from Class 9 onwards, and their parents, make clear decisions about streams, courses, colleges and
             careers. Founder Bharat Rai and the team offer one-to-one career counselling, DMIT report counselling, and step-by-step admission
@@ -25,7 +25,7 @@ export function HomeMore() {
             from Bhandara, Chandrapur, Wardha, Gondia and Amravati can also take the full session online.
           </p>
           <p className="mt-4 text-lg leading-relaxed text-ink-soft">
-            Since March 2023 we have counselled 20,000+ students, most of them from Nagpur, Bhandara and Chandrapur, and families rate us 4.9
+            Since March 2023 we have counselled 20,000+ students across India, and families rate us 4.9
             on Google. Sessions are in English, Hindi or Marathi. Office hours: Monday to Saturday, 10 am to 6 pm (closed on Sunday).
           </p>
           <p className="mt-6">

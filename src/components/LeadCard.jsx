@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { OFFER, offerServiceText, useOfferActive } from '../config/offer'
 import { SITE } from '../config/site'
 import { btnPrimary } from '../config/ui'
 import { trackEvent } from '../utils/analytics'
@@ -17,9 +18,15 @@ import { CapIcon, LockIcon } from './icons'
  *
  * @param {{ source: string, idPrefix: string, service?: string, onSubmitted?: () => void, onClose?: () => void, titleId?: string }} props
  */
-export function LeadCard({ source, idPrefix, service = '', onSubmitted, onClose, titleId }) {
+export function LeadCard({ source: givenSource, idPrefix, service: givenService = '', onSubmitted, onClose, titleId }) {
   const [values, setValues] = useState(EMPTY_LEAD)
   const [submitted, setSubmitted] = useState(false)
+  // While a dated offer is on (config/offer.js), one line about it, with a button that chooses it.
+  const offerOn = useOfferActive()
+  const [offerPicked, setOfferPicked] = useState(false)
+  const service = offerPicked ? offerServiceText() : givenService
+  const source = offerPicked ? `${OFFER.source} (${givenSource})` : givenSource
+  const showOffer = offerOn && !offerPicked && givenSource !== OFFER.source
 
   function handleChange(e) {
     const { name, value } = e.target
@@ -89,6 +96,17 @@ export function LeadCard({ source, idPrefix, service = '', onSubmitted, onClose,
           )}
         </div>
       </div>
+      {showOffer ? (
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-brand-deep bg-brand px-6 py-3 text-sm md:px-10">
+          <p className="leading-snug">
+            <span aria-hidden>🎄 </span>
+            <strong>{OFFER.title}:</strong> DMIT {OFFER.price} <s className="text-ink-soft decoration-[#a40000] decoration-2">{OFFER.originalPrice}</s> till 28 Dec
+          </p>
+          <button type="button" onClick={() => setOfferPicked(true)} className="whitespace-nowrap font-extrabold underline decoration-2 underline-offset-4">
+            Choose this offer
+          </button>
+        </div>
+      ) : null}
       <div className="grid gap-6 p-6 md:p-10">
         <LeadFields idPrefix={idPrefix} values={values} onChange={handleChange} />
         <div>

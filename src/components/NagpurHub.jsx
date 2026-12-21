@@ -1,6 +1,7 @@
 import { HUB } from '../config/hub'
 import { POSTS } from '../config/blog'
 import { PRICING_CATEGORIES } from '../config/pricing'
+import { useOfferActive, withOffer } from '../config/offer'
 import { SERVICES } from '../config/services'
 import { SITE } from '../config/site'
 import { GOOGLE_REVIEWS } from '../config/testimonials'
@@ -28,7 +29,8 @@ function feeOf(plan) {
 
 /** The main "Career Counselling in Nagpur" page: what we do, every service, how it works, the office, fees, reviews and FAQs. */
 export function NagpurHub() {
-  const plans = PRICING_CATEGORIES.flatMap((c) => c.plans)
+  const offerOn = useOfferActive()
+  const plans = PRICING_CATEGORIES.flatMap((c) => c.plans).map((p) => withOffer(p, offerOn))
   const reviews = REVIEW_NAMES.map((n) => GOOGLE_REVIEWS.find((r) => r.name === n)).filter(Boolean)
   const guides = GUIDES.map((g) => POSTS.find((p) => p.slug === g)).filter(Boolean)
   const ask = () => openWhatsApp({ phoneE164: SITE.whatsappE164, message: `Hi ${SITE.name}, I'd like to know about career counselling in Nagpur.` })
@@ -163,7 +165,11 @@ export function NagpurHub() {
               {plans.map((p) => (
                 <li key={p.name} className="flex flex-wrap items-baseline justify-between gap-2 py-3">
                   <span className="font-display text-lg font-extrabold">{p.name}</span>
-                  <span className="font-semibold text-ink-soft">{feeOf(p)}</span>
+                  <span className="font-semibold text-ink-soft">
+                    {p.offer ? <s className="mr-2 text-mute decoration-[#a40000] decoration-2">{p.originalPrice}</s> : null}
+                    {feeOf(p)}
+                    {p.offer ? <span className="ml-2 bg-brand px-2 py-0.5 text-xs font-bold text-ink">{p.offer.title}, till 28 Dec</span> : null}
+                  </span>
                 </li>
               ))}
             </ul>

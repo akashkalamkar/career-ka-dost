@@ -2,14 +2,14 @@ import { FOUNDER, STATS } from '../config/site'
 import { container } from '../config/ui'
 import { Achievers } from './Achievers'
 import { BarsArt } from './Art3D'
-import { BoardIcon, ChipIcon, StarIcon, UsersIcon } from './icons'
+import { BoardIcon, ChatIcon, StarIcon, UsersIcon } from './icons'
 import { GoogleReviews } from './GoogleReviews'
 import { ReviewButton } from './ReviewButton'
 import { SectionHeading } from './SectionHeading'
 import { Testimonials } from './Testimonials'
 import { Tilt } from './Tilt'
 
-const STAT_ICONS = { users: UsersIcon, board: BoardIcon, star: StarIcon, chip: ChipIcon }
+const STAT_ICONS = { users: UsersIcon, board: BoardIcon, star: StarIcon, chat: ChatIcon }
 
 function Stars() {
   return (
@@ -30,8 +30,8 @@ export function Results() {
         <div className={container}>
           <SectionHeading as="h1"
             eyebrow="Our track record"
-            title="Trusted by students and parents across India."
-            subtitle="Years of focused counselling, training and workshops, and families who keep recommending us."
+            title="Students and parents we have guided across India."
+            subtitle="One-to-one counselling since March 2023, and families who keep recommending us."
             art={<BarsArt />}
           />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

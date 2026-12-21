@@ -15,6 +15,8 @@ export const SERVICES = [
     h1: 'MHT CET counselling in Nagpur',
     intro: 'One-to-one help through the Maharashtra engineering and pharmacy CAP rounds: from your MHT CET or JEE Main score to a seat you are happy with. In person at Sitabuldi, Nagpur, or online for students anywhere in Maharashtra.',
     plan: 'Engineering Counselling',
+    // The service as named and described on the Google Business Profile (word for word; keep the two the same).
+    gbp: ["Engineering Counselling (JoSAA and MHT-CET)", "Guidance for engineering admission through JoSAA and MHT-CET CAP rounds: understanding the process, branch and college selection, choice filling and documents. For students and parents in Nagpur and across Maharashtra, online or in person."],
     help: [
       'A realistic shortlist of colleges and branches for your score, category and home university, using previous years’ official cut-offs.',
       'Planning the CAP option form in the right order: dream, realistic and safe choices, so you are never left without a seat.',
@@ -50,12 +52,15 @@ export const SERVICES = [
     h1: 'JEE and JoSAA counselling in Nagpur',
     intro: 'JoSAA is the common online counselling for the IITs, NITs, IIITs and other government-funded technical institutes. A good JEE rank is only half the journey - the seat you get depends on how carefully you fill your choices and how you respond in every round. We guide students and parents step by step, in person at Sitabuldi, Nagpur, or online.',
     plan: 'Engineering Counselling',
+    // The service as named and described on the Google Business Profile (word for word; keep the two the same).
+    gbp: ["Engineering Counselling (JoSAA and MHT-CET)", "Guidance for engineering admission through JoSAA and MHT-CET CAP rounds: understanding the process, branch and college selection, choice filling and documents. For students and parents in Nagpur and across Maharashtra, online or in person."],
     help: [
       'Understanding which counselling you are eligible for: JEE Advanced rank for the IITs, JEE Main rank for the NITs, IIITs and GFTIs, and the Home State and Other State quotas of the NITs.',
       'A realistic list of institutes and branches for your rank and category, using the previous years’ opening and closing ranks published on the official portal, josaa.nic.in.',
       'Choice filling in the right order, with a long enough list that you are never left without a seat.',
       'Clear advice after every allotment on freeze, float or slide, and on when to accept, upgrade or wait for the next round.',
       'A checklist of documents (JEE scorecards, Class 10 and 12 certificates, OBC-NCL or EWS certificate in the correct format) ready before the deadlines.',
+      'Help with the CSAB special rounds for NIT, IIIT and GFTI seats that are still vacant after JoSAA.',
       'A back-up plan with MHT CET CAP rounds, so one process never decides everything.',
     ],
     steps: [
@@ -85,6 +90,8 @@ export const SERVICES = [
     h1: 'NEET counselling in Nagpur and Maharashtra',
     intro: 'Guidance through Maharashtra state quota counselling (State CET Cell) and MCC All India Quota counselling, for MBBS, BDS, BAMS, BHMS and allied courses. In person at our Sitabuldi, Nagpur office - families also come to us from Wardha, Bhandara, Gondia, Chandrapur, Amravati and the rest of Vidarbha - or online across Maharashtra.',
     plan: 'Medical Counselling',
+    // The service as named and described on the Google Business Profile (word for word; keep the two the same).
+    gbp: ["NEET and Medical Counselling (MCC and State CET)", "Guidance for medical admission (MBBS, BDS, BAMS, BHMS) through MCC and Maharashtra state counselling: process, document preparation, choice filling and college selection based on your NEET score, category and budget. Online or in person in Nagpur."],
     help: [
       'Understanding which counselling you are eligible for: Maharashtra 85% state quota, 15% All India Quota, deemed universities and AYUSH.',
       'A realistic list of government and private colleges for your rank and category, using previous years’ official closing ranks.',
@@ -132,9 +139,11 @@ export const SERVICES = [
     h1: 'DMIT test and report counselling in Nagpur',
     intro: 'A DMIT assessment with a detailed report, explained by a counsellor in plain language. We use it as one starting point for a conversation about your child’s strengths, interests and options, never as the only answer.',
     plan: 'DMIT',
+    // The service as named and described on the Google Business Profile (word for word; keep the two the same).
+    gbp: ["DMIT Test and Report Counselling", "DMIT test and report counselling to align career and course choices with a student's strengths. A counsellor explains the report to the student and parents and links it to practical career options. Online or in Nagpur."],
     help: [
-      'A DMIT test for students of any class, from school to graduation, with a written report.',
-      'A one-to-one session where the report is explained to the student and parents in simple words.',
+      'A DMIT test for students of any class, from school to graduation, with a detailed written report of 20+ pages (brain dominance, learning style and a career stream suggestion).',
+      'A one-to-one session where the report is explained to the student in simple words, and a separate parent guidance session on how to support the child.',
       'Linking the report to real streams, courses and careers, together with marks, interests and goals.',
       'Suggestions on next steps, such as a psychometric aptitude test or a career interest inventory where useful.',
     ],
@@ -149,7 +158,7 @@ export const SERVICES = [
       ['Is DMIT enough on its own to choose a career?', 'No single test should decide a career. We combine the report with discussion, marks, interests and, where helpful, psychometric tests.'],
       ['Can parents attend?', 'Yes, we encourage parents to join the report counselling session.'],
       ['Can the report counselling be done online?', 'Yes. Report counselling sessions are available online for families across Maharashtra.'],
-      ["How much does a DMIT test cost in Nagpur?", "Our DMIT test with report counselling is currently offered at ₹2,000 per student (regular price ₹4,000). The fee is confirmed with you before you pay."],
+      ["How much does a DMIT test cost in Nagpur?", "Our DMIT test with report counselling is offered at ₹2,000 per student (regular price ₹4,000). During a dated offer, the offer price and its dates are shown on this page. The fee is confirmed with you before you pay."],
       ["Is the DMIT test scientific?", "Independent, peer-reviewed research has not established that fingerprint patterns predict talent or success. We use DMIT as one conversation starter and never as the only basis for a career choice."],
       ["Which is better, DMIT or a psychometric test?", "They measure different things. Read our guide to DMIT vs psychometric tests, or book a session and we will suggest what suits your child."],
       ["What is the full form of DMIT?", "Dermatoglyphics Multiple Intelligence Test. It analyses fingerprint patterns and produces a report on learning style and strengths."],
@@ -166,6 +175,8 @@ export const SERVICES = [
     h1: 'Career counselling for schools',
     intro: 'Career awareness sessions, seminars and workshops for Class 9 to 12 students, conducted at your school in Nagpur or anywhere in Maharashtra. Students leave with a clearer idea of streams, courses, entrance exams and how to decide.',
     plan: 'School Awareness Sessions',
+    // The service as named and described on the Google Business Profile (word for word; keep the two the same).
+    gbp: ["School Career Awareness Sessions", "Career awareness and future decision sessions for schools in Nagpur: helping students understand streams, career options and how to make informed choices. Sessions can be planned for classes 8 to 12 on request."],
     help: [
       'Interactive career awareness sessions for Class 9 and 10: choosing a stream after Class 10.',
       'Seminars for Class 11 and 12: courses, entrance exams (JEE, NEET, MHT CET, CLAT and more) and admission processes.',
@@ -195,6 +206,8 @@ export const SERVICES = [
     h1: 'Career counselling after 10th in Nagpur',
     intro: 'Help for Class 9 and 10 students, and their parents, to choose the right stream for Class 11 and 12 - Science (PCM or PCB), Commerce or Arts - based on real strengths and interests, not pressure. In person at Sitabuldi, Nagpur, or online across Maharashtra.',
     plan: 'Future Blueprint Session',
+    // The service as named and described on the Google Business Profile (word for word; keep the two the same).
+    gbp: ["Career Counselling After 10th", "One-to-one career counselling for students after 10th and their parents: stream selection (Science, Commerce, Arts), career options and course planning based on interests, aptitude and goals. In English, Hindi or Marathi, online or at our Sitabuldi, Nagpur office."],
     help: [
       'A one-to-one Future Blueprint session with the student and parents: marks, interests, goals, budget and concerns.',
       'An aptitude and interest assessment where useful, explained in plain language.',
@@ -229,6 +242,8 @@ export const SERVICES = [
     h1: 'Online career counselling across India',
     intro: 'The same one-to-one career counselling we offer in our Nagpur office, by video call, for students and parents anywhere in India - from Vidarbha, Marathwada, Pune and Mumbai to every other state. Sessions are in English, Hindi or Marathi.',
     plan: 'Future Blueprint Session',
+    // The service as named and described on the Google Business Profile (word for word; keep the two the same).
+    gbp: ["Online Career Counselling Across India", "Online one-to-one career counselling for students and parents anywhere in India, in English, Hindi or Marathi. Talk to a career advisor in a session booked on WhatsApp, without travelling to Nagpur."],
     help: [
       'One-to-one video sessions with the student and parents together, from home.',
       'Career planning, stream choice after 10th and course choice after 12th.',
@@ -261,6 +276,8 @@ export const SERVICES = [
     h1: 'Admission guidance for Law, BBA, MBA, B.Sc and BCA',
     intro: 'End-to-end admission support for students choosing courses beyond engineering and medicine - from understanding the entrance exams and shortlisting colleges to completing applications and admission. In Nagpur and online across Maharashtra.',
     plan: 'Admission Guidance',
+    // The service as named and described on the Google Business Profile (word for word; keep the two the same).
+    gbp: ["Admission Guidance: Law, BBA, MBA, BSc and BCA", "Complete admission support for Law, BBA, MBA, BSc and BCA courses: choosing the right course and college, understanding eligibility and admission process, and documentation help. Available in Nagpur and online."],
     help: [
       'Understanding which entrance exams and admission routes apply to your course and the colleges you want.',
       'A realistic shortlist of colleges, with fees, location and course details compared.',
@@ -284,6 +301,44 @@ export const SERVICES = [
     blog: ['what-to-do-after-12th-commerce', 'what-to-do-after-12th-arts', 'questions-to-ask-before-choosing-a-college'],
   },
   {
+    // CKD Smart Admission Program (SAP): GBP product 5 ("College Admission Guidance in Nagpur - CKD SAP").
+    // Owner confirmed (21 Dec 2026): the first counselling session is free for every family.
+    slug: 'college-admission-guidance-nagpur',
+    menu: 'College admission guidance (SAP)',
+    title: 'College Admission Guidance in Nagpur: CKD SAP',
+    description: 'College admission guidance in Nagpur: CKD Smart Admission Program. College shortlisting, cut-off analysis, backup plan, admission support. First session free.',
+    eyebrow: 'Smart Admission Program (SAP)',
+    h1: 'College admission guidance in Nagpur',
+    intro: 'From stream and course choice to a realistic college list, a backup plan and every step of the admission process, with parents included at every stage. The first counselling session is free. At our Sitabuldi, Nagpur office or online, in English, Hindi or Marathi.',
+    plan: 'Admission Guidance',
+    feeNote: 'The first counselling session is free for every family. The fee for further support depends on the course, the colleges and the admission route, and is confirmed with you before you pay.',
+    // The product as named and described on the Google Business Profile (opening words, word for word).
+    gbp: ['College Admission Guidance in Nagpur - CKD SAP', 'College admission guidance in Nagpur through the CKD Smart Admission Program (SAP). The program helps students and parents choose the right college with clarity.'],
+    help: [
+      'Stream selection guidance, so the course and college fit the student\u2019s interests, marks and goals.',
+      'College shortlisting across Mumbai, Pune and Nagpur, compared on fees, location, course details and approvals you can verify.',
+      'Cut-off and merit analysis from previous years\u2019 official lists, to see where the student has a realistic chance.',
+      'Backup college planning, so there is always a second option.',
+      'Complete admission process support: eligibility, documents, applications and counselling rounds.',
+      'Parents are included in the discussion at every stage.',
+    ],
+    steps: [
+      ['Free first session', 'Share the student\u2019s marks or scores, interests, budget and preferred cities.'],
+      ['Realistic college list', 'Dream, realistic and safe options, checked against official cut-offs.'],
+      ['Backup plan', 'A second option for every first choice.'],
+      ['Admission support', 'Forms, documents, deadlines and rounds, until admission is confirmed.'],
+    ],
+    faqs: [
+      ['What is the CKD Smart Admission Program (SAP)?', 'Our college admission guidance programme for students and parents: stream selection, college shortlisting across Mumbai, Pune and Nagpur, cut-off and merit analysis, backup college planning and support through the whole admission process.'],
+      ['Is the first counselling session really free?', 'Yes. The first counselling session is free for every family. If you want our support after that, the fee depends on the course, the colleges and the admission route, and it is confirmed with you before you pay.'],
+      ['Who is the Smart Admission Program for?', 'Students after 10th and 12th, and students applying for graduation and professional courses, together with their parents.'],
+      ['Which colleges do you help with?', 'Colleges in Nagpur, Pune and Mumbai, and other cities where the student wants to study. For engineering and medical seats we also guide the official counselling rounds: see [MHT CET counselling](/mht-cet-counselling-nagpur), [JoSAA counselling](/josaa-counselling-nagpur) and [NEET counselling](/neet-counselling-maharashtra).'],
+      ['Can you guarantee admission to a particular college?', 'No. Admission depends on merit, category, seats and each college\u2019s rules. We help you build a realistic list with a backup, so you are not left without a seat.'],
+      ['Is it available online?', 'Yes. Sessions are available at our Sitabuldi, Nagpur office or online for families anywhere in India, in English, Hindi or Marathi.'],
+    ],
+    blog: ['questions-to-ask-before-choosing-a-college', 'fyjc-11th-admission-nagpur', 'engineering-colleges-in-nagpur-admission', 'medical-colleges-in-nagpur-mbbs-bds-bams'],
+  },
+  {
     slug: 'career-counselling-after-12th-nagpur',
     menu: 'Career counselling after 12th',
     title: 'Career Counselling After 12th in Nagpur | Career Ka Dost',
@@ -292,6 +347,8 @@ export const SERVICES = [
     h1: 'Career counselling after 12th',
     intro: 'Class 12 results, entrance exam scores and a long list of courses - and only a few weeks to decide. We help students from Science, Commerce and Arts, and their parents, choose a course and a college that fit the student, the marks and the budget. In our Nagpur office or online.',
     plan: 'Future Blueprint Session',
+    // The service as named and described on the Google Business Profile (word for word; keep the two the same).
+    gbp: ["Career Counselling After 12th", "Course and career guidance after 12th for students and parents: choosing the right degree, college and career path based on marks, interests and aptitude. Available online across India and in person at our Sitabuldi, Nagpur office."],
     help: [
       'A one-to-one discussion of interests, marks, entrance scores, budget and preferred cities - with parents in the room.',
       'An aptitude and interest assessment where it helps, explained in plain language.',
@@ -327,6 +384,8 @@ export const SERVICES = [
     h1: 'BHMS, BAMS and BUMS admission counselling in Nagpur',
     intro: 'Admission to BAMS (Ayurveda), BHMS (Homoeopathy) and BUMS (Unani) is based on your NEET UG score. We guide students and parents through Maharashtra state counselling and All India Quota AYUSH counselling, from choosing colleges to reporting for admission. In Nagpur or online.',
     plan: 'Medical Counselling',
+    // The service as named and described on the Google Business Profile (word for word; keep the two the same).
+    gbp: ["AYUSH Admission Counselling (BAMS, BHMS, BUMS)", "Admission guidance for AYUSH courses in Maharashtra (BAMS, BHMS, BUMS): state quota and all-India quota counselling, college comparison, fee and cut-off understanding, and choice filling support for Nagpur and other colleges."],
     help: [
       'Understanding the two main routes: Maharashtra state quota counselling by the State CET Cell, and AYUSH All India Quota counselling by AACCC (Ministry of Ayush).',
       'A realistic college list for your NEET score and category, using previous years’ official cut-offs.',
@@ -359,6 +418,8 @@ export const SERVICES = [
     h1: 'Physiotherapy (BPTh) and allied health admission guidance',
     intro: 'Physiotherapy and other allied health courses lead to hands-on careers in hospitals, sports, rehabilitation and clinics. In Maharashtra, admission to BPTh, BOTh, BASLP and similar courses is through the State CET Cell, based on NEET UG scores. We help you choose the course and the college, and guide you through every round.',
     plan: 'Medical Counselling',
+    // The service as named and described on the Google Business Profile (word for word; keep the two the same).
+    gbp: ["Physiotherapy (BPTH) and Allied Health Admission Guidance", "Admission guidance for physiotherapy (BPTH) and allied health courses (BOTH, BASLP, BP&O, BNYS) through the Maharashtra CET Cell rounds: seat and cut-off understanding, college selection and choice filling support for students in Nagpur and Maharashtra."],
     help: [
       'Explaining the courses: BPTh (physiotherapy), BOTh (occupational therapy), BASLP (audiology and speech-language pathology), B.P&O (prosthetics and orthotics) and related options.',
       'Checking eligibility and the admission route for each course for the current year.',
@@ -374,8 +435,9 @@ export const SERVICES = [
     ],
     faqs: [
       ['How do I get admission to BPTh in Maharashtra?', 'Through the State CET Cell’s counselling for health science courses, which uses NEET UG scores. The exact rules, dates and eligibility are in each year’s official information brochure.'],
-      ['Is physiotherapy a good career?', 'It suits students who like working with people and want a practical, hands-on job. Physiotherapists work in hospitals, sports teams, rehabilitation centres and their own clinics.'],
+      ['Is physiotherapy a good career?', 'It suits students who like working with people and want a practical, hands-on profession. Physiotherapists work in hospitals, sports teams, rehabilitation centres and their own clinics.'],
       ['What other allied health courses are there?', 'Occupational therapy (BOTh), audiology and speech-language pathology (BASLP), and prosthetics and orthotics (B.P&O), among others.'],
+      ['Do you guide paramedical admissions too?', 'Yes. Along with physiotherapy (BPTh), we guide admission to paramedical and allied health courses such as BOTh, BASLP, B.P&O and BNYS through the Maharashtra State CET Cell rounds: seats, cut-offs, college selection and choice filling.'],
       ['Do you guarantee admission?', 'No. Allotment depends on merit, category and seat availability. We help you make the best choices with the facts available.'],
     ],
     blog: ['maharashtra-neet-counselling-state-quota-mbbs-bams-bds', 'career-options-after-12th-science-pcm-pcb', 'questions-to-ask-before-choosing-a-college'],
@@ -389,6 +451,8 @@ export const SERVICES = [
     h1: 'Career counselling for Bhandara, Chandrapur, Wardha and Gondia students',
     intro: 'Our office is in Sitabuldi, Nagpur, but many of the families we guide live outside the city. Students from Bhandara, Chandrapur, Wardha, Gondia, Amravati, Yavatmal, Gadchiroli, Umred, Ramtek, Pune and other places can visit us in Nagpur or take the full session online - in English, Hindi or Marathi.',
     plan: 'Future Blueprint Session',
+    // The service as named and described on the Google Business Profile (word for word; keep the two the same).
+    gbp: ["Career Counseling for Students", "One-to-one career counseling for school and college students: understanding interests, aptitude and marks, then choosing the right stream, course and career path. Online or at our Sitabuldi, Nagpur office, in English, Hindi or Marathi."],
     help: [
       'The same one-to-one counselling online as in our office: stream choice, course choice and admission guidance.',
       'An in-person session at our Sitabuldi office when the family can travel to Nagpur.',

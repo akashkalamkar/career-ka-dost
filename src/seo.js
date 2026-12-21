@@ -13,9 +13,9 @@ import { FOUNDER } from './config/site.js'
  */
 
 export const SITE_URL = 'https://www.careerkadost.com'
-export const SITE_TITLE = 'Career Counselling in Nagpur & Maharashtra | Career Ka Dost'
+export const SITE_TITLE = 'Career Counselling in Nagpur | Career Ka Dost'
 const SITE_DESCRIPTION =
-  'Career counsellor in Nagpur since 2023: 20,000+ students guided, 4.9 on Google. Stream choice, NEET, MHT CET, JoSAA, DMIT - in Sitabuldi or online.'
+  'Career counselling and college admission guidance in Sitabuldi, Nagpur: after 10th & 12th, NEET, JoSAA, DMIT. English, Hindi, Marathi. In person or online.'
 
 /** The public pages (the staff portal is left out on purpose). */
 export const PAGES = {
@@ -32,9 +32,9 @@ export const PAGES = {
     description: 'Career counselling services and fees: Future Blueprint session, DMIT, engineering (JoSAA, MHT CET) and medical counselling, admission guidance, school sessions.',
   },
   '/career-test': {
-    title: 'Career test',
-    fullTitle: 'Career Aptitude Test & Psychometric Assessment in Nagpur',
-    description: 'Career aptitude test and psychometric career assessment in Nagpur: take it online, then discuss the results with a Career Ka Dost counsellor.',
+    title: 'Career DNA Test',
+    fullTitle: 'Career DNA Test: Psychometric Test for Students in Nagpur',
+    description: 'Career DNA Test: psychometric test for students after 10th, 12th or graduation. Interest and personality analysis, career report, counsellor in Nagpur.',
   },
   '/results': {
     title: 'Results & testimonials',
@@ -57,9 +57,9 @@ export const PAGES = {
     description: 'Answers to common questions about career counselling, DMIT, NEET, JEE and MHT CET counselling, fees and booking a session with Career Ka Dost, Nagpur.',
   },
   '/contact': {
-    title: 'Book counselling',
-    fullTitle: 'Book a Career Counsellor – Nagpur & Online | Career Ka Dost',
-    description: 'Book career counselling with Career Ka Dost: Buty Chambers, Sitabuldi, Nagpur (Mon-Sat, 10 am-6 pm) or online across India. Call, WhatsApp or send the form.',
+    title: 'Contact',
+    fullTitle: 'Career Ka Dost, Sitabuldi Nagpur: Address and Map',
+    description: 'Career Ka Dost | Career Counselling, 2nd Floor, Buty Chambers, Opposite Fortune Mall, Sitabuldi, Nagpur 440012. Mon-Sat 10 am-6 pm. Call or WhatsApp.',
   },
   '/book-counselling': {
     title: 'Book a session',
@@ -185,6 +185,21 @@ function extraJsonLd(key) {
     ]
   }
   if (key === '/faq') return [faqPage(FAQS.map((f) => [f.q, f.a]))]
+  if (key === '/career-test') {
+    // The Career DNA Test, as named on the Google Business Profile (Products).
+    return [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'Career DNA Test: Psychometric Test for Students',
+        serviceType: 'Psychometric test',
+        description: 'A psychometric test for students after 10th, 12th and graduation: interest analysis, personality analysis, a detailed career recommendation report and a future roadmap, explained by a career counsellor to the student and parents.',
+        provider: { '@id': BUSINESS_ID, '@type': 'LocalBusiness', name: 'Career Ka Dost | Career Counselling' },
+        areaServed: [{ '@type': 'City', name: 'Nagpur' }, { '@type': 'Country', name: 'India' }],
+        url: `${SITE_URL}/career-test`,
+      },
+    ]
+  }
   if (key === '/career-counselling-in-nagpur') {
     return [
       faqPage(HUB.faqs),
@@ -202,7 +217,23 @@ function extraJsonLd(key) {
   }
   if (key === `/${NEET_DOCUMENTS.slug}`) return [faqPage(NEET_DOCUMENTS.faqs)]
   const service = SERVICES.find((sv) => key === `/${sv.slug}`)
-  return service ? [faqPage(service.faqs)] : []
+  if (!service) return []
+  // The service as it is named and described on the Google Business Profile (services.js `gbp`).
+  const [gbpName, gbpText] = service.gbp || [service.h1, service.description]
+  return [
+    faqPage(service.faqs),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: gbpName,
+      serviceType: gbpName,
+      description: gbpText,
+      provider: { '@id': BUSINESS_ID, '@type': 'LocalBusiness', name: 'Career Ka Dost | Career Counselling' },
+      areaServed: service.slug === 'online-career-counselling-maharashtra' ? { '@type': 'Country', name: 'India' } : [{ '@type': 'City', name: 'Nagpur' }, { '@type': 'State', name: 'Maharashtra' }],
+      availableChannel: { '@type': 'ServiceChannel', serviceLocation: { '@id': BUSINESS_ID }, availableLanguage: ['English', 'Hindi', 'Marathi'] },
+      url: `${SITE_URL}/${service.slug}`,
+    },
+  ]
 }
 
 /** Every address that gets its own ready-made page and a place in the sitemap. */
