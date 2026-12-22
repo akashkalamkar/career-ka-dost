@@ -33,6 +33,18 @@ export const PRICING_CATEGORIES = [
         price: '₹2,000',
         unit: 'per student',
       },
+      {
+        // Price from the Google Business Profile product "Career DNA Test" (22 Dec 2026). Keep the two the same.
+        name: 'Career DNA Test',
+        note: '(Psychometric Test)',
+        for: 'Students after 10th, 12th or graduation',
+        text: 'An online psychometric test with interest and personality analysis, and a career report explained by a counsellor.',
+        includes: ['Interest analysis', 'Personality analysis', 'Career recommendation report and roadmap', 'Counsellor explains the report'],
+        more: [['About the Career DNA Test', '/career-test']],
+        originalPrice: '₹499',
+        price: '₹214',
+        unit: 'per student',
+      },
     ],
   },
   {

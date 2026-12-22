@@ -91,7 +91,15 @@ export function CareerTest() {
               title="Career DNA Test"
               subtitle="A psychometric test for students after 10th, 12th and graduation, to choose a stream, course or career with clarity. Take the test online, then talk the report through with a counsellor who knows what to do next."
             />
-            <div className="-mt-6 flex flex-col gap-3 sm:flex-row">
+            {/* Price from the Google Business Profile product (22 Dec 2026); also in src/config/pricing.js and the fees article. */}
+            <p className="-mt-6 mb-6 flex flex-wrap items-baseline gap-x-2">
+              <span className="sr-only">Original price </span>
+              <span className="text-lg text-mute line-through">₹499</span>
+              <span className="sr-only">Offer price </span>
+              <span className="font-display text-3xl font-extrabold">₹214</span>
+              <span className="text-sm font-semibold text-mute">per student, report explained by a counsellor</span>
+            </p>
+            <div className="flex flex-col gap-3 sm:flex-row">
               <button type="button" onClick={() => setChoosing(true)} className={btnPrimary}>
                 Start the test
               </button>
