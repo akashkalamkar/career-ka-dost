@@ -10,7 +10,7 @@ export const HUB = {
   h1: 'Career counselling in Nagpur',
   intro: [
     'Career Ka Dost is a career counselling and college admission guidance centre in Sitabuldi, Nagpur, opposite Fortune Mall. Founded in 2023 by Bharat Rai, we have counselled 20,000+ students across India. We help students from Class 9 onwards, and their parents, choose a stream, a course, an entrance route and a college, with honest advice and a clear plan.',
-    'Sessions are held at our Nagpur office or online, in English, Hindi or Marathi. Whether your child is confused after 10th, preparing for NEET or JEE, or looking for admission guidance after 12th, you can start with one conversation.',
+    'Sessions are held at our Nagpur office, or online for families anywhere in Maharashtra or India, in English, Hindi or Marathi. Whether your child is confused after 10th, preparing for NEET or JEE, or looking for admission guidance after 12th, you can start with one conversation.',
   ],
   whoNeeds: [
     'In Class 9 or 10, to choose between Science, Commerce and Arts with [facts and an aptitude check](/career-counselling-after-10th-nagpur), not pressure.',

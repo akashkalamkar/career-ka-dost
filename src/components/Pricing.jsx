@@ -139,7 +139,7 @@ export function Pricing() {
         <SectionHeading as="h1"
           eyebrow="Services and pricing"
           title="Clear services. Honest pricing."
-          subtitle="Pick the service that fits your situation. We will confirm the fee for any service with you before you pay."
+          subtitle="Pick the service that fits your situation. Visit our Sitabuldi, Nagpur office, or take any service online from anywhere in Maharashtra or India. We will confirm the fee with you before you pay."
           art={<CoinsArt />}
         />
 

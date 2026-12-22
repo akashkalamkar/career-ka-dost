@@ -114,6 +114,7 @@ export function Footer() {
               {SITE.addressLine}
             </Row>
             <li className="pl-12 text-sm font-semibold text-ink-soft">{SITE.hoursText}</li>
+            <li className="pl-12 text-sm text-ink-soft">Online sessions for students anywhere in Maharashtra and India.</li>
           </ul>
           <div className="group relative mt-6 overflow-hidden border border-line">
             <iframe

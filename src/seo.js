@@ -195,7 +195,7 @@ function extraJsonLd(key) {
         serviceType: 'Psychometric test',
         description: 'A psychometric test for students after 10th, 12th and graduation: interest analysis, personality analysis, a detailed career recommendation report and a future roadmap, explained by a career counsellor to the student and parents.',
         provider: { '@id': BUSINESS_ID, '@type': 'LocalBusiness', name: 'Career Ka Dost | Career Counselling' },
-        areaServed: [{ '@type': 'City', name: 'Nagpur' }, { '@type': 'Country', name: 'India' }],
+        areaServed: [{ '@type': 'City', name: 'Nagpur' }, { '@type': 'State', name: 'Maharashtra' }, { '@type': 'Country', name: 'India' }],
         url: `${SITE_URL}/career-test`,
       },
     ]
@@ -210,7 +210,7 @@ function extraJsonLd(key) {
         name: 'Career counselling in Nagpur',
         description: HUB.description,
         provider: { '@id': BUSINESS_ID, '@type': 'LocalBusiness', name: 'Career Ka Dost | Career Counselling' },
-        areaServed: { '@type': 'City', name: 'Nagpur' },
+        areaServed: [{ '@type': 'City', name: 'Nagpur' }, { '@type': 'State', name: 'Maharashtra' }, { '@type': 'Country', name: 'India' }],
         url: `${SITE_URL}/career-counselling-in-nagpur`,
       },
     ]
@@ -229,7 +229,8 @@ function extraJsonLd(key) {
       serviceType: gbpName,
       description: gbpText,
       provider: { '@id': BUSINESS_ID, '@type': 'LocalBusiness', name: 'Career Ka Dost | Career Counselling' },
-      areaServed: service.slug === 'online-career-counselling-maharashtra' ? { '@type': 'Country', name: 'India' } : [{ '@type': 'City', name: 'Nagpur' }, { '@type': 'State', name: 'Maharashtra' }],
+      // In person in Nagpur (schools: at the school, anywhere), online across Maharashtra and India (owner, 22 Dec 2026).
+      areaServed: service.slug === 'online-career-counselling-maharashtra' ? { '@type': 'Country', name: 'India' } : [{ '@type': 'City', name: 'Nagpur' }, { '@type': 'State', name: 'Maharashtra' }, { '@type': 'Country', name: 'India' }],
       availableChannel: { '@type': 'ServiceChannel', serviceLocation: { '@id': BUSINESS_ID }, availableLanguage: ['English', 'Hindi', 'Marathi'] },
       url: `${SITE_URL}/${service.slug}`,
     },

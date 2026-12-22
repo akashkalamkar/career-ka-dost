@@ -25,6 +25,28 @@ const REVIEWS_FOR = {
   'career-counselling-vidarbha': ['Prajwal Gaikwad', 'Vedanshi Tamrakar'],
 }
 
+/** How a service can be taken. Every service is online too; only office visits are in Nagpur. A service can override this with `modes` in services.js. */
+const DEFAULT_MODES = [
+  ['In person', 'At our office in Sitabuldi, Nagpur (opposite Fortune Mall).'],
+  ['Online', 'By video call from anywhere in Maharashtra or India, in English, Hindi or Marathi.'],
+]
+
+function Modes({ modes }) {
+  return (
+    <div>
+      <h2 className="font-display text-3xl font-extrabold tracking-tight">How you can take this service</h2>
+      <ul className={`mt-6 grid gap-4 ${modes.length > 1 ? 'sm:grid-cols-2' : ''}`}>
+        {modes.map(([title, text]) => (
+          <li key={title} className="border border-line border-t-4 border-t-brand bg-white p-5">
+            <p className="font-display text-lg font-extrabold">{title}</p>
+            <p className="mt-1 text-ink-soft">{text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 const planNamed = (name) => PRICING_CATEGORIES.flatMap((c) => c.plans).find((p) => p.name === name)
 
 /** The fee box: the same price as on the Pricing page (crossed-out original, then the price). */
@@ -112,6 +134,8 @@ export function ServicePage({ slug }) {
       <section className="py-16 md:py-20">
         <div className={`${container} grid gap-12 lg:grid-cols-12`}>
           <div className="space-y-14 lg:col-span-8">
+            <Modes modes={s.modes || DEFAULT_MODES} />
+
             <div>
               <h2 className="font-display text-3xl font-extrabold tracking-tight">How we help</h2>
               <ul className="mt-6 space-y-4 text-lg leading-relaxed text-ink-soft">

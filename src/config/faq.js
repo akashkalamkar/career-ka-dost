@@ -14,6 +14,11 @@ export const FAQS = [
   },
   {
     category: 'Getting started',
+    q: 'Can I take your services online from another city or state?',
+    a: 'Yes. Office visits are at our Sitabuldi, Nagpur office, and every service is also available online by video call for students and parents anywhere in Maharashtra or India, in English, Hindi or Marathi. Two exceptions: the DMIT fingerprint scan needs one visit to our Nagpur office (the report counselling can then be online), and school sessions are held in person at the school, wherever the school is.',
+  },
+  {
+    category: 'Getting started',
     q: 'How do I book a session?',
     a: 'Fill in the form on the Contact page, message us on WhatsApp, or call us. We reply on WhatsApp to confirm your session.',
   },
