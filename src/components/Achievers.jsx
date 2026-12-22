@@ -27,6 +27,8 @@ export function Achievers() {
                   src={s.photo}
                   alt={`${s.name}, ${ACHIEVERS_ROUND} college allotment`}
                   loading="lazy"
+                  width={s.width}
+                  height={s.height}
                   className="max-h-full w-auto max-w-full object-contain drop-shadow-[0_14px_14px_rgba(0,0,0,0.18)] [transform:translateZ(50px)]"
                 />
               </div>

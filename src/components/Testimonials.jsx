@@ -101,7 +101,7 @@ function Card({ t }) {
             <p className="text-[10px] italic text-black">{t.status}</p>
           </div>
           <div className="h-[100px] w-[100px] shrink-0 overflow-hidden rounded-[14px]">
-            {t.photo ? <img src={t.photo} alt={t.name} loading="lazy" className="h-full w-full object-cover" /> : <DummyPhoto />}
+            {t.photo ? <img src={t.photo} alt={t.name} loading="lazy" width={100} height={100} className="h-full w-full object-cover" /> : <DummyPhoto />}
           </div>
         </div>
         <div className="mt-3">

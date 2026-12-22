@@ -1,3 +1,5 @@
+import { SITE } from './site.js'
+
 /**
  * The "Career Counselling in Nagpur" page (NagpurHub.jsx): the main page for the search "career counselling in
  * Nagpur", linking to every service page. Wording of the five session descriptions is the same as on the Google
@@ -41,7 +43,7 @@ export const HUB = {
   ],
   chooseBest: [
     'Families often search for the best career counselling in Nagpur, or the best career counsellor in Nagpur. There is no single best choice for every child, but the best career counselling has clear signs: the counsellor listens first, uses a proper assessment, explains the options with facts, includes parents, quotes the fee before you pay, and never guarantees a result.',
-    'Compare more than one service, read the Google reviews, and ask the questions in our guide, [how to find the best career counsellor in Nagpur](/blog/career-counselling-in-nagpur-how-to-choose-a-career-counsellor). Career Ka Dost is rated 4.9 on Google by 141 reviewers, and we are happy for you to compare.',
+    `Compare more than one service, read the Google reviews, and ask the questions in our guide, [how to find the best career counsellor in Nagpur](/blog/career-counselling-in-nagpur-how-to-choose-a-career-counsellor). Career Ka Dost is rated ${SITE.googleRating} on Google by ${SITE.googleReviewCount} reviewers, and we are happy for you to compare.`,
   ],
   areas: 'If you are looking for career counselling in Dharampeth, Nagpur, or in Sadar, Civil Lines, Ramdaspeth, Manish Nagar, Pratap Nagar or any other part of the city, our Sitabuldi office is in the centre of Nagpur, and sessions are also available online.',
   steps: [
@@ -59,8 +61,9 @@ export const HUB = {
     ['Where can I find career counselling in Nagpur?', 'Career Ka Dost is on the 2nd Floor, Buty Chambers, opposite Fortune Mall, Sitabuldi, Nagpur 440012. We are open Monday to Saturday, 10 am to 6 pm. Sessions are also available online.'],
     ['Is there a career counsellor near me in Nagpur?', 'Our office in Sitabuldi is in the centre of Nagpur. If travelling is difficult, you can take the full session online from home.'],
     ['When should a student take career counselling?', 'Class 9 or 10 is ideal, before choosing a stream. It is also very useful in Class 11 and 12, after the NEET, JEE or MHT CET result, and during graduation.'],
-    ['How much does career counselling cost in Nagpur?', 'Our Future Blueprint Session is ₹214 per session. Other services, such as DMIT, engineering and medical counselling, are listed with their fees on our services and fees page, and every fee is confirmed with you before you pay.'],
-    ['What is the best career counselling in Nagpur?', 'The best career counselling is the one that suits your child: a one-to-one conversation where the counsellor listens first, uses a proper assessment, explains the options with facts and does not promise results. Compare services, read the reviews and ask what is included. Career Ka Dost is rated 4.9 on Google by 141 reviewers.'],
+    ['How much does career counselling cost in Nagpur?', 'Our Future Blueprint Session is ₹214 per session. Other services, such as DMIT, engineering and medical counselling, are listed with their fees on our services and fees page, and every fee is confirmed with you before you pay. Our guide to [career counselling fees in Nagpur](/blog/career-counselling-fees-nagpur) explains what decides the fee and what to ask.'],
+    ['Is there free career counselling in Nagpur?', 'Yes. Under our Smart Admission Program (SAP) the first counselling session is free for every family, at our Sitabuldi, Nagpur office or online. See [college admission guidance (SAP)](/college-admission-guidance-nagpur). You can also start with our free [stream quiz](/stream-quiz).'],
+    ['What is the best career counselling in Nagpur?', `The best career counselling is the one that suits your child: a one-to-one conversation where the counsellor listens first, uses a proper assessment, explains the options with facts and does not promise results. Compare services, read the reviews and ask what is included. Career Ka Dost is rated ${SITE.googleRating} on Google by ${SITE.googleReviewCount} reviewers.`],
     ['Who is the best career counsellor in Nagpur?', 'There is no single best counsellor for every child. Look for someone who listens first, is qualified, explains the options honestly and quotes the fee clearly. Read our guide on how to choose a career counsellor and compare the Google reviews of the counsellors you are considering.'],
     ['Where can I find career guidance near me?', 'If you are in Nagpur, our office in Sitabuldi is in the centre of the city, opposite Fortune Mall. If you live elsewhere, you can take the full career guidance session online.'],
     ['Do you provide career guidance for students after 10th in Nagpur?', 'Yes. We help Class 9 and 10 students choose between Science, Commerce and Arts using their interests, aptitude and marks, and we explain the career options after 10th.'],

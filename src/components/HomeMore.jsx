@@ -1,5 +1,5 @@
 import { POSTS } from '../config/blog'
-import { SERVICES } from '../config/services'
+import { SERVICE_LIST } from '../config/serviceMenu'
 import { container } from '../config/ui'
 import { ArrowIcon } from './icons'
 
@@ -100,7 +100,7 @@ export function HomeMore() {
 
         <h2 className="mt-12 font-display text-2xl font-extrabold">Our services</h2>
         <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {SERVICES.map((sv) => (
+          {SERVICE_LIST.map((sv) => (
             <li key={sv.slug}>
               <a href={`/${sv.slug}`} className="flex h-full flex-col border border-line border-t-4 border-t-brand bg-white p-5 transition hover:-translate-y-0.5 hover:shadow-lg">
                 <span className="text-xs font-bold uppercase tracking-[0.16em] text-brass">{sv.eyebrow}</span>

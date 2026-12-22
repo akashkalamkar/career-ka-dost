@@ -1,5 +1,9 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/blog/mht-cet-cutoff-nagpur-engineering-colleges", "destination": "/mht-cet-counselling-nagpur", "permanent": true },
+    { "source": "/blog/vnit-nagpur-cutoff-josaa", "destination": "/josaa-counselling-nagpur", "permanent": true }
+  ],
   "rewrites": [{ "source": "/((?!.*\\.).*)", "destination": "/index.html" }],
   "headers": [
     {

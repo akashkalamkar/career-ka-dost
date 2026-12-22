@@ -7,6 +7,7 @@ import { formatDate } from '../utils/date'
 import { bookProps } from '../utils/leadForm'
 import { ArrowIcon } from './icons'
 import { ShareWhatsApp } from './ShareButtons'
+import { loadPostBody, postBody } from '../utils/postBody'
 
 /**
  * Text with links: "[Book counselling](/contact)" in a post's text becomes a link to that page, so posts
@@ -106,6 +107,19 @@ export function BlogPost({ slug }) {
   const post = POSTS.find((p) => p.slug === slug)
   const related = post ? relatedTo(post, 4) : []
   const articleRef = useRef(null)
+  // The article's text arrives as its own small file in the built site (see src/utils/postBody.js).
+  const [fetched, setFetched] = useState(null)
+  const body = post ? postBody(post) || (fetched && fetched.slug === post.slug ? fetched.body : null) : null
+  useEffect(() => {
+    if (!post || postBody(post)) return undefined
+    let live = true
+    loadPostBody(post)
+      .then((b) => live && setFetched({ slug: post.slug, body: b }))
+      .catch(() => live && setFetched({ slug: post.slug, body: [{ type: 'p', text: 'This article could not be loaded. Please check your internet connection and refresh the page.' }] }))
+    return () => {
+      live = false
+    }
+  }, [post])
 
   if (!post) {
     return (
@@ -122,7 +136,7 @@ export function BlogPost({ slug }) {
 
   const [next, ...more] = related
   const url = `https://www.careerkadost.com/blog/${post.slug}`
-  const headings = post.body.filter((b) => b.type === 'h').map((b) => b.text)
+  const headings = (body || []).filter((b) => b.type === 'h').map((b) => b.text)
 
   return (
     <article ref={articleRef} className="py-16 md:py-24">
@@ -164,7 +178,8 @@ export function BlogPost({ slug }) {
           <Contents headings={headings} />
 
           <div className="mt-10 space-y-5 text-lg leading-[1.85] text-ink-soft">
-            {post.body.map((b, i) =>
+            {body ? null : <p className="text-mute">Loading the article...</p>}
+            {(body || []).map((b, i) =>
               b.type === 'h' ? (
                 <h2 key={i} id={idOf(b.text)} className="!mt-10 scroll-mt-28 font-display text-2xl font-extrabold text-ink md:text-3xl">
                   {b.text}

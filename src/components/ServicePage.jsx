@@ -26,6 +26,9 @@ const REVIEWS_FOR = {
 }
 
 /** How a service can be taken. Every service is online too; only office visits are in Nagpur. A service can override this with `modes` in services.js. */
+/** The one-line "where" under each service heading. Nagpur first (office), then online. A service can override it with `reach`. */
+const DEFAULT_REACH = 'Nagpur office · Online across Maharashtra and India'
+
 const DEFAULT_MODES = [
   ['In person', 'At our office in Sitabuldi, Nagpur (opposite Fortune Mall).'],
   ['Online', 'By video call from anywhere in Maharashtra or India, in English, Hindi or Marathi.'],
@@ -105,6 +108,7 @@ export function ServicePage({ slug }) {
         <div className={container}>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-brass">{s.eyebrow}</p>
           <h1 className="mt-3 max-w-3xl text-balance font-display text-4xl font-extrabold leading-[1.1] tracking-tight md:text-6xl">{s.h1}</h1>
+          <p className="mt-5 inline-block bg-brand px-3 py-1.5 text-sm font-bold">{s.reach || DEFAULT_REACH}</p>
           {s.gbp ? (
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">
               <strong className="text-ink">{s.gbp[0]}:</strong> {s.gbp[1]}

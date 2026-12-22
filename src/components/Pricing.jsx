@@ -123,7 +123,7 @@ function PlanCard({ plan: basePlan }) {
           </div>
         ) : SERVICES.find((x) => x.plan === plan.name) ? (
           <a href={`/${SERVICES.find((x) => x.plan === plan.name).slug}`} className="mt-3 block text-center text-sm font-bold underline decoration-brand decoration-2 underline-offset-4">
-            Know more
+            More about {plan.name}
           </a>
         ) : null}
         </div>

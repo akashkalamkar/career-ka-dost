@@ -17,7 +17,7 @@ export function WhyChooseUs() {
       <div className={container}>
         <SectionHeading
           eyebrow="Why Career Ka Dost"
-          title="Guidance you can trust, because this decision shapes decades."
+          title="Honest guidance, because this decision shapes decades."
           subtitle="We combine assessments with a personal approach, so no career decision is made in confusion or under pressure."
         />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

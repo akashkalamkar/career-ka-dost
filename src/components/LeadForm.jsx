@@ -34,7 +34,7 @@ export function LeadForm() {
             <SectionHeading as="h1"
               eyebrow="Contact us"
               title="Visit Career Ka Dost in Sitabuldi, Nagpur"
-              subtitle="Tell us a little about you and we'll reply on WhatsApp. No spam, just one focused conversation about your next step. Sessions are held at our office in Sitabuldi, Nagpur, or online for students and parents anywhere in India - for career planning, DMIT report counselling, MHT CET and NEET counselling, and admission guidance."
+              subtitle="Tell us a little about yourself and we'll reply on WhatsApp. No spam, just one focused conversation about your next step. Sessions are held at our office in Sitabuldi, Nagpur, or online for students and parents anywhere in India - for career planning, DMIT report counselling, MHT CET and NEET counselling, and admission guidance."
             />
             <div className="space-y-4">
               <InfoCard icon={PhoneIcon} label="Call">

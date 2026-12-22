@@ -1,10 +1,11 @@
-import { defineConfig } from 'vite'
+import { defineConfig, normalizePath } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath } from 'node:url'
 import { POSTS } from './src/config/blog.js'
 import { allPaths, SITE_URL } from './src/seo.js'
 import { prerender } from './scripts/prerender.js'
+import { postSearchText } from './src/utils/postSearchText.js'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
 // lastmod: the post's `updated` date if it has one, else its publish date; the blog list gets the newest of them.
@@ -19,6 +20,37 @@ function sitemap() {
       const urls = allPaths().map((p) => `  <url><loc>${SITE_URL}${p}</loc>${lastmod[p] ? `<lastmod>${lastmod[p]}</lastmod>` : ''}</url>`)
       const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: xml })
+    },
+  }
+}
+
+/**
+ * In the built website, each blog article's text becomes its own small file, downloaded only when that
+ * article is opened; every other page then loads about 200 KB less code. The article list itself (titles,
+ * dates, summaries) stays in the main file. src/config/blog.js is still the one place to edit posts.
+ * Not used while developing, nor for the pages prepared for Google (scripts/prerender.js), which get the full text.
+ */
+function blogSplit() {
+  const blogFile = normalizePath(fileURLToPath(new URL('./src/config/blog.js', import.meta.url)))
+  const prefix = 'virtual:ckd-post-body/'
+  return {
+    name: 'ckd-blog-split',
+    apply: 'build',
+    enforce: 'pre',
+    resolveId(id) {
+      return id.startsWith(prefix) ? `\0${id}` : null
+    },
+    load(id) {
+      if (id.startsWith(`\0${prefix}`)) {
+        const post = POSTS.find((p) => p.slug === id.slice(prefix.length + 1))
+        return `export default ${JSON.stringify(post.body)}\n`
+      }
+      if (normalizePath(id.split('?')[0]) !== blogFile) return null
+      const items = POSTS.map(({ body, ...meta }) => {
+        if (!Array.isArray(body)) throw new Error(`blog post ${meta.slug} has no body`)
+        return `  { ...${JSON.stringify({ ...meta, searchText: postSearchText({ ...meta, body }) })}, loadBody: () => import(${JSON.stringify(prefix + meta.slug)}).then((m) => m.default) }`
+      })
+      return `export const POSTS = [\n${items.join(',\n')}\n]\n`
     },
   }
 }
@@ -51,5 +83,5 @@ function viteBase() {
 
 export default defineConfig({
   base: viteBase(),
-  plugins: [react(), tailwindcss(), sitemap(), prerenderPages()],
+  plugins: [blogSplit(), react(), tailwindcss(), sitemap(), prerenderPages()],
 })

@@ -77,7 +77,7 @@ export function Results() {
             <ul className="mt-8 grid gap-4 sm:grid-cols-2">
               {FOUNDER.awards.map((a) => (
                 <Tilt key={a.name} as="li" max={10} className="flex items-center gap-4 border border-line border-l-4 border-l-brand bg-white p-4 font-semibold hover:shadow-xl">
-                  <img src={a.logo} alt={`${a.name} logo`} loading="lazy" className="h-12 w-12 shrink-0 object-contain [transform:translateZ(24px)]" />
+                  <img src={a.logo} alt={`${a.name} logo`} loading="lazy" width={48} height={48} className="h-12 w-12 shrink-0 object-contain [transform:translateZ(24px)]" />
                   <span className="[transform:translateZ(16px)]">{a.name}</span>
                 </Tilt>
               ))}

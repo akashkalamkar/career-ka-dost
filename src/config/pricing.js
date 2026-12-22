@@ -84,7 +84,7 @@ export const PRICING_CATEGORIES = [
         name: 'School Awareness Sessions',
         for: 'Schools and institutions',
         text: 'Career awareness and future-decision sessions for schools.',
-        includes: ['Career awareness session', 'Future-decision guidance', 'Delivered for your students'],
+        includes: ['Career awareness session', 'Future-decision guidance', 'Held at your school'],
         price: '',
         priceText: 'Price depends on the school, number of students and sessions',
         unit: 'per session',
@@ -105,13 +105,13 @@ export const SERVICE_FINDER = [
     id: 'c12',
     label: 'Class 11 or 12, NEET or JEE',
     hint: 'Choosing a course or heading to counselling rounds',
-    picks: ['DMIT (Test & Report Counselling)', 'Engineering Counselling', 'Medical Counselling'],
+    picks: ['Engineering Counselling', 'Medical Counselling', 'DMIT (Test & Report Counselling)'],
   },
   {
     id: 'other',
     label: 'Law, BBA, MBA, B.Sc, BCA',
     hint: 'Applying to other courses',
-    picks: ['Admission Guidance', 'DMIT (Test & Report Counselling)', 'Future Blueprint Session'],
+    picks: ['Admission Guidance (SAP: first session free)', 'DMIT (Test & Report Counselling)', 'Future Blueprint Session'],
   },
   {
     id: 'school',
@@ -123,6 +123,6 @@ export const SERVICE_FINDER = [
     id: 'unsure',
     label: 'Not sure yet',
     hint: 'Start with the basics',
-    picks: ['DMIT (Test & Report Counselling)', 'Future Blueprint Session'],
+    picks: ['Future Blueprint Session', 'Admission Guidance (SAP: first session free)', 'DMIT (Test & Report Counselling)'],
   },
 ]

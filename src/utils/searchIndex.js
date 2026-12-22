@@ -1,6 +1,7 @@
 import { SERVICES as SERVICE_PAGES } from '../config/services'
 import { FAQS } from '../config/faq'
 import { POSTS } from '../config/blog'
+import { postSearchText } from './postSearchText'
 import { PRICING_CATEGORIES } from '../config/pricing'
 import { PRIVACY, REFUND_POLICY, TERMS } from '../config/legal'
 import { RESOURCE_CLASSES } from '../config/resources'
@@ -77,7 +78,7 @@ const ARTICLES = POSTS.map((p) => ({
   title: p.title,
   detail: p.category,
   href: `/blog/${p.slug}`,
-  keywords: `${p.excerpt} ${p.body.map((b) => b.text ?? (b.items || (b.rows || []).flat()).join(' ')).join(' ')}`,
+  keywords: postSearchText(p),
 }))
 
 const DOWNLOADS = RESOURCE_CLASSES.flatMap((c) =>

@@ -1,4 +1,4 @@
-import { SERVICES } from '../config/services'
+import { FOOTER_SERVICES } from '../config/serviceMenu'
 import { SITE } from '../config/site'
 import { container } from '../config/ui'
 import { mailtoUrl, onEmailClick } from '../utils/email'
@@ -17,7 +17,6 @@ const EXPLORE = [
   { label: 'Career counselling in Nagpur', href: '/career-counselling-in-nagpur' },
   { label: 'About us', href: '/about' },
   { label: 'Pricing', href: '/pricing' },
-  { label: 'Career DNA Test', href: '/career-test' },
   { label: 'Results & testimonials', href: '/results' },
   { label: 'Free Resources', href: '/resources' },
   { label: 'Blog', href: '/blog' },
@@ -142,7 +141,7 @@ export function Footer() {
         <div className="border-t border-line pt-10 md:col-span-2 lg:col-span-12">
           <p className={head}>Services</p>
           <ul className="mt-5 gap-x-10 text-sm sm:columns-2 lg:columns-3">
-            {SERVICES.map((sv) => (
+            {FOOTER_SERVICES.map((sv) => (
               <li key={sv.slug} className="mb-3 break-inside-avoid">
                 <a className="underline-offset-4 transition hover:text-ink hover:underline" href={`/${sv.slug}`}>
                   {sv.menu}
