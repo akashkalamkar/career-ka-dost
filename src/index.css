@@ -1,5 +1,24 @@
 @import 'tailwindcss';
 
+/* Backup fonts sized to match Figtree, so text does not jump when Figtree finishes loading (layout shift / CLS). */
+@font-face {
+  font-family: 'Figtree Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  size-adjust: 100.69%;
+  ascent-override: 94.35%;
+  descent-override: 24.83%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2122, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Figtree Fallback Roboto';
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 100.79%;
+  ascent-override: 94.26%;
+  descent-override: 24.8%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2122, U+FEFF, U+FFFD;
+}
 /* Figtree served from this website (public/fonts), not from Google Fonts: one less outside server to wait for. */
 /* Poppins and Open Sans: only for the testimonial cards (same fonts as the Canva testimonial design). */
 @font-face {
@@ -88,8 +107,8 @@
 @source '../index.html';
 
 @theme {
-  --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Figtree', 'Figtree Fallback', 'Figtree Fallback Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Figtree', 'Figtree Fallback', 'Figtree Fallback Roboto', ui-sans-serif, system-ui, sans-serif;
 
   --color-ink: #1b1b1b;
   --color-ink-soft: #434343;
