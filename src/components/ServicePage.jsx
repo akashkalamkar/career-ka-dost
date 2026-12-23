@@ -1,6 +1,6 @@
 import { POSTS } from '../config/blog'
 import { PRICING_CATEGORIES } from '../config/pricing'
-import { OFFER, offerServiceText, useOfferActive, withOffer } from '../config/offer'
+import { offerServiceText, useOfferActive, withOffer } from '../config/offer'
 import { SERVICES } from '../config/services'
 import { SITE } from '../config/site'
 import { GOOGLE_REVIEWS, TESTIMONIALS } from '../config/testimonials'
@@ -61,7 +61,7 @@ function Fee({ plan: basePlan, note }) {
       <p className="text-xs font-bold uppercase tracking-[0.2em] text-brass">Fee</p>
       {plan && plan.offer ? (
         <p className="mt-3 inline-block bg-brand px-3 py-1 text-sm font-extrabold">
-          <span aria-hidden>🎄 </span>
+          <span aria-hidden>{plan.offer.emoji} </span>
           {plan.offer.title}: {plan.offer.validText}
         </p>
       ) : null}
@@ -77,7 +77,7 @@ function Fee({ plan: basePlan, note }) {
         </p>
       )}
       {plan && plan.offer ? (
-        <button type="button" onClick={() => openLeadForm({ service: offerServiceText(), source: `${OFFER.source} (DMIT page)` })} className={`${btnPrimary} mt-6 w-full`}>
+        <button type="button" onClick={() => openLeadForm({ service: offerServiceText(plan.offer), source: `${plan.offer.source} (DMIT page)` })} className={`${btnPrimary} mt-6 w-full`}>
           Book at {plan.offer.price}
         </button>
       ) : (

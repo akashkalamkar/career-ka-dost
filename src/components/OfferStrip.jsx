@@ -1,13 +1,13 @@
 import { useState } from 'react'
-import { OFFER, offerServiceText, useOfferActive } from '../config/offer'
+import { offerServiceText, useOfferActive } from '../config/offer'
 import { trackEvent } from '../utils/analytics'
 import { openLeadForm } from '../utils/leadForm'
 
-const CLOSED_KEY = `ckd_offer_closed_${OFFER.id}`
+const closedKey = (offer) => `ckd_offer_closed_${offer.id}`
 
-function readClosed() {
+function readClosed(offer) {
   try {
-    return sessionStorage.getItem(CLOSED_KEY) === '1'
+    return sessionStorage.getItem(closedKey(offer)) === '1'
   } catch {
     return false
   }
@@ -18,35 +18,36 @@ function readClosed() {
  * (see config/offer.js). Tapping it opens the booking form with the offer chosen. The ✕ hides it for this visit.
  */
 export function OfferStrip({ path }) {
-  const active = useOfferActive()
-  // Read once; the strip is never in the page prepared ahead of time (the offer check is false there), so this is safe.
-  const [closed, setClosed] = useState(readClosed)
+  const offer = useOfferActive()
+  // The ids of offers closed in this visit. The strip is never in the page prepared ahead of time (no offer there).
+  const [closedIds, setClosedIds] = useState([])
 
-  if (!active || closed || path === '/admin') return null
+  if (!offer || closedIds.includes(offer.id) || readClosed(offer) || path === '/admin') return null
 
   function book() {
-    trackEvent('offer_strip_click', { offer: OFFER.id })
-    openLeadForm({ service: offerServiceText(), source: OFFER.source })
+    trackEvent('offer_strip_click', { offer: offer.id })
+    openLeadForm({ service: offerServiceText(offer), source: offer.source })
   }
 
   function close() {
     try {
-      sessionStorage.setItem(CLOSED_KEY, '1')
+      sessionStorage.setItem(closedKey(offer), '1')
     } catch {
       /* ignore */
     }
-    setClosed(true)
+    setClosedIds((ids) => [...ids, offer.id])
   }
 
   return (
-    <div className="relative border-b border-brand-deep bg-brand text-ink print:hidden" role="region" aria-label={OFFER.title}>
+    <div className="relative border-b border-brand-deep bg-brand text-ink print:hidden" role="region" aria-label={offer.title}>
       <button type="button" onClick={book} className="block w-full py-2.5 pl-3 pr-10 sm:px-12 text-center text-sm leading-snug hover:bg-brand-deep md:text-base">
-        <span aria-hidden>🎄 </span>
-        <strong>{OFFER.title}:</strong> DMIT<span className="hidden sm:inline"> Test + Report Counselling</span>{' '}
+        <span aria-hidden>{offer.emoji} </span>
+        <strong>{offer.title}:</strong> DMIT<span className="hidden sm:inline"> Test + Report Counselling</span>{' '}
         <strong className="whitespace-nowrap">
-          {OFFER.price} <s className="font-semibold text-ink-soft decoration-[#a40000] decoration-2">{OFFER.originalPrice}</s>
+          {offer.price} <s className="font-semibold text-ink-soft decoration-[#a40000] decoration-2">{offer.originalPrice}</s>
         </strong>
-        <span className="whitespace-nowrap"> · {OFFER.shortDates}</span>
+        {offer.extra ? <span className="hidden lg:inline"> + {offer.extra}</span> : null}
+        <span className="whitespace-nowrap"> · {offer.shortDates}</span>
         <span className="ml-2 whitespace-nowrap font-extrabold underline decoration-2 underline-offset-4">Book now →</span>
       </button>
       <button

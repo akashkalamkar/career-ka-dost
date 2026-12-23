@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { PRICING_CATEGORIES, SERVICE_FINDER } from '../config/pricing'
-import { OFFER, offerServiceText, useOfferActive, withOffer } from '../config/offer'
+import { offerServiceText, useOfferActive, withOffer } from '../config/offer'
 import { SERVICES } from '../config/services'
 import { btnPrimary, container } from '../config/ui'
 import { slug } from '../utils/searchIndex'
@@ -12,7 +12,7 @@ import { ArrowIcon } from './icons'
 
 /** "Book this service" / "Get a quote": the booking form first (saved to the leads sheet), then WhatsApp, as everywhere else. */
 function book(plan) {
-  if (plan.offer) return openLeadForm({ service: offerServiceText(), source: `${OFFER.source} (Pricing page)` })
+  if (plan.offer) return openLeadForm({ service: offerServiceText(plan.offer), source: `${plan.offer.source} (Pricing page)` })
   const name = plan.note ? `${plan.name} ${plan.note}` : plan.name
   openLeadForm({ service: plan.price ? `${name} (${plan.price})` : `${name} - price on request` })
 }
@@ -66,7 +66,7 @@ function PlanCard({ plan: basePlan }) {
     <Tilt as="article" id={`plan-${slug(plan.name)}`} className="flex flex-col border border-line border-t-4 border-t-brand bg-white p-7 hover:shadow-2xl">
       {plan.offer ? (
         <p className="-mx-7 -mt-7 mb-5 bg-brand px-7 py-2 text-sm font-extrabold [transform:translateZ(14px)]">
-          <span aria-hidden>🎄 </span>
+          <span aria-hidden>{plan.offer.emoji} </span>
           {plan.offer.title}: {plan.offer.validText}
         </p>
       ) : null}
