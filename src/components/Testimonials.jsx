@@ -1,18 +1,18 @@
-import { useEffect, useId, useState } from 'react'
+import { useId } from 'react'
 import { SITE } from '../config/site'
 import { TESTIMONIALS } from '../config/testimonials'
 import { container } from '../config/ui'
 import { QuoteArt } from './Art3D'
+import { CardSlider } from './CardSlider'
 import { SectionHeading } from './SectionHeading'
 
 /**
  * Student testimonials, each card drawn like the Canva "Student Testimonial" design (same colours, Poppins for
- * the heading and Open Sans for the text). Shown as a slideshow: one card at a time, the next one comes after
- * 5 seconds. It waits while the mouse is on the card or while a finger holds it, and the dots / arrows jump.
+ * the heading and Open Sans for the text). Shown in a CardSlider: 3 cards on a laptop, 1 on a phone, next set
+ * after 5 seconds, waiting while held.
  * Data: src/config/testimonials.js (rating can be 4.5 - a half star is shown).
  */
 
-const SLIDE_MS = 5000
 
 const YELLOW = '#ffd51e'
 const BEIGE = '#e0e0cb'
@@ -75,7 +75,7 @@ function DummyPhoto() {
 
 function Card({ t }) {
   return (
-    <article className="relative flex h-full w-[min(360px,calc(100vw-2.5rem))] flex-col overflow-hidden shadow-xl" style={{ ...body, background: PAPER }}>
+    <article className="relative flex h-full w-full max-w-[360px] flex-col overflow-hidden shadow-xl" style={{ ...body, background: PAPER }}>
       {/* yellow bars */}
       <span className="absolute left-0 top-0 h-[92px] w-[10px]" style={{ background: YELLOW }} aria-hidden />
       <span className="absolute right-0 top-[120px] h-[150px] w-[10px]" style={{ background: YELLOW }} aria-hidden />
@@ -134,20 +134,6 @@ function Card({ t }) {
 }
 
 export function Testimonials() {
-  const count = TESTIMONIALS.length
-  const [index, setIndex] = useState(0)
-  const [held, setHeld] = useState(false)
-  // Next card every 5 seconds, unless the card is being held / hovered, or the visitor asked for less motion.
-  useEffect(() => {
-    if (count < 2 || held || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined
-    const t = setTimeout(() => setIndex((i) => (i + 1) % count), SLIDE_MS)
-    return () => clearTimeout(t)
-  }, [index, held, count])
-
-  const go = (i) => setIndex((i + count) % count)
-  const hold = { onPointerEnter: () => setHeld(true), onPointerLeave: () => setHeld(false), onPointerDown: () => setHeld(true), onPointerUp: (e) => e.pointerType !== 'mouse' && setHeld(false), onPointerCancel: () => setHeld(false), onFocus: () => setHeld(true), onBlur: () => setHeld(false) }
-  const arrow = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-brand-deep bg-white text-xl font-bold text-ink shadow-md transition hover:bg-brand'
-
   return (
     <section id="testimonials" className="scroll-mt-20 overflow-x-clip bg-paper-2 py-20 md:py-28">
       <div className={container}>
@@ -157,54 +143,15 @@ export function Testimonials() {
           subtitle="Real students and parents on what changed once they had clear, personal guidance."
           art={<QuoteArt className="max-w-[14rem]" />}
         />
-      </div>
-      <div className={`${container} mt-4`} aria-roledescription="carousel" aria-label="Student testimonials">
-        <div className="flex items-center justify-center gap-3 sm:gap-8">
-          {count > 1 ? (
-            <button type="button" onClick={() => go(index - 1)} className={`${arrow} hidden sm:flex`} aria-label="Previous testimonial">
-              &#8249;
-            </button>
-          ) : null}
-          {/* All cards sit in the same spot; only the current one is visible, so the height never jumps. */}
-          <div className="grid touch-pan-y select-none py-4" {...hold}>
-            {TESTIMONIALS.map((t, i) => (
-              <div
-                key={t.name}
-                className={`[grid-area:1/1] transition-all duration-700 ease-out ${i === index ? 'translate-x-0 opacity-100' : 'pointer-events-none translate-x-6 opacity-0'}`}
-                aria-hidden={i !== index}
-                aria-roledescription="slide"
-                aria-label={`${i + 1} of ${count}`}
-              >
-                <Card t={t} />
-              </div>
-            ))}
-          </div>
-          {count > 1 ? (
-            <button type="button" onClick={() => go(index + 1)} className={`${arrow} hidden sm:flex`} aria-label="Next testimonial">
-              &#8250;
-            </button>
-          ) : null}
-        </div>
-        {count > 1 ? (
-          <div className="mt-4 flex items-center justify-center gap-3">
-            <button type="button" onClick={() => go(index - 1)} className={`${arrow} sm:hidden`} aria-label="Previous testimonial">
-              &#8249;
-            </button>
-            {TESTIMONIALS.map((t, i) => (
-              <button
-                key={t.name}
-                type="button"
-                onClick={() => go(i)}
-                aria-label={`Show testimonial ${i + 1}: ${t.name}`}
-                aria-current={i === index}
-                className={`h-2.5 rounded-full transition-all ${i === index ? 'w-8 bg-brand-deep' : 'w-2.5 bg-ink/25 hover:bg-ink/50'}`}
-              />
-            ))}
-            <button type="button" onClick={() => go(index + 1)} className={`${arrow} sm:hidden`} aria-label="Next testimonial">
-              &#8250;
-            </button>
-          </div>
-        ) : null}
+        <CardSlider
+          label="Student testimonials"
+          items={TESTIMONIALS}
+          renderItem={(t, key) => (
+            <li key={key} className="flex justify-center py-2">
+              <Card t={t} />
+            </li>
+          )}
+        />
       </div>
     </section>
   )
