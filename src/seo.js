@@ -26,6 +26,11 @@ export const PAGES = {
     fullTitle: 'About Bharat Rai – Career Counsellor in Nagpur',
     description: 'Meet Bharat Rai, founder of Career Ka Dost (since 2023): honest one-to-one career and admission counselling in Nagpur and online, in English, Hindi and Marathi.',
   },
+  '/services': {
+    title: 'Services',
+    fullTitle: 'Services After 10th & 12th: Fees | Career Ka Dost',
+    description: 'Career counselling services by class: after 10th (stream choice, Career DNA, DMIT) and after 12th (NEET, JEE, MHT CET, admissions), with fees and booking.',
+  },
   '/pricing': {
     title: 'Services & pricing',
     fullTitle: 'Career Counselling Services & Fees | Career Ka Dost',
@@ -42,9 +47,9 @@ export const PAGES = {
     description: 'Students counselled, achievers admitted through CAP rounds and what students and parents say about Career Ka Dost career counselling in Nagpur.',
   },
   '/resources': {
-    title: 'Free resources',
-    fullTitle: 'Free Sample Papers & Practice PDFs | Career Ka Dost',
-    description: 'Free sample papers and practice PDFs for Class 9, 10, 11 and 12 students. Download, print or solve on screen - from Career Ka Dost, Nagpur.',
+    title: 'Resources',
+    fullTitle: 'Sample Papers & Practice PDFs | Career Ka Dost',
+    description: 'Sample papers and practice PDFs for Class 9, 10, 11 and 12 students. Download, print or solve on screen - from Career Ka Dost, Nagpur.',
   },
   '/blog': {
     title: 'Blog',
@@ -68,18 +73,18 @@ export const PAGES = {
   },
   '/stream-quiz': {
     title: 'Stream quiz',
-    fullTitle: 'Which Stream After 10th? Free Quiz | Career Ka Dost',
-    description: 'Free 3-minute quiz for Class 9 and 10 students: 12 everyday questions to find whether Science (PCM or PCB), Commerce or Arts suits you best.',
+    fullTitle: 'Which Stream After 10th? 3-Minute Quiz | Career Ka Dost',
+    description: 'A 3-minute quiz for Class 9 and 10 students: 12 everyday questions to find whether Science (PCM or PCB), Commerce or Arts suits you best.',
   },
   '/neet-counselling-documents-maharashtra': {
     title: 'NEET documents checklist',
     fullTitle: 'Documents Required for NEET Counselling 2026 – Maharashtra',
-    description: 'Free checklist of documents for NEET UG 2026 Maharashtra state quota counselling (MBBS, BDS, BAMS, BHMS, BPTh) from the State CET Cell. Tick, print, share.',
+    description: 'Checklist of documents for NEET UG 2026 Maharashtra state quota counselling (MBBS, BDS, BAMS, BHMS, BPTh) from the State CET Cell. Tick, print, share.',
   },
   '/sitemap': {
     title: 'Sitemap',
     fullTitle: 'Sitemap – All Pages | Career Ka Dost',
-    description: 'Every page on the Career Ka Dost website in one list: services, guides, free tools, blog articles, fees and contact details.',
+    description: 'Every page on the Career Ka Dost website in one list: services, guides, tools, blog articles, fees and contact details.',
   },
   '/refund-policy': { title: 'Refund policy', description: 'Refund and cancellation policy for Career Ka Dost counselling sessions and services: when you can cancel, reschedule or get a refund, in plain language.' },
   '/terms': { title: 'Terms and conditions', description: 'Terms and conditions for using the Career Ka Dost website and booking our counselling services, including what we provide and your responsibilities.' },
@@ -98,7 +103,7 @@ export function crumbTrail(path) {
   if (post) return [['Home', '/'], ['Blog', '/blog'], [post.seoTitle || post.title, path]]
   if (path === '/' || !(path in PAGES)) return []
   const service = SERVICES.find((sv) => path === `/${sv.slug}`)
-  if (service) return [['Home', '/'], ['Services & fees', '/pricing'], [service.menu, path]]
+  if (service) return [['Home', '/'], ['Services', '/services'], [service.menu, path]]
   if (path === '/neet-counselling-documents-maharashtra') return [['Home', '/'], ['NEET counselling', '/neet-counselling-maharashtra'], ['Documents checklist', path]]
   return [['Home', '/'], [PAGES[path].title, path]]
 }

@@ -18,7 +18,7 @@ const EXPLORE = [
   { label: 'About us', href: '/about' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Results & testimonials', href: '/results' },
-  { label: 'Free Resources', href: '/resources' },
+  { label: 'Resources', href: '/resources' },
   { label: 'Blog', href: '/blog' },
   { label: 'Stream quiz', href: '/stream-quiz' },
   { label: 'NEET documents checklist', href: '/neet-counselling-documents-maharashtra' },

@@ -9,13 +9,13 @@ const MAIN = [
   ['/pricing', 'Services and fees'],
   ['/career-test', 'Career DNA Test'],
   ['/results', 'Results and testimonials'],
-  ['/resources', 'Free resources'],
+  ['/resources', 'Resources'],
   ['/blog', 'Blog'],
   ['/faq', 'FAQ'],
   ['/contact', 'Book counselling'],
 ]
 const TOOLS = [
-  ['/stream-quiz', 'Free stream quiz (after 10th)'],
+  ['/stream-quiz', 'Stream quiz (after 10th)'],
   ['/neet-counselling-documents-maharashtra', 'NEET counselling documents checklist'],
 ]
 const LEGAL = [
@@ -52,7 +52,7 @@ export function SitemapPage() {
         <div className="mt-12 grid gap-12 md:grid-cols-2">
           <Group title="Main pages" items={MAIN} />
           <Group title="Our services" items={SERVICES.map((s) => [`/${s.slug}`, s.menu])} />
-          <Group title="Free tools" items={TOOLS} />
+          <Group title="Tools" items={TOOLS} />
           <Group title="Policies" items={LEGAL} />
         </div>
         <div className="mt-12">

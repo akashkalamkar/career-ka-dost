@@ -34,6 +34,10 @@ export function LeadGateModal() {
   const [session, setSession] = useState(0)
   const [service, setService] = useState('')
   const [source, setSource] = useState('')
+  // True when the pop-up opened by itself (not from a "Book counselling" button). Such a pop-up closes by itself
+  // after 10 more seconds, unless the visitor starts using the form (owner, 24 Dec 2026).
+  const [auto, setAuto] = useState(false)
+  const dialogRef = useRef(null)
 
   const dismiss = useCallback(() => {
     persistDismissed()
@@ -48,6 +52,7 @@ export function LeadGateModal() {
       if (!readDismissed() && !skip()) {
         setService('')
         setSource('')
+        setAuto(true)
         setOpen(true)
       }
     }, 10000)
@@ -59,6 +64,7 @@ export function LeadGateModal() {
       setService(e.detail?.service || '')
       setSource(e.detail?.source || '')
       setSession((n) => n + 1)
+      setAuto(false)
       setOpen(true)
     }
     window.addEventListener(OPEN_LEAD_EVENT, onOpen)
@@ -84,6 +90,31 @@ export function LeadGateModal() {
     return () => window.removeEventListener('keydown', onKey)
   }, [open, dismiss])
 
+  useEffect(() => {
+    if (!open || !auto) return
+    const box = dialogRef.current
+    const timer = window.setTimeout(() => {
+      // Closed for this visit, like the close button; it does not open by itself again.
+      persistDismissed()
+      setOpen(false)
+    }, 10000)
+    // Any touch, click or typing inside the form means the visitor is using it: keep it open.
+    const keep = (e) => {
+      if (e.target === closeRef.current || closeRef.current?.contains(e.target)) return
+      window.clearTimeout(timer)
+      setAuto(false)
+    }
+    box?.addEventListener('pointerdown', keep)
+    box?.addEventListener('keydown', keep)
+    box?.addEventListener('input', keep)
+    return () => {
+      window.clearTimeout(timer)
+      box?.removeEventListener('pointerdown', keep)
+      box?.removeEventListener('keydown', keep)
+      box?.removeEventListener('input', keep)
+    }
+  }, [open, auto])
+
   if (!open) return null
 
   return createPortal(
@@ -93,7 +124,7 @@ export function LeadGateModal() {
     >
       <button type="button" className="fixed inset-0 bg-[#5c3b00]/40 backdrop-blur-sm" aria-label="Close dialog" onClick={dismiss} />
 
-      <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="relative z-[101] my-auto w-full max-w-2xl">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} className="relative z-[101] my-auto w-full max-w-2xl">
         <button
           ref={closeRef}
           type="button"

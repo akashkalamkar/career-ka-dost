@@ -180,7 +180,7 @@ export function SignInModal() {
         ) : (
           <>
             <p className="mt-3 leading-relaxed text-ink-soft">
-              {ask.reason || 'Downloads are free for students.'} Sign in once with your Google (Gmail) account - it takes a few seconds and there is no password to create.
+              {ask.reason || 'Downloads are available at no cost for students.'} Sign in once with your Google (Gmail) account - it takes a few seconds and there is no password to create.
             </p>
             <p className="mt-2 text-sm text-mute">You can still view everything without signing in.</p>
             <GoogleButton from="download" className="mt-6" />

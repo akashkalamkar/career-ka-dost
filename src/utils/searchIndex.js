@@ -25,7 +25,7 @@ const PAGES = [
   { title: 'Pricing and services', href: '/pricing', keywords: 'pricing price fees cost services plans packages charges rates' },
   { title: 'Career DNA Test', href: '/career-test', keywords: 'career dna test career test psychometric assessment aptitude quiz dmit' },
   { title: 'Results and testimonials', href: '/results', keywords: 'results testimonials reviews achievers success stories rating toppers' },
-  { title: 'Free Resources', href: '/resources', keywords: 'free resources sample papers downloads pdf practice question papers study material' },
+  { title: 'Resources', href: '/resources', keywords: 'free resources sample papers downloads pdf practice question papers study material' },
   { title: 'Blog', href: '/blog', keywords: 'blog articles guides news reading' },
   { title: 'NEET counselling documents checklist', href: '/neet-counselling-documents-maharashtra', keywords: 'documents checklist required documents neet counselling maharashtra state quota cet cell domicile caste validity non creamy layer annexure mbbs bds bams bhms bpth' },
   { title: 'FAQ', href: '/faq', keywords: 'faq questions answers help doubts' },
@@ -106,7 +106,7 @@ const INDEX = [...PAGES, ...SECTIONS, ...SERVICES, ...QUESTIONS, ...ARTICLES, ..
 }))
 
 /** Entries shown before the visitor has typed anything. */
-export const POPULAR = ['Pricing and services', 'Free Resources', 'Career Test', 'Book your counselling', 'Contact and location', 'FAQ']
+export const POPULAR = ['Pricing and services', 'Resources', 'Career Test', 'Book your counselling', 'Contact and location', 'FAQ']
   .map((t) => INDEX.find((e) => e.title === t))
   .filter(Boolean)
 

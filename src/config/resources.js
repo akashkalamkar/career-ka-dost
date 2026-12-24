@@ -175,7 +175,7 @@ export const RESOURCE_CLASSES = [
   {
     id: 'mht-cet',
     label: 'MHT CET',
-    blurb: 'Free resources for MHT CET 2027 students (PCM group).',
+    blurb: 'Resources for MHT CET 2027 students (PCM group).',
     subjects: [
       {
         id: 'pcm',

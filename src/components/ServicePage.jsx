@@ -218,7 +218,7 @@ export function ServicePage({ slug }) {
               <Fee plan={plan} note={s.feeNote} />
               {s.checklist ? (
                 <a href={s.checklist} className="block border-2 border-brand-deep bg-white p-5 transition hover:bg-brand/20">
-                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-brass">Free checklist</span>
+                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-brass">Checklist</span>
                   <span className="mt-1 block font-display text-lg font-extrabold leading-snug">NEET counselling documents list (Maharashtra)</span>
                   <span className="mt-2 inline-flex items-center gap-2 text-sm font-bold">
                     Tick, print or share <ArrowIcon className="h-4 w-4" />

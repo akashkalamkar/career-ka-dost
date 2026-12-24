@@ -8,7 +8,7 @@ import { RichText } from './BlogPost'
 import { ShareWhatsApp } from './ShareButtons'
 
 /**
- * Free document checklist for NEET UG state quota counselling in Maharashtra. Students tick documents as they
+ * Document checklist for NEET UG state quota counselling in Maharashtra. Students tick documents as they
  * collect them (remembered on their own phone or computer only), print it or save it as PDF, and share it.
  */
 
@@ -59,7 +59,7 @@ export function DocumentChecklist() {
       <div className={`${container} max-w-3xl`}>
         <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] print:hidden">
           <span className="h-1 w-8 bg-brand" aria-hidden />
-          Free document checklist
+          Document checklist
         </p>
         <p className="hidden border-b-4 border-brand pb-3 font-display text-lg font-extrabold print:block">
           {SITE.fullName} · {SITE.phonePretty} · {SITE.websiteDisplay}
@@ -82,7 +82,7 @@ export function DocumentChecklist() {
           </button>
           <ShareWhatsApp
             what="checklist"
-            text="NEET UG 2026 counselling documents checklist for Maharashtra state quota (free, from Career Ka Dost):"
+            text="NEET UG 2026 counselling documents checklist for Maharashtra state quota (from Career Ka Dost):"
             url={`https://www.careerkadost.com/${LIST.slug}`}
             label="Share this checklist"
           />

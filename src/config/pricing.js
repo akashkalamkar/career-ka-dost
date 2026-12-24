@@ -79,7 +79,7 @@ export const PRICING_CATEGORIES = [
         tag: 'Law, BBA, MBA, B.Sc, BCA',
         for: 'Students applying beyond engineering and medical',
         text: 'Complete admission support for Law, BBA, MBA, B.Sc and BCA courses.',
-        includes: ['Law, BBA, MBA', 'B.Sc and BCA', 'End-to-end admission support', 'Smart Admission Program (SAP): first counselling session free'],
+        includes: ['Law, BBA, MBA', 'B.Sc and BCA', 'End-to-end admission support', 'Smart Admission Program (SAP): first counselling discussion complimentary'],
         more: [['College admission guidance (SAP)', '/college-admission-guidance-nagpur'], ['Law, BBA, MBA, B.Sc, BCA', '/admission-guidance-law-bba-mba-nagpur']],
         price: '',
         priceText: 'Price depends on course, college and admission quota',
@@ -123,7 +123,7 @@ export const SERVICE_FINDER = [
     id: 'other',
     label: 'Law, BBA, MBA, B.Sc, BCA',
     hint: 'Applying to other courses',
-    picks: ['Admission Guidance (SAP: first session free)', 'DMIT (Test & Report Counselling)', 'Future Blueprint Session'],
+    picks: ['Admission Guidance (SAP: first discussion complimentary)', 'DMIT (Test & Report Counselling)', 'Future Blueprint Session'],
   },
   {
     id: 'school',
@@ -135,6 +135,6 @@ export const SERVICE_FINDER = [
     id: 'unsure',
     label: 'Not sure yet',
     hint: 'Start with the basics',
-    picks: ['Future Blueprint Session', 'Admission Guidance (SAP: first session free)', 'DMIT (Test & Report Counselling)'],
+    picks: ['Future Blueprint Session', 'Admission Guidance (SAP: first discussion complimentary)', 'DMIT (Test & Report Counselling)'],
   },
 ]

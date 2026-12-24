@@ -36,14 +36,23 @@ export function Results() {
           />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {STATS.map((s) => (
-              <Tilt key={s.label} as="article" className="bg-paper-2 p-8 transition-colors hover:bg-brand hover:shadow-2xl md:p-10">
+              <Tilt key={s.label} as="article" className="bg-paper-2 p-8 transition-colors hover:bg-brand hover:shadow-2xl md:p-10 lg:p-8">
                 <span className="flex h-12 w-12 items-center justify-center bg-brand text-ink shadow-[0_4px_0_0_#b97f00] transition-colors group-hover/tilt:bg-white group-hover/tilt:text-brass group-hover/tilt:shadow-[0_4px_0_0_#a86400] [transform:translateZ(44px)]">
                   {(() => {
                     const Icon = STAT_ICONS[s.icon]
                     return <Icon className="h-6 w-6" />
                   })()}
                 </span>
-                <p className="mt-6 font-display text-4xl font-extrabold text-ink md:text-5xl [transform:translateZ(36px)]">{s.value}</p>
+                <p className="mt-6 whitespace-nowrap font-display text-4xl font-extrabold text-ink md:text-5xl lg:text-3xl xl:text-4xl [transform:translateZ(36px)]">
+                  {/* A value with words ("3 languages") keeps the number big and the word smaller, so it stays inside the box. */}
+                  {s.value.includes(' ') ? (
+                    <>
+                      {s.value.split(' ')[0]} <span className="text-2xl md:text-3xl lg:text-2xl">{s.value.split(' ').slice(1).join(' ')}</span>
+                    </>
+                  ) : (
+                    s.value
+                  )}
+                </p>
                 <p className="mt-3 text-sm leading-snug text-ink-soft transition-colors group-hover/tilt:text-ink [transform:translateZ(14px)]">{s.label}</p>
               </Tilt>
             ))}

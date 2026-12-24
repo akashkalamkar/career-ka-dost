@@ -33,7 +33,7 @@ const STREAMS = {
 // what holds their attention and what kind of work they would find meaningful. Each answer points to one
 // or more streams (pcm, pcb, com, arts). The order of answers is mixed so no letter always means one stream.
 const QUESTIONS = [
-  { q: 'A free Sunday afternoon, no phone allowed. What do you end up doing?', a: [['Looking after plants or a pet, or reading about how the body or nature works', ['pcb']], ['Taking something apart to see how it works, or solving a puzzle', ['pcm']], ['Reading, writing, drawing or talking with someone about ideas', ['arts']], ['Planning how to earn or save some money, or organising a small sale', ['com']]] },
+  { q: 'A spare Sunday afternoon, no phone allowed. What do you end up doing?', a: [['Looking after plants or a pet, or reading about how the body or nature works', ['pcb']], ['Taking something apart to see how it works, or solving a puzzle', ['pcm']], ['Reading, writing, drawing or talking with someone about ideas', ['arts']], ['Planning how to earn or save some money, or organising a small sale', ['com']]] },
   { q: 'A close friend is upset. What do you usually do first?', a: [['Suggest a practical, step-by-step way to fix the problem', ['pcm']], ['Listen, understand how they feel and find the right words', ['arts']], ['Notice if they are unwell or tired and take care of them', ['pcb']], ['Help them weigh the options and make a plan', ['com']]] },
   { q: 'Which news story would you actually read to the end?', a: [['A start-up that grew into a big company', ['com']], ['A new medicine or treatment that saves lives', ['pcb']], ['A court judgement or a debate on a social issue', ['arts']], ['A new rocket, robot or invention', ['pcm']]] },
   { q: 'You have to explain something to a younger child. What would you enjoy explaining most?', a: [['Why we fall ill and how the body heals itself', ['pcb']], ['How a bicycle gear or an electric circuit works', ['pcm']], ['How money kept in a bank grows over time', ['com']], ['A story from history, or why we have rules', ['arts']]] },
@@ -68,7 +68,7 @@ export function StreamQuiz() {
       <div className={`${container} max-w-3xl`}>
         <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em]">
           <span className="h-1 w-8 bg-brand" aria-hidden />
-          Free stream quiz
+          Stream quiz
         </p>
         <h1 className="mt-4 text-balance font-display text-4xl font-extrabold leading-[1.1] tracking-tight md:text-5xl">Which stream should I choose after 10th?</h1>
         <p className="mt-5 text-lg leading-relaxed text-ink-soft">
@@ -150,7 +150,7 @@ export function StreamQuiz() {
               <ShareWhatsApp
                 what="quiz_result"
                 label="Share my result on WhatsApp"
-                text={`I took the free "Which stream after 10th?" quiz by Career Ka Dost - I lean towards ${STREAMS[ranked[0]].name}! Which stream suits you? Try it (3 minutes):`}
+                text={`I took the "Which stream after 10th?" quiz by Career Ka Dost - I lean towards ${STREAMS[ranked[0]].name}! Which stream suits you? Try it (3 minutes):`}
                 url="https://www.careerkadost.com/stream-quiz"
               />
             </div>

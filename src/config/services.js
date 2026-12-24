@@ -170,7 +170,7 @@ export const SERVICES = [
       ["Is the DMIT test scientific?", "Independent, peer-reviewed research has not established that fingerprint patterns predict talent or success. We use DMIT as one conversation starter and never as the only basis for a career choice."],
       ["Which is better, DMIT or a psychometric test?", "They measure different things. Read our guide to DMIT vs psychometric tests, or book a session and we will suggest what suits your child."],
       ["What is the full form of DMIT?", "Dermatoglyphics Multiple Intelligence Test. It analyses fingerprint patterns and produces a report on learning style and strengths."],
-      ["Can I take a DMIT test online for free?", "A genuine DMIT needs the fingerprints to be scanned, so a free online quiz is not a DMIT. You can start with our free stream quiz or the online career aptitude test."],
+      ["Can I take a DMIT test online at no cost?", "A genuine DMIT needs the fingerprints to be scanned, so a no-cost online quiz is not a DMIT. You can start with our stream quiz or the online career aptitude test."],
     ],
     blog: ['what-is-dmit-test-full-form-price', 'how-to-choose-dmit-test-in-nagpur', 'dmit-vs-psychometric-test-which-to-choose'],
   },
@@ -316,16 +316,16 @@ export const SERVICES = [
   },
   {
     // CKD Smart Admission Program (SAP): GBP product 5 ("College Admission Guidance in Nagpur - CKD SAP").
-    // Owner confirmed (21 Dec 2026): the first counselling session is free for every family.
+    // Owner confirmed (21 Dec 2026): the first counselling discussion is complimentary for every family.
     slug: 'college-admission-guidance-nagpur',
     menu: 'College admission guidance (SAP)',
     title: 'College Admission Guidance in Nagpur & Maharashtra: CKD SAP',
-    description: 'CKD Smart Admission Program: college admission guidance in Nagpur and online across Maharashtra and India. Shortlisting, backup plan. First session free.',
+    description: 'CKD Smart Admission Program: college admission guidance in Nagpur and online across Maharashtra and India. Shortlisting, backup plan. First counselling discussion complimentary.',
     eyebrow: 'Smart Admission Program (SAP)',
     h1: 'College admission guidance in Nagpur and online',
-    intro: 'From stream and course choice to a realistic college list, a backup plan and every step of the admission process, with parents included at every stage. The first counselling session is free. For families across Maharashtra and India: at our Sitabuldi, Nagpur office or online, in English, Hindi or Marathi.',
+    intro: 'From stream and course choice to a realistic college list, a backup plan and every step of the admission process, with parents included at every stage. The first counselling discussion is complimentary. For families across Maharashtra and India: at our Sitabuldi, Nagpur office or online, in English, Hindi or Marathi.',
     plan: 'Admission Guidance',
-    feeNote: 'The first counselling session is free for every family. The fee for further support depends on the course, the colleges and the admission route, and is confirmed with you before you pay.',
+    feeNote: 'The first counselling discussion is complimentary for every family. The fee for further support depends on the course, the colleges and the admission route, and is confirmed with you before you pay.',
     // The product as named and described on the Google Business Profile (opening words, word for word).
     gbp: ['College Admission Guidance in Nagpur - CKD SAP', 'College admission guidance in Nagpur through the CKD Smart Admission Program (SAP). The program helps students and parents choose the right college with clarity.'],
     help: [
@@ -337,14 +337,14 @@ export const SERVICES = [
       'Parents are included in the discussion at every stage.',
     ],
     steps: [
-      ['Free first session', 'Share the student\u2019s marks or scores, interests, budget and preferred cities.'],
+      ['Complimentary first discussion', 'Share the student\u2019s marks or scores, interests, budget and preferred cities.'],
       ['Realistic college list', 'Dream, realistic and safe options, checked against official cut-offs.'],
       ['Backup plan', 'A second option for every first choice.'],
       ['Admission support', 'Forms, documents, deadlines and rounds, until admission is confirmed.'],
     ],
     faqs: [
       ['What is the CKD Smart Admission Program (SAP)?', 'Our college admission guidance programme for students and parents: stream selection, college shortlisting across Mumbai, Pune and Nagpur, cut-off and merit analysis, backup college planning and support through the whole admission process.'],
-      ['Is the first counselling session really free?', 'Yes. The first counselling session is free for every family. If you want our support after that, the fee depends on the course, the colleges and the admission route, and it is confirmed with you before you pay.'],
+      ['Is the first counselling discussion really complimentary?', 'Yes. The first counselling discussion is complimentary for every family. If you want our support after that, the fee depends on the course, the colleges and the admission route, and it is confirmed with you before you pay.'],
       ['Who is the Smart Admission Program for?', 'Students after 10th and 12th, and students applying for graduation and professional courses, together with their parents.'],
       ['Which colleges do you help with?', 'Colleges in Nagpur, Pune and Mumbai, and other cities where the student wants to study. For engineering and medical seats we also guide the official counselling rounds: see [MHT CET counselling](/mht-cet-counselling-nagpur), [JoSAA counselling](/josaa-counselling-nagpur) and [NEET counselling](/neet-counselling-maharashtra).'],
       ['Can you guarantee admission to a particular college?', 'No. Admission depends on merit, category, seats and each college\u2019s rules. We help you build a realistic list with a backup, so you are not left without a seat.'],

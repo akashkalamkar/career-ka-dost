@@ -15,6 +15,7 @@ import { BookCounselling } from './components/BookCounselling'
 import { LeadGateModal } from './components/LeadGateModal'
 import { LegalPage } from './components/LegalPage'
 import { Pricing } from './components/Pricing'
+import { ServicesPage } from './components/ServicesPage'
 import { Resources } from './components/Resources'
 import { Results } from './components/Results'
 import { ServicePage } from './components/ServicePage'
@@ -53,6 +54,7 @@ const ROUTES = {
   ),
   '/career-counselling-in-nagpur': () => withCta(<NagpurHub />),
   '/about': () => withCta(<About />),
+  '/services': () => withCta(<ServicesPage />),
   '/pricing': () => withCta(<Pricing />),
   '/career-test': () =>
     withCta(
@@ -105,7 +107,6 @@ const ROUTES = {
 
 /** Old addresses keep working: they open the page their content moved to. */
 const REDIRECTS = {
-  '/services': '/pricing',
   '/why-us': '/about',
   '/process': '/about',
   '/testimonials': '/results',

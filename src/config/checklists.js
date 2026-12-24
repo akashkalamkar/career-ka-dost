@@ -1,5 +1,5 @@
 /**
- * Free document checklists (the page /neet-counselling-documents-maharashtra). Copied from the official
+ * Document checklists (the page /neet-counselling-documents-maharashtra). Copied from the official
  * State CET Cell, Maharashtra "Required documents" list for NEET UG 2026 state quota counselling (owner's
  * screenshot, 7 Nov 2026). Update the list each year from the new official notice - do not add documents
  * that are not on it. `note` marks documents that only some students need.
