@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { trackEvent } from '../utils/analytics'
 
 /**
- * The hanging "Daily Notice" sign in the header and its pop-up (opened in document.body, outside the header). The daily notice routines save their PDF into Google
+ * The hanging "Exam Notice" sign in the header (CKD Notice PDFs, issued every Monday and Thursday) and its pop-up (opened in document.body, outside the header). The daily notice routines save their PDF into Google
  * Drive > "CKD Daily Notices"; the portal script lists that folder ('notices' action, no login), newest
  * first. The pop-up shows the newest PDF with View and Download, and every older one below it - nothing
  * is ever removed. The list is fetched only when someone opens the pop-up.
@@ -25,7 +25,7 @@ function when(created) {
   return `${day}/${m}/${y}, ${h % 12 || 12}:${String(min).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`
 }
 
-/** The hanging "Daily Notice" sign (yellow board on a pin), drawn here (no image file). It swings gently. */
+/** The hanging "Exam Notice" sign (yellow board on a pin), drawn here (no image file). It swings gently. */
 function NoticeSign({ className }) {
   return (
     <svg viewBox="0 0 100 100" className={className} aria-hidden>
@@ -34,7 +34,7 @@ function NoticeSign({ className }) {
       <rect x="9" y="32" width="80" height="50" rx="8" fill="none" stroke="#13233f" strokeWidth="2" />
       <path d="M20 29h66a7 7 0 0 1 7 7v34a7 7 0 0 1-7 7H71l-9 16-1-16H20a7 7 0 0 1-7-7V36a7 7 0 0 1 7-7Z" fill="#ffbd17" />
       <text x="53" y="50" textAnchor="middle" fontSize="14" fontWeight="900" fill="#d40000" letterSpacing="1">
-        DAILY
+        EXAM
       </text>
       <text x="53" y="69" textAnchor="middle" fontSize="17" fontWeight="900" fill="#13233f">
         NOTICE
@@ -101,12 +101,12 @@ export function DailyNotice({ path }) {
       <button
         type="button"
         onClick={show}
-        title="Daily Notice: latest NEET UG notices (PDF)"
+        title="CKD Notice: latest exam updates (PDF)"
         className="absolute right-1 top-full -mt-3 h-16 w-16 shrink-0 print:hidden sm:static sm:-my-4 sm:h-[4.5rem] sm:w-[4.5rem]"
       >
         {/* On phones the sign hangs from the bottom edge of the header, so nothing in the header gets smaller. */}
         <NoticeSign className="ckd-swing h-full w-full drop-shadow-[0_4px_6px_rgba(19,35,63,0.25)]" />
-        <span className="sr-only">Daily Notice: latest NEET UG notices (PDF)</span>
+        <span className="sr-only">CKD Notice: latest exam updates (PDF)</span>
       </button>
 
       {open
@@ -116,9 +116,9 @@ export function DailyNotice({ path }) {
               <div className="relative max-h-[88svh] w-full max-w-lg overflow-y-auto border-t-8 border-[#c40000] bg-white shadow-2xl">
                 <div className="flex items-start justify-between gap-4 p-6 pb-3">
                   <div>
-                    <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#c40000]">Daily notice</p>
+                    <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#c40000]">Every Monday &amp; Thursday</p>
                     <h2 id={titleId} className="mt-1 font-display text-2xl font-extrabold leading-tight">
-                      NEET UG 2026 – Maharashtra CET Cell notices
+                      CKD Notice: exam updates for students
                     </h2>
                   </div>
                   <button ref={closeRef} type="button" onClick={() => setOpen(false)} className="shrink-0 border-2 border-brand-deep bg-white px-4 py-2 text-sm font-bold transition hover:bg-brand">
