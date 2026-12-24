@@ -185,7 +185,7 @@ export const SERVICES = [
     reels: [
       {
         eyebrow: 'From our school sessions',
-        title: 'Future Deciding Session at a school',
+        title: 'Future Deciding Session at a School',
         src: '/videos/school-career-session-reel.mp4',
         poster: '/videos/school-career-session-reel.webp',
         href: 'https://www.instagram.com/reel/DgsDNQqtsg6/',

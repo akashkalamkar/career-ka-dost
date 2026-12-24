@@ -34,7 +34,7 @@ export function InstaReel({ reel }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${reel.title}: watch the reel on Instagram (opens in a new tab)`}
-      className="group relative mx-auto block w-full max-w-[380px] lg:max-w-[280px] rounded-[2.2rem] bg-ink p-2.5 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)] ring-1 ring-black/10 transition duration-300 hover:-translate-y-1"
+      className="group relative mx-auto block w-full max-w-[380px] lg:max-w-[318px] rounded-[2.2rem] bg-ink p-2.5 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)] ring-1 ring-black/10 transition duration-300 hover:-translate-y-1"
     >
       <span className="relative block aspect-[9/16] overflow-hidden rounded-[1.7rem] bg-ink">
         <video ref={ref} className="h-full w-full object-cover" src={reel.src} poster={reel.poster} muted loop playsInline preload="none" aria-hidden />
