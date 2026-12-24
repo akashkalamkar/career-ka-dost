@@ -3,6 +3,8 @@
  * `photo`: transparent PNG or WebP in `public/images/achievers/` (a head-and-shoulders cutout). WebP is much smaller.
  * `width` / `height` (optional): the photo's size in pixels, so the page does not jump while it loads.
  * College names are shown exactly as supplied on the congratulation poster.
+ * `fill` (optional): a normal photo with its background; it fills the photo area instead of standing in it.
+ * `final` (optional): where the student finally took admission, if it changed in a later round ({ college, round }).
  */
 export const ACHIEVERS_ROUND = 'CAP Round 1'
 
@@ -10,9 +12,13 @@ export const ACHIEVERS = [
   {
     name: 'Sarvashree Rajesh Shinkar',
     college: 'Government Ayurvedic College, Nanded',
+    // Owner (24 Dec 2026): final admission was in CAP Round 2.
+    final: { college: 'Government Ayurvedic College, Nagpur', round: 'CAP Round 2' },
     photo: '/images/achievers/sarvashree-shinkar.webp',
-    width: 318,
-    height: 286,
+    // A normal photo (with its background), not a cut-out: it fills the photo area of the card.
+    fill: true,
+    width: 480,
+    height: 600,
   },
   {
     name: 'Falguni Dilip Lepse',

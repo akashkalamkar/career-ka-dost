@@ -186,8 +186,6 @@ export const SERVICES = [
       {
         eyebrow: 'From our school sessions',
         title: 'Future Deciding Session at a school',
-        text: 'A short look at one of our sessions: students at a school, in person with our counsellor.',
-        points: ['For Class 9 to 12 students', 'Held in person at your school', 'Time for students’ questions'],
         src: '/videos/school-career-session-reel.mp4',
         poster: '/videos/school-career-session-reel.webp',
         href: 'https://www.instagram.com/reel/DgsDNQqtsg6/',
