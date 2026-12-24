@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { SITE } from '../config/site'
 import { TESTIMONIALS } from '../config/testimonials'
 import { container } from '../config/ui'
@@ -7,9 +7,12 @@ import { SectionHeading } from './SectionHeading'
 
 /**
  * Student testimonials, each card drawn like the Canva "Student Testimonial" design (same colours, Poppins for
- * the heading and Open Sans for the text). The cards move slowly from left to right on their own and stop
- * while the mouse is on them. Data: src/config/testimonials.js (rating can be 4.5 - a half star is shown).
+ * the heading and Open Sans for the text). Shown as a slideshow: one card at a time, the next one comes after
+ * 5 seconds. It waits while the mouse is on the card or while a finger holds it, and the dots / arrows jump.
+ * Data: src/config/testimonials.js (rating can be 4.5 - a half star is shown).
  */
+
+const SLIDE_MS = 5000
 
 const YELLOW = '#ffd51e'
 const BEIGE = '#e0e0cb'
@@ -72,19 +75,19 @@ function DummyPhoto() {
 
 function Card({ t }) {
   return (
-    <article className="relative mr-6 flex w-[300px] shrink-0 flex-col overflow-hidden shadow-lg" style={{ ...body, background: PAPER }}>
+    <article className="relative flex h-full w-[min(360px,calc(100vw-2.5rem))] flex-col overflow-hidden shadow-xl" style={{ ...body, background: PAPER }}>
       {/* yellow bars */}
       <span className="absolute left-0 top-0 h-[92px] w-[10px]" style={{ background: YELLOW }} aria-hidden />
       <span className="absolute right-0 top-[120px] h-[150px] w-[10px]" style={{ background: YELLOW }} aria-hidden />
 
       <header className="flex items-start justify-between px-6 pt-5">
         <p className="leading-none text-black" style={heading}>
-          <span className="block text-[21px]">Student</span>
-          <span className="block text-[26px] font-black tracking-tight">Testimonial</span>
+          <span className="block text-[24px]">Student</span>
+          <span className="block text-[30px] font-black tracking-tight">Testimonial</span>
         </p>
         <span className="flex flex-col items-center">
-          <img src={SITE.logoSmallUrl} alt="Career Ka Dost logo" width={34} height={34} loading="lazy" className="h-[34px] w-[34px] object-contain" />
-          <span className="mt-0.5 text-[9px] font-bold leading-none text-black" style={heading}>
+          <img src={SITE.logoSmallUrl} alt="Career Ka Dost logo" width={40} height={40} loading="lazy" className="h-[40px] w-[40px] object-contain" />
+          <span className="mt-0.5 text-[10px] font-bold leading-none text-black" style={heading}>
             Career Ka <span style={{ color: STAR }}>Dost</span>
           </span>
           <span className="mt-0.5 text-[5px] font-bold uppercase tracking-wider text-black/70">Ask before you decide</span>
@@ -96,23 +99,23 @@ function Card({ t }) {
         <div className="flex gap-3">
           <div className="min-w-0 flex-1">
             <QuoteMark className="h-7 w-9" />
-            <p className="mt-4 text-[16px] font-bold leading-tight text-black">{t.name}</p>
-            <p className="mt-1 text-[10px] uppercase italic leading-snug text-black">{t.college}</p>
-            <p className="text-[10px] italic text-black">{t.status}</p>
+            <p className="mt-4 text-[18px] font-bold leading-tight text-black">{t.name}</p>
+            {t.college ? <p className="mt-1 text-[11px] uppercase italic leading-snug text-black">{t.college}</p> : null}
+            <p className="mt-1 text-[12px] italic text-black">{t.status}</p>
           </div>
-          <div className="h-[100px] w-[100px] shrink-0 overflow-hidden rounded-[14px]">
-            {t.photo ? <img src={t.photo} alt={t.name} loading="lazy" width={100} height={100} className="h-full w-full object-cover" /> : <DummyPhoto />}
+          <div className="h-[118px] w-[118px] shrink-0 overflow-hidden rounded-[16px]">
+            {t.photo ? <img src={t.photo} alt={t.name} loading="lazy" width={118} height={118} className="h-full w-full object-cover" /> : <DummyPhoto />}
           </div>
         </div>
         <div className="mt-3">
           <Stars rating={t.rating} />
         </div>
-        <blockquote className="mt-2 text-[12px] leading-[1.45] text-black">{t.quote}</blockquote>
+        <blockquote className="mt-2 text-[14px] leading-[1.5] text-black">{t.quote}</blockquote>
         <QuoteMark className="absolute bottom-1.5 right-2 h-6 w-8" flip />
       </div>
 
       <footer className="flex items-end justify-between px-5 pb-3">
-        <p className="text-[9px] font-bold text-black">
+        <p className="text-[10px] font-bold text-black">
           Get in Touch | <span aria-hidden>&#9742;</span> {SITE.phonePretty.replace('+91 ', '')}
         </p>
         <span className="grid grid-cols-4 gap-x-1 text-[11px] font-black leading-none" style={{ color: '#f7c04a' }} aria-hidden>
@@ -131,10 +134,22 @@ function Card({ t }) {
 }
 
 export function Testimonials() {
-  // The list is shown twice in a row so the movement loops without a gap; the copy is hidden from screen readers.
-  const seconds = Math.max(TESTIMONIALS.length * 9, 30)
+  const count = TESTIMONIALS.length
+  const [index, setIndex] = useState(0)
+  const [held, setHeld] = useState(false)
+  // Next card every 5 seconds, unless the card is being held / hovered, or the visitor asked for less motion.
+  useEffect(() => {
+    if (count < 2 || held || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined
+    const t = setTimeout(() => setIndex((i) => (i + 1) % count), SLIDE_MS)
+    return () => clearTimeout(t)
+  }, [index, held, count])
+
+  const go = (i) => setIndex((i + count) % count)
+  const hold = { onPointerEnter: () => setHeld(true), onPointerLeave: () => setHeld(false), onPointerDown: () => setHeld(true), onPointerUp: (e) => e.pointerType !== 'mouse' && setHeld(false), onPointerCancel: () => setHeld(false), onFocus: () => setHeld(true), onBlur: () => setHeld(false) }
+  const arrow = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-brand-deep bg-white text-xl font-bold text-ink shadow-md transition hover:bg-brand'
+
   return (
-    <section id="testimonials" className="scroll-mt-20 bg-paper-2 py-20 md:py-28">
+    <section id="testimonials" className="scroll-mt-20 overflow-x-clip bg-paper-2 py-20 md:py-28">
       <div className={container}>
         <SectionHeading
           eyebrow="Student testimonials"
@@ -143,27 +158,54 @@ export function Testimonials() {
           art={<QuoteArt className="max-w-[14rem]" />}
         />
       </div>
-      {TESTIMONIALS.length < 4 ? (
-        // A few cards just stand still, side by side. The slow left-to-right movement starts from four cards.
-        <div className={`${container} flex flex-wrap justify-center gap-6 py-4`}>
-          {TESTIMONIALS.map((t) => (
-            <Card key={t.name} t={t} />
-          ))}
-        </div>
-      ) : (
-        <div className="mt-4 overflow-hidden motion-reduce:overflow-x-auto">
-          <div className="ckd-marquee flex w-max items-stretch py-4" style={{ '--marquee-duration': `${seconds}s` }}>
-            {TESTIMONIALS.map((t) => (
-              <Card key={t.name} t={t} />
+      <div className={`${container} mt-4`} aria-roledescription="carousel" aria-label="Student testimonials">
+        <div className="flex items-center justify-center gap-3 sm:gap-8">
+          {count > 1 ? (
+            <button type="button" onClick={() => go(index - 1)} className={`${arrow} hidden sm:flex`} aria-label="Previous testimonial">
+              &#8249;
+            </button>
+          ) : null}
+          {/* All cards sit in the same spot; only the current one is visible, so the height never jumps. */}
+          <div className="grid touch-pan-y select-none py-4" {...hold}>
+            {TESTIMONIALS.map((t, i) => (
+              <div
+                key={t.name}
+                className={`[grid-area:1/1] transition-all duration-700 ease-out ${i === index ? 'translate-x-0 opacity-100' : 'pointer-events-none translate-x-6 opacity-0'}`}
+                aria-hidden={i !== index}
+                aria-roledescription="slide"
+                aria-label={`${i + 1} of ${count}`}
+              >
+                <Card t={t} />
+              </div>
             ))}
-            <div className="contents" aria-hidden>
-              {TESTIMONIALS.map((t) => (
-                <Card key={`copy-${t.name}`} t={t} />
-              ))}
-            </div>
           </div>
+          {count > 1 ? (
+            <button type="button" onClick={() => go(index + 1)} className={`${arrow} hidden sm:flex`} aria-label="Next testimonial">
+              &#8250;
+            </button>
+          ) : null}
         </div>
-      )}
+        {count > 1 ? (
+          <div className="mt-4 flex items-center justify-center gap-3">
+            <button type="button" onClick={() => go(index - 1)} className={`${arrow} sm:hidden`} aria-label="Previous testimonial">
+              &#8249;
+            </button>
+            {TESTIMONIALS.map((t, i) => (
+              <button
+                key={t.name}
+                type="button"
+                onClick={() => go(i)}
+                aria-label={`Show testimonial ${i + 1}: ${t.name}`}
+                aria-current={i === index}
+                className={`h-2.5 rounded-full transition-all ${i === index ? 'w-8 bg-brand-deep' : 'w-2.5 bg-ink/25 hover:bg-ink/50'}`}
+              />
+            ))}
+            <button type="button" onClick={() => go(index + 1)} className={`${arrow} sm:hidden`} aria-label="Next testimonial">
+              &#8250;
+            </button>
+          </div>
+        ) : null}
+      </div>
     </section>
   )
 }

@@ -2,17 +2,40 @@
  * Student testimonials (Testimonials section of the Results page, with a photo). Google reviews are a separate list below. Add a new one by copying an entry.
  * `photo`: save a square-ish photo in `public/images/testimonials/` and use that path
  *          (leave it out and the student's initials are shown instead).
- * The first entry is shown as the large featured card.
+ * Shown as a slideshow: one card at a time, 5 seconds each, in this order. `college` (optional) adds a line under the name.
  */
 export const TESTIMONIALS = [
   {
     name: 'Aleena Shaikh',
-    college: 'St. Vincent Pallotti College, Nagpur',
     status: '12th pass-out',
     rating: 5,
-    photo: '/images/testimonials/aleena-shaikh.webp',
+    photo: '/images/testimonials/aleena-shaikh-student.webp',
     quote:
       "I passed 12th std and was very confused about what career to choose, especially since my JEE score wasn't great. Bharat Rai Sir personally helped me a lot in choosing the right career, and I'm extremely satisfied with the college I got. I'd definitely recommend Career Ka Dost for choosing the career path that's best for you!",
+  },
+  {
+    name: 'Disha Rangwani',
+    status: 'Student',
+    rating: 5,
+    photo: '/images/testimonials/disha-rangwani.webp',
+    quote:
+      'I was very confused about my career and what to do, and I had no clear path. So I came here for career counselling, and this session really helped me. It helped me explore new opportunities. You should try it once. Thank you!',
+  },
+  {
+    name: 'Himanshu Umredkar',
+    status: '12th pass-out',
+    rating: 5,
+    photo: '/images/testimonials/himanshu-umredkar.webp',
+    quote:
+      "After 12th, my CET score was very low and I was very confused about which college and branch to choose. I found Bharat Rai Sir of Career Ka Dost on social media and visited his office. He counselled me, made my college list and helped me in the CAP round. Today I'm at G H Raisoni College of Engineering, Nagpur, one of the best colleges in the city. Thank you!",
+  },
+  {
+    name: 'Neelam Gurdani',
+    status: 'Student',
+    rating: 5,
+    photo: '/images/testimonials/neelam-gurdani.webp',
+    quote:
+      'Like every other student, I was also very confused about my dream career. Then I joined Career Ka Dost and got a clear vision of what to do. I would recommend you to join Career Ka Dost and get a clear vision of your dream career. Thank you!',
   },
 ]
 

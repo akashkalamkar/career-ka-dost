@@ -14,7 +14,7 @@ export const ACHIEVERS = [
     college: 'Government Ayurvedic College, Nanded',
     // Owner (24 Dec 2026): final admission was in CAP Round 2.
     final: { college: 'Government Ayurvedic College, Nagpur', round: 'CAP Round 2' },
-    photo: '/images/achievers/sarvashree-shinkar.webp',
+    photo: '/images/achievers/sarvashree-shinkar-final.webp',
     // A normal photo (with its background), not a cut-out: it fills the photo area of the card.
     fill: true,
     width: 480,
