@@ -181,6 +181,18 @@ export const SERVICES = [
     modes: [
       ['At your school, in person', 'We come to your school - in Nagpur, anywhere in Maharashtra or in other states. School sessions are held in person only.'],
     ],
+    // Reels from school sessions: the video plays on the page and a tap opens the reel on Instagram. Files in public/videos.
+    reels: [
+      {
+        eyebrow: 'From our school sessions',
+        title: 'Future Deciding Session at a school',
+        text: 'A short look at one of our sessions: students at a school, in person with our counsellor.',
+        points: ['For Class 9 to 12 students', 'Held in person at your school', 'Time for students’ questions'],
+        src: '/videos/school-career-session-reel.mp4',
+        poster: '/videos/school-career-session-reel.webp',
+        href: 'https://www.instagram.com/reel/DgsDNQqtsg6/',
+      },
+    ],
     menu: 'Career counselling for schools',
     title: 'Career Counselling for Schools in Nagpur & Maharashtra',
     description: 'Career awareness sessions, seminars and workshops held at schools in Nagpur, across Maharashtra and in other states: streams, courses, entrance exams.',

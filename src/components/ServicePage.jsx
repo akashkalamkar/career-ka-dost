@@ -8,7 +8,8 @@ import { btnInk, btnPrimary, container } from '../config/ui'
 import { bookProps, openLeadForm } from '../utils/leadForm'
 import { openWhatsApp } from '../utils/whatsapp'
 import { RichText } from './BlogPost'
-import { ArrowIcon, WhatsAppIcon } from './icons'
+import { InstaReel } from './InstaReel'
+import { ArrowIcon, InstagramColorIcon, WhatsAppIcon } from './icons'
 
 /** Which Google reviews to show on which service page: only general or relevant ones, quoted exactly (see testimonials.js). */
 const REVIEWS_FOR = {
@@ -151,6 +152,39 @@ export function ServicePage({ slug }) {
                 ))}
               </ul>
             </div>
+
+            {s.reels?.map((r) => (
+              <div key={r.src} className="relative overflow-hidden bg-paper-2 px-6 py-10 sm:px-10">
+                <span className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-brand/30 blur-2xl" aria-hidden />
+                <div className="relative grid items-center gap-10 md:grid-cols-[270px_1fr]">
+                  <InstaReel reel={r} />
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-brass">{r.eyebrow}</p>
+                    <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight">{r.title}</h2>
+                    <p className="mt-4 text-lg leading-relaxed text-ink-soft">{r.text}</p>
+                    <ul className="mt-5 space-y-3">
+                      {r.points.map((pt) => (
+                        <li key={pt} className="flex gap-3 font-bold">
+                          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center bg-brand text-sm" aria-hidden>
+                            &#10003;
+                          </span>
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-7 flex flex-wrap gap-4">
+                      <button type="button" onClick={() => openLeadForm({ service: s.menu, source: 'Schools page (reel)' })} className={btnPrimary}>
+                        Book a school session
+                      </button>
+                      <a href={r.href} target="_blank" rel="noopener noreferrer" className={btnInk}>
+                        <InstagramColorIcon className="h-5 w-5" />
+                        Watch the reel
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
 
             <div>
               <h2 className="font-display text-3xl font-extrabold tracking-tight">How it works</h2>
