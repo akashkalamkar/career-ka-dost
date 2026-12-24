@@ -63,7 +63,8 @@ export const POSTS = [
   },
   {
     slug: "mht-cet-cap-round-process-maharashtra-engineering-admission",
-    seoTitle: "What Is CAP Round? Full Form & MHT CET Process",
+    seoTitle: "What Is CAP Round? Meaning, Steps & Rounds (MHT CET)",
+    seoDescription: "CAP round means Centralised Admission Process. How MHT CET CAP registration, the option form, freeze and betterment, and each round work, explained simply.",
     title: "MHT CET CAP round explained: Maharashtra engineering admission step by step",
     category: "Engineering",
     date: "2026-10-31",
@@ -246,7 +247,8 @@ export const POSTS = [
   },
   {
     slug: "career-options-after-12th-science-pcm-pcb",
-    seoTitle: "Courses After 12th Science: PCM, PCB & PCMB Options",
+    seoTitle: "Career Options After 12th Science: PCM, PCB & PCMB Courses",
+    seoDescription: "Career options after 12th Science for PCM, PCB and PCMB students: courses, entrance exams, options beyond engineering and medicine, and how to choose well.",
     title: "Career options after 12th Science: a complete guide for PCM and PCB students",
     category: "Career guidance",
     date: "2026-10-30",
@@ -621,7 +623,8 @@ export const POSTS = [
   },
   {
     slug: "what-to-do-after-12th",
-    seoTitle: "What to Do After 12th? Courses & Step-by-Step Plan",
+    seoTitle: "What to Do After 12th? Courses for Science, Commerce, Arts",
+    seoDescription: "Not sure what to do after 12th? A simple step-by-step plan to choose a course, an entrance exam and a college, for Science, Commerce and Arts students.",
     title: "What to do after 12th? A step-by-step guide for Science, Commerce and Arts students",
     category: "Career guidance",
     date: "2026-11-14",
@@ -701,7 +704,8 @@ export const POSTS = [
   },
   {
     slug: "what-to-do-after-12th-arts",
-    seoTitle: "Courses After 12th Arts: List, Exams & Careers",
+    seoTitle: "Courses After 12th Arts: Career Options & Entrance Exams",
+    seoDescription: "Courses after 12th Arts (Humanities): law, psychology, journalism, design, BA subjects, social work, hotel management, teaching and civil services, with exams.",
     title: "What to do after 12th Arts: courses, entrance exams and careers",
     category: "Career guidance",
     date: "2026-11-14",
@@ -762,7 +766,8 @@ export const POSTS = [
   },
   {
     slug: "what-is-dmit-test-full-form-price",
-    seoTitle: "What Is a DMIT Test? Full Form, Price, Facts",
+    seoTitle: "DMIT Full Form, Price & Is DMIT Test Real or Fake?",
+    seoDescription: "DMIT full form (Dermatoglyphics Multiple Intelligence Test), how it is done, what the report shows, what it costs, and an honest answer: is DMIT real or fake?",
     title: "What is a DMIT test? Full form, process, price and honest facts",
     category: "Career guidance",
     date: "2026-11-14",
@@ -832,7 +837,8 @@ export const POSTS = [
   },
   {
     slug: "engineering-colleges-in-nagpur-admission",
-    seoTitle: "Engineering Colleges in Nagpur: 2026-27 List & Admission",
+    seoTitle: "Engineering Colleges in Nagpur List 2026-27: Govt & Private",
+    seoDescription: "All engineering colleges in Nagpur from the official 2026-27 CAP list: government and private colleges, seats, and admission through MHT CET CAP and JoSAA.",
     title: "Engineering colleges in Nagpur: list of colleges and how admission works through JoSAA and MHT CET CAP",
     category: "Engineering",
     date: "2026-11-14",
@@ -876,7 +882,8 @@ export const POSTS = [
   },
   {
     slug: "medical-colleges-in-nagpur-mbbs-bds-bams",
-    seoTitle: "Medical Colleges in Nagpur: MBBS, BDS, BAMS List & Seats",
+    seoTitle: "Medical Colleges in Nagpur: Govt & Private MBBS, BDS List",
+    seoDescription: "List of government and private medical colleges in Nagpur for MBBS, BDS and BAMS, with seats and fees from official CET Cell documents, and how admission works.",
     title: "Medical colleges in Nagpur: MBBS, BDS and BAMS colleges and how admission works",
     category: "Medical",
     date: "2026-11-17",
@@ -953,7 +960,8 @@ export const POSTS = [
   },
   {
     slug: "maharashtra-neet-counselling-rounds-explained",
-    seoTitle: "Maharashtra NEET Counselling Rounds Explained",
+    seoTitle: "Maharashtra NEET Counselling: How Many Rounds? R1 to Stray",
+    seoDescription: "How many rounds are there in Maharashtra NEET counselling? Round 1, 2, 3 and stray vacancy for MBBS and BDS: preference form, joining and status retention.",
     title: "Maharashtra NEET counselling rounds explained: Round 1, 2, 3 and stray vacancy",
     category: "Medical",
     date: "2026-11-17",
@@ -1024,7 +1032,8 @@ export const POSTS = [
   },
   {
     slug: "neet-category-domicile-maharashtra",
-    seoTitle: "NEET Categories & Domicile in Maharashtra",
+    seoTitle: "NEET Domicile & Category in Maharashtra: Quotas Explained",
+    seoDescription: "What do domicile and category mean in Maharashtra NEET counselling? SC, ST, VJ/NT, OBC, SEBC, EWS, women and PwD quotas, domicile rules and certificates.",
     title: "NEET counselling in Maharashtra: categories, quotas and domicile explained",
     category: "Medical",
     date: "2026-11-17",
@@ -1058,7 +1067,8 @@ export const POSTS = [
   },
   {
     slug: "bhms-admission-maharashtra-neet",
-    seoTitle: "BHMS Admission in Maharashtra Through NEET",
+    seoTitle: "BHMS Admission in Maharashtra: Colleges & NEET Rounds",
+    seoDescription: "BHMS admission in Maharashtra through NEET UG: colleges in the official seat matrix, BHMS colleges in Nagpur and Vidarbha, AYUSH rounds, and BHMS vs BAMS.",
     title: "BHMS admission in Maharashtra through NEET: colleges, counselling rounds and how to choose",
     category: "Medical",
     date: "2026-11-17",

@@ -122,7 +122,8 @@ export function pageMeta(path) {
     return {
       // A shorter `seoTitle` (blog.js) is used for Google when the article title is long; ~60 characters show in results.
       title: `${post.seoTitle || post.title} | Career Ka Dost`.length <= 60 ? `${post.seoTitle || post.title} | Career Ka Dost` : post.seoTitle || post.title,
-      description: post.excerpt,
+      // A `seoDescription` (blog.js), when set, is the text shown under the title in Google; the excerpt stays on the blog cards.
+      description: post.seoDescription || post.excerpt,
       url,
       type: 'article',
       jsonLd: [

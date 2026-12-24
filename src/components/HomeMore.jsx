@@ -30,7 +30,7 @@ export function HomeMore() {
           </p>
           <p className="mt-6">
             <a href="/career-counselling-in-nagpur" className="inline-flex items-center gap-2 font-display text-lg font-extrabold underline decoration-brand decoration-4 underline-offset-4 hover:text-brass">
-              Career counselling in Nagpur: all our services, fees and office details <ArrowIcon className="h-5 w-5" />
+              Meet a career counsellor in Nagpur: all our services, fees and office details <ArrowIcon className="h-5 w-5" />
             </a>
           </p>
         </div>
