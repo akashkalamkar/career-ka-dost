@@ -51,7 +51,7 @@ export function Footer() {
     <footer className="bg-paper-2 font-bold text-ink print:hidden">
       <div className="h-1.5 bg-brand" aria-hidden />
       <div className={`${container} grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12`}>
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-3">
           <Brand size="lg" showTagline={false} />
           <p className="mt-5 font-display text-lg font-bold uppercase tracking-wide text-ink">{SITE.tagline}</p>
           <p className="mt-3 max-w-sm text-sm font-bold leading-relaxed">
@@ -61,7 +61,7 @@ export function Footer() {
           <ReviewButton className="mt-6" />
         </div>
 
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-3">
           <p className={head}>Explore</p>
           <ul className="mt-5 space-y-3 text-sm">
             {EXPLORE.map((l) => (
@@ -76,7 +76,10 @@ export function Footer() {
 
         <div className="lg:col-span-3">
           <p className={head}>Contact</p>
-          <p className="mt-5 text-sm font-extrabold text-ink">{SITE.fullName}</p>
+          <p className="mt-5 text-sm font-extrabold leading-snug text-ink">
+            {SITE.name}
+            <span className="block text-xs font-semibold text-ink-soft">Career Counselling, Nagpur</span>
+          </p>
           <ul className="mt-4 space-y-4 text-sm">
             <li className="flex items-start gap-3">
               <span className={iconWrap}>
