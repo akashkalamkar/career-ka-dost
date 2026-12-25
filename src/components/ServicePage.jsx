@@ -10,6 +10,7 @@ import { openWhatsApp } from '../utils/whatsapp'
 import { RichText } from './BlogPost'
 import { InstaReel } from './InstaReel'
 import { ArrowIcon, WhatsAppIcon } from './icons'
+import { OfferIcon } from './OfferIcon'
 
 /** Which Google reviews to show on which service page: only general or relevant ones, quoted exactly (see testimonials.js). */
 const REVIEWS_FOR = {
@@ -62,7 +63,7 @@ function Fee({ plan: basePlan, note }) {
       <p className="text-xs font-bold uppercase tracking-[0.2em] text-brass">Fee</p>
       {plan && plan.offer ? (
         <p className="mt-3 inline-block bg-brand px-3 py-1 text-sm font-extrabold">
-          <span aria-hidden>{plan.offer.emoji} </span>
+          <OfferIcon offer={plan.offer} />{' '}
           {plan.offer.title}: {plan.offer.validText}
         </p>
       ) : null}
@@ -81,12 +82,12 @@ function Fee({ plan: basePlan, note }) {
           onClick={() =>
             openLeadForm({
               service: offerServiceText(plan.offer),
-              source: `${plan.offer.source} (DMIT page)`,
+              source: `${plan.offer.source} (${plan.name} page)`,
             })
           }
           className={`${btnPrimary} mt-6 w-full`}
         >
-          Book at {plan.offer.price}
+          {plan.offer.price ? `Book at ${plan.offer.price}` : `Book now · ${plan.offer.deal}`}
         </button>
       ) : (
         <a {...bookProps} className={`${btnPrimary} mt-6 w-full`}>

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { offerServiceText, useOfferActive } from '../config/offer'
 import { trackEvent } from '../utils/analytics'
 import { openLeadForm } from '../utils/leadForm'
+import { KiteIcon, OfferIcon } from './OfferIcon'
 
 const closedKey = (offer) => `ckd_offer_closed_${offer.id}`
 
@@ -39,13 +40,39 @@ export function OfferStrip({ path }) {
   }
 
   return (
-    <div className="relative border-b border-brand-deep bg-brand text-ink print:hidden" role="region" aria-label={offer.title}>
+    <div className="relative overflow-hidden border-b border-brand-deep bg-brand text-ink print:hidden" role="region" aria-label={offer.title}>
+      {/* Festival look: kites at both ends (Makar Sankranti), or a tricolour line under the strip (Republic Day). */}
+      {offer.theme === 'kite' ? (
+        <span className="pointer-events-none absolute inset-y-0 left-3 hidden items-center gap-2 lg:flex" aria-hidden>
+          <KiteIcon className="h-9 w-6 -rotate-12" />
+          <KiteIcon className="h-7 w-5 rotate-12" colors={['#2BA35E', '#FFF1C2']} />
+        </span>
+      ) : null}
+      {offer.theme === 'kite' ? (
+        <span className="pointer-events-none absolute inset-y-0 right-12 hidden items-center gap-2 lg:flex" aria-hidden>
+          <KiteIcon className="h-7 w-5 -rotate-6" colors={['#F25C8F', '#FFF1C2']} />
+          <KiteIcon className="h-9 w-6 rotate-12" colors={['#1F7AE0', '#FFF1C2']} />
+        </span>
+      ) : null}
+      {offer.theme === 'tricolour' ? (
+        <span className="pointer-events-none absolute inset-x-0 bottom-0 flex h-1" aria-hidden>
+          <span className="flex-1 bg-[#FF9933]" />
+          <span className="flex-1 bg-white" />
+          <span className="flex-1 bg-[#138808]" />
+        </span>
+      ) : null}
       <button type="button" onClick={book} className="block w-full py-2.5 pl-3 pr-10 sm:px-12 text-center text-sm leading-snug hover:bg-brand-deep md:text-base">
-        <span aria-hidden>{offer.emoji} </span>
-        <strong>{offer.title}:</strong> DMIT<span className="hidden sm:inline"> Test + Report Counselling</span>{' '}
-        <strong className="whitespace-nowrap">
-          {offer.price} <s className="font-semibold text-ink-soft decoration-[#a40000] decoration-2">{offer.originalPrice}</s>
-        </strong>
+        <OfferIcon offer={offer} />{' '}
+        <strong>{offer.title}:</strong> {offer.short}
+        <span className="hidden sm:inline">{offer.shortMore}</span>
+        {offer.price ? '' : ' ·'}{' '}
+        {offer.price ? (
+          <strong className="whitespace-nowrap">
+            {offer.price} <s className="font-semibold text-ink-soft decoration-[#a40000] decoration-2">{offer.originalPrice}</s>
+          </strong>
+        ) : (
+          <strong className="whitespace-nowrap">{offer.deal}</strong>
+        )}
         {offer.extra ? <span className="hidden lg:inline"> + {offer.extra}</span> : null}
         <span className="whitespace-nowrap"> · {offer.shortDates}</span>
         <span className="ml-2 whitespace-nowrap font-extrabold underline decoration-2 underline-offset-4">Book now →</span>

@@ -6,6 +6,7 @@ import { btnPrimary, container } from '../config/ui'
 import { openLeadForm } from '../utils/leadForm'
 import { SectionHeading } from './SectionHeading'
 import { ArrowIcon } from './icons'
+import { OfferIcon } from './OfferIcon'
 
 /**
  * The Services page (/services), opened by "Services" in the menu (owner, 24 Dec 2026): services grouped by
@@ -68,8 +69,8 @@ function ServiceBlock({ slug, planName, line, priceLine, group }) {
     <article className="flex flex-col border border-line border-t-4 border-t-brand bg-white p-5 sm:p-6">
       {plan && plan.offer && !priceLine ? (
         <p className="-mx-5 -mt-5 mb-4 bg-brand px-5 py-2 text-sm font-extrabold sm:-mx-6 sm:-mt-6 sm:px-6">
-          <span aria-hidden>{plan.offer.emoji} </span>
-          {plan.offer.title}: till {plan.offer.endText}
+          <OfferIcon offer={plan.offer} />{' '}
+          {plan.offer.title}: {plan.offer.price ? '' : `${plan.offer.deal}, `}till {plan.offer.endText}
         </p>
       ) : null}
       <h3 className="font-display text-xl font-extrabold leading-tight">{name}</h3>

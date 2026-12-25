@@ -9,6 +9,7 @@ import { CoinsArt } from './Art3D'
 import { SectionHeading } from './SectionHeading'
 import { Tilt } from './Tilt'
 import { ArrowIcon } from './icons'
+import { OfferIcon } from './OfferIcon'
 
 /** "Book this service" / "Get a quote": the booking form first (saved to the leads sheet), then WhatsApp, as everywhere else. */
 function book(plan) {
@@ -66,7 +67,7 @@ function PlanCard({ plan: basePlan }) {
     <Tilt as="article" id={`plan-${slug(plan.name)}`} className="flex flex-col border border-line border-t-4 border-t-brand bg-white p-7 hover:shadow-2xl">
       {plan.offer ? (
         <p className="-mx-7 -mt-7 mb-5 bg-brand px-7 py-2 text-sm font-extrabold [transform:translateZ(14px)]">
-          <span aria-hidden>{plan.offer.emoji} </span>
+          <OfferIcon offer={plan.offer} />{' '}
           {plan.offer.title}: {plan.offer.validText}
         </p>
       ) : null}

@@ -8,6 +8,7 @@ import { submitLead } from '../utils/submitLead'
 import { openWhatsApp } from '../utils/whatsapp'
 import { LeadFields } from './LeadFields'
 import { CapIcon, LockIcon } from './icons'
+import { OfferIcon } from './OfferIcon'
 
 /**
  * THE booking form. The same component is used for the pop-up and for the Contact page,
@@ -100,8 +101,16 @@ export function LeadCard({ source: givenSource, idPrefix, service: givenService 
       {showOffer ? (
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-brand-deep bg-brand px-6 py-3 text-sm md:px-10">
           <p className="leading-snug">
-            <span aria-hidden>{offer.emoji} </span>
-            <strong>{offer.title}:</strong> DMIT {offer.price} <s className="text-ink-soft decoration-[#a40000] decoration-2">{offer.originalPrice}</s> till {offer.endText}
+            <OfferIcon offer={offer} />{' '}
+            <strong>{offer.title}:</strong> {offer.short}{' '}
+            {offer.price ? (
+              <>
+                {offer.price} <s className="text-ink-soft decoration-[#a40000] decoration-2">{offer.originalPrice}</s>
+              </>
+            ) : (
+              <>· {offer.deal},</>
+            )}{' '}
+            till {offer.endText}
             {offer.extra ? <span className="block text-ink-soft">+ {offer.extra}</span> : null}
           </p>
           <button type="button" onClick={() => setOfferPicked(true)} className="whitespace-nowrap font-extrabold underline decoration-2 underline-offset-4">

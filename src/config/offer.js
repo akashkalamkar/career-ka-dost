@@ -10,6 +10,10 @@ import { useEffect, useState } from 'react'
  * Enquiries for it are marked with `source` in the "Source" column of the leads sheet.
  *
  * FOR THE NEXT OFFER: add an entry below with real dates (no "limited time" price that never ends).
+ * `plan` (one plan name) or `plans` (several) say which Pricing plans show the offer. An offer with no single price
+ * (`price: ''`) shows `deal` (for example "Up to 10% off") instead, and the plan keeps its normal price.
+ * `theme` ('kite' or 'tricolour') gives the top strip a festival look and a drawn icon instead of the emoji.
+ * `short` / `shortMore` are the service words in the top strip (`shortMore` is hidden on phones).
  * Dates must not overlap. To end an offer early, set its `end` to a time in the past.
  */
 export const OFFERS = [
@@ -29,6 +33,8 @@ export const OFFERS = [
     start: '2026-12-22T00:00:00+05:30',
     end: '2026-12-28T23:59:59+05:30',
     source: 'Christmas DMIT offer',
+    short: 'DMIT',
+    shortMore: ' Test + Report Counselling',
   },
   {
     id: 'newyear-dmit-2027',
@@ -46,6 +52,28 @@ export const OFFERS = [
     start: '2026-12-29T00:00:00+05:30',
     end: '2027-01-04T23:59:59+05:30',
     source: 'New Year DMIT offer',
+    short: 'DMIT',
+    shortMore: ' Test + Report Counselling',
+  },
+  {
+    id: 'sankranti-dmit-2027',
+    plan: 'DMIT',
+    title: 'Makar Sankranti offer',
+    emoji: '🪁',
+    service: 'DMIT (Test & Report Counselling)',
+    price: '₹1,700',
+    originalPrice: '₹2,000',
+    extra: 'Free 1-1 career counselling (worth ₹214)',
+    datesText: '12 to 18 Jan 2027',
+    shortDates: '12–18 Jan',
+    endText: '18 Jan',
+    validText: 'Offer valid 12 to 18 Jan 2027: 15% off, with a free 1-1 career counselling session (worth ₹214)',
+    start: '2027-01-12T00:00:00+05:30',
+    end: '2027-01-18T23:59:59+05:30',
+    source: 'Makar Sankranti DMIT offer',
+    theme: 'kite',
+    short: 'DMIT',
+    shortMore: ' Test + Report Counselling',
   },
 ]
 
@@ -77,9 +105,15 @@ export function useOfferActive() {
 
 /** The plan as shown: with the offer price while an offer is on and the plan is that offer's plan. */
 export function withOffer(plan, offer) {
-  if (!offer || !plan || plan.name !== offer.plan) return plan
+  if (!offer || !plan) return plan
+  const names = offer.plans || [offer.plan]
+  if (!names.includes(plan.name)) return plan
+  if (!offer.price) return { ...plan, offer }
   return { ...plan, price: offer.price, originalPrice: offer.originalPrice, offer }
 }
 
+/** The offer's price words: "₹1,700" or, for an offer without one price, its deal ("Up to 10% off"). */
+export const offerDeal = (offer) => offer.price || offer.deal
+
 /** The service text for the booking form when the offer is chosen. */
-export const offerServiceText = (offer) => `${offer.service}, ${offer.title} ${offer.price}${offer.extra ? ` + ${offer.extra}` : ''}`
+export const offerServiceText = (offer) => `${offer.service}, ${offer.title} ${offerDeal(offer)}${offer.extra ? ` + ${offer.extra}` : ''}`

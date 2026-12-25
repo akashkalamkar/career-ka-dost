@@ -168,7 +168,7 @@ export function NagpurHub() {
                   <span className="font-semibold text-ink-soft">
                     {p.offer ? <s className="mr-2 text-mute decoration-[#a40000] decoration-2">{p.originalPrice}</s> : null}
                     {feeOf(p)}
-                    {p.offer ? <span className="ml-2 bg-brand px-2 py-0.5 text-xs font-bold text-ink">{p.offer.title}, till {p.offer.endText}</span> : null}
+                    {p.offer ? <span className="ml-2 bg-brand px-2 py-0.5 text-xs font-bold text-ink">{p.offer.title}, {p.offer.price ? '' : `${p.offer.deal}, `}till {p.offer.endText}</span> : null}
                   </span>
                 </li>
               ))}
