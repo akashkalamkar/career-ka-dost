@@ -58,7 +58,7 @@ export const SITE = {
    */
   /** Shown on service pages as "4.9 on Google, 142 reviews". Update by hand when the profile's numbers change. */
   googleRating: '4.9',
-  googleReviewCount: '142',
+  googleReviewCount: '143',
   googleReviewUrl: 'https://g.page/r/CdfWg9CjNkQ_EBM/review',
 }
 

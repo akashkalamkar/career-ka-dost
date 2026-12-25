@@ -2,17 +2,18 @@ import { GOOGLE_REVIEWS } from '../config/testimonials'
 import { SITE } from '../config/site'
 import { container } from '../config/ui'
 import { ReviewButton } from './ReviewButton'
+import { CardSlider } from './CardSlider'
 import { SectionHeading } from './SectionHeading'
 import { StarIcon } from './icons'
 
 /**
- * "Google reviews": public reviews from the Google Business Profile, as simple review cards that move slowly from
- * left to right (stops under the mouse, and for visitors who prefer less motion). Data: GOOGLE_REVIEWS in
+ * "Google reviews": public reviews from the Google Business Profile, as simple review cards in a CardSlider
+ * (3 on a laptop, 1 on a phone, next set after 5 seconds, waits while held; newest first). Data: GOOGLE_REVIEWS in
  * src/config/testimonials.js. These are not testimonials; they sit in their own section, after the testimonials.
  */
 function Card({ r }) {
   return (
-    <article className="mr-6 flex w-[300px] shrink-0 flex-col border border-line border-t-4 border-t-brand bg-white p-6 shadow-lg">
+    <article className="flex h-full w-full flex-col border border-line border-t-4 border-t-brand bg-white p-6 shadow-lg">
       <div className="flex items-center gap-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand font-display text-lg font-extrabold" aria-hidden>
           {r.name.charAt(0)}
@@ -33,9 +34,8 @@ function Card({ r }) {
 }
 
 export function GoogleReviews() {
-  const seconds = Math.max(GOOGLE_REVIEWS.length * 9, 30)
   return (
-    <section id="google-reviews" className="scroll-mt-20 py-20 md:py-28">
+    <section id="google-reviews" className="scroll-mt-20 overflow-x-clip py-20 md:py-28">
       <div className={container}>
         <SectionHeading
           eyebrow="Google reviews"
@@ -43,17 +43,16 @@ export function GoogleReviews() {
           subtitle={`Public reviews from our Google profile, rated ${SITE.googleRating} from ${SITE.googleReviewCount} reviews.`}
         />
       </div>
-      <div className="overflow-hidden motion-reduce:overflow-x-auto">
-        <div className="ckd-marquee flex w-max items-stretch py-4" style={{ '--marquee-duration': `${seconds}s` }}>
-          {GOOGLE_REVIEWS.map((r) => (
-            <Card key={r.name} r={r} />
-          ))}
-          <div className="contents" aria-hidden>
-            {GOOGLE_REVIEWS.map((r) => (
-              <Card key={`copy-${r.name}`} r={r} />
-            ))}
-          </div>
-        </div>
+      <div className={container}>
+        <CardSlider
+          label="Google reviews"
+          items={GOOGLE_REVIEWS}
+          renderItem={(r, key) => (
+            <li key={key} className="flex py-2">
+              <Card r={r} />
+            </li>
+          )}
+        />
       </div>
       <div className={`${container} mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4`}>
         <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="font-bold underline decoration-brand decoration-2 underline-offset-4">

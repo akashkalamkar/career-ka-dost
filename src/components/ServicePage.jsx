@@ -105,7 +105,7 @@ export function ServicePage({ slug }) {
   const s = SERVICES.find((x) => x.slug === slug)
   if (!s) return null
   const plan = planNamed(s.plan)
-  const reviews = (REVIEWS_FOR[slug] || []).map((n) => [...TESTIMONIALS, ...GOOGLE_REVIEWS].find((t) => t.name === n)).filter(Boolean)
+  const reviews = (REVIEWS_FOR[slug] || []).map((n) => [...GOOGLE_REVIEWS, ...TESTIMONIALS].find((t) => t.name === n)).filter(Boolean)
   const posts = s.blog.map((b) => POSTS.find((p) => p.slug === b)).filter(Boolean)
   const others = SERVICES.filter((x) => x.slug !== slug)
   const ask = () =>
