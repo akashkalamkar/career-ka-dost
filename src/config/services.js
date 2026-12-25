@@ -8,6 +8,21 @@
 export const SERVICES = [
   {
     slug: 'mht-cet-counselling-nagpur',
+    // 2027 dates section (update as the CET Cell publishes notices). Owner wants this kept current.
+    season: {
+      title: 'MHT CET 2027 and CAP: dates and steps',
+      updated: '25 December 2026',
+      rows: [
+        ['MHT CET 2027 registration', 'Not open yet: the State CET Cell will announce it on cetcell.mahacet.org'],
+        ['MHT CET 2027 exam, PCB group (tentative)', '8 to 13 April and 6 to 8 May 2027'],
+        ['MHT CET 2027 exam, PCM group (tentative)', '16 to 26 April and 10 to 15 May 2027'],
+        ['MHT CET result', 'Usually in June'],
+        ['CAP registration and merit list', 'After the result, on the CET Cell admission portal'],
+        ['CAP rounds (2026 for reference)', 'Round 1 option form 28 to 30 July, allotment 2 August; Round 2 option form 7 to 9 August, allotment 12 August 2026'],
+      ],
+      note: 'Exam dates are from the State CET Cell press note of 16 November 2026 and are tentative. 2027 CAP dates will be announced after the result; the 2026 dates are shown only to help you plan.',
+      steps: ['Register for MHT CET when the form opens, and keep your category and domicile documents ready.', 'After the result, register for CAP and verify documents.', 'Fill the option form in the right order for each round: dream, likely and safe colleges.', 'Accept, freeze, float or slide after each allotment, and report to the college on time.'],
+    },
     menu: 'MHT CET counselling',
     title: 'MHT CET Counselling in Nagpur – Engineering & Pharmacy CAP',
     description: 'MHT CET counselling in Nagpur and online across Maharashtra for engineering and pharmacy (B.Pharm, Pharm.D): CAP rounds, college list, option form.',
@@ -45,6 +60,20 @@ export const SERVICES = [
   },
   {
     slug: 'josaa-counselling-nagpur',
+    // 2027 dates section (update as NTA, IIT and JoSAA publish notices).
+    season: {
+      title: 'JEE 2027 and JoSAA: dates and steps',
+      updated: '25 December 2026',
+      rows: [
+        ['JEE Main 2027 Session 1 exam', '20, 21, 22, 23, 24 and 28 January 2027 (admit card from 13 January)'],
+        ['JEE Main 2027 Session 2', 'April 2027 (separate application window)'],
+        ['JEE Advanced 2027', 'Sunday, 23 May 2027 (organised by IIT Delhi)'],
+        ['JoSAA counselling (IIT, NIT, IIIT, GFTI)', 'Usually starts in June, after the JEE Advanced result'],
+        ['MHT CET CAP (for Maharashtra colleges)', 'Usually July and August; JEE Main scores can also be used'],
+      ],
+      note: 'JEE Main dates are from NTA notices on jeemain.nta.nic.in, and the JEE Advanced date is from jeeadv.ac.in. The JoSAA 2027 schedule will be published on josaa.nic.in.',
+      steps: ['Write JEE Main Session 1 in January and Session 2 in April if needed.', 'Qualify for JEE Advanced if you are aiming for IITs.', 'Register on JoSAA and fill a long, well-ordered choice list of institutes and branches.', 'After each round, decide whether to freeze, float or slide, and keep the MHT CET CAP as a backup for Maharashtra colleges.'],
+    },
     menu: 'JoSAA counselling (JEE)',
     title: 'JEE & JoSAA Counselling in Nagpur – IIT, NIT, IIIT',
     description: 'JEE and JoSAA counselling in Nagpur and online across India for JEE Main and Advanced students: choice filling, freeze, float, slide and documents.',
@@ -83,6 +112,20 @@ export const SERVICES = [
   {
     slug: 'neet-counselling-maharashtra',
     checklist: '/neet-counselling-documents-maharashtra',
+    // 2027 dates section (update when NTA, MCC and the State CET Cell publish notices).
+    season: {
+      title: 'NEET UG 2027 and counselling: dates and steps',
+      updated: '25 December 2026',
+      rows: [
+        ['NEET UG 2027 notification and application', 'Not announced yet (watch neet.nta.nic.in)'],
+        ['Exam mode', 'Not decided yet: computer-based or pen and paper'],
+        ['NEET UG exam', 'Usually held in early May'],
+        ['MCC All India Quota counselling (2026 for reference)', 'Round 1 allotment around 21 August 2026'],
+        ['Maharashtra state quota CAP (2026 for reference)', 'Round 1 allotment at the end of August 2026'],
+      ],
+      note: 'NTA has not released the NEET UG 2027 notification yet. The 2026 counselling dates are shown only to help you plan; 2027 dates will be published on mcc.nic.in and cetcell.mahacet.org.',
+      steps: ['Apply for NEET UG when NTA opens the form, and keep your Class 10 and 12 documents ready.', 'Start collecting caste validity, non-creamy layer and domicile certificates early: they take weeks.', 'After the result, register for both MCC (All India Quota) and the Maharashtra state quota CAP if you are eligible.', 'Fill a realistic list for MBBS, BDS and AYUSH (BAMS, BHMS, BUMS) colleges, and report on time after each allotment.'],
+    },
     menu: 'NEET counselling',
     title: 'NEET Counselling in Nagpur & Maharashtra – MBBS, BDS, BAMS',
     description: 'NEET counselling in Nagpur and online across Maharashtra and India: state quota and All India Quota, MBBS, BDS, BAMS, BHMS choice filling, documents.',

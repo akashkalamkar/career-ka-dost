@@ -75,19 +75,15 @@ export function CardSlider({ items, renderItem, label, max = 3 }) {
         ))}
       </div>
       {pages > 1 ? (
-        <div className="mt-8 flex items-center justify-center gap-3">
+        <div className="mt-8 flex items-center justify-center gap-1">
           <button type="button" onClick={() => go(current - 1)} className={arrow} aria-label="Previous">
             &#8249;
           </button>
           {Array.from({ length: pages }, (_, p) => (
-            <button
-              key={p}
-              type="button"
-              onClick={() => go(p)}
-              aria-label={`Show set ${p + 1}`}
-              aria-current={p === current}
-              className={`h-2.5 rounded-full transition-all ${p === current ? 'w-8 bg-brand-deep' : 'w-2.5 bg-ink/25 hover:bg-ink/50'}`}
-            />
+            <button key={p} type="button" onClick={() => go(p)} aria-label={`Show set ${p + 1}`} aria-current={p === current} className="group flex h-11 items-center px-1">
+              {/* The dot is small; the button around it is 44px tall so it is easy to tap. */}
+              <span className={`block h-2.5 rounded-full transition-all ${p === current ? 'w-8 bg-brand-deep' : 'w-2.5 bg-ink/25 group-hover:bg-ink/50'}`} />
+            </button>
           ))}
           <button type="button" onClick={() => go(current + 1)} className={arrow} aria-label="Next">
             &#8250;

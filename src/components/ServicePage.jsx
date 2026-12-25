@@ -174,6 +174,36 @@ export function ServicePage({ slug }) {
               </ul>
             </div>
 
+            {s.season ? (
+              <div>
+                <h2 className="font-display text-3xl font-extrabold tracking-tight">{s.season.title}</h2>
+                <p className="mt-2 text-sm font-semibold text-mute">Updated {s.season.updated}</p>
+                <div className="mt-6 overflow-x-auto">
+                  <table className="w-full border-collapse text-left">
+                    <tbody>
+                      {s.season.rows.map(([what, when]) => (
+                        <tr key={what} className="border-b border-line align-top">
+                          <th scope="row" className="w-2/5 py-3 pr-4 font-bold">
+                            {what}
+                          </th>
+                          <td className="py-3 text-ink-soft">{when}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-ink-soft">{s.season.note}</p>
+                <ol className="mt-6 space-y-3">
+                  {s.season.steps.map((st, i) => (
+                    <li key={st} className="flex gap-3 leading-relaxed">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center bg-brand font-display text-sm font-extrabold">{i + 1}</span>
+                      <span>{st}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ) : null}
+
             <div>
               <h2 className="font-display text-3xl font-extrabold tracking-tight">How it works</h2>
               <ol className="mt-6 grid gap-4 sm:grid-cols-2">

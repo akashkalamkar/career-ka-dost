@@ -56,6 +56,9 @@ export async function prerender(root, outDir) {
   // The staff portal: no content ahead of time, and kept out of search results.
   const admin = { ...pageMeta('/'), title: 'Staff portal | Career Ka Dost', url: 'https://www.careerkadost.com/admin', jsonLd: [] }
   writeFileSync(join(outDir, 'admin.html'), pageHtml(template, admin, '', '    <meta name="robots" content="noindex" />\n'))
+  // Wrong addresses: Vercel serves 404.html (with status 404). The app then shows its own "page not found" page.
+  const notFound = { ...pageMeta('/'), title: 'Page not found | Career Ka Dost', description: 'This page does not exist. Find career counselling services, guides and contact details on Career Ka Dost.', url: 'https://www.careerkadost.com/404', jsonLd: [] }
+  writeFileSync(join(outDir, '404.html'), pageHtml(template, notFound, '', '    <meta name="robots" content="noindex" />\n'))
   rmSync(ssrDir, { recursive: true, force: true })
   return paths.length
 }
