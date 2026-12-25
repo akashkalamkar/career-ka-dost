@@ -75,6 +75,28 @@ export const OFFERS = [
     short: 'DMIT',
     shortMore: ' Test + Report Counselling',
   },
+  {
+    // Owner (25 Dec 2026): "up to 10%" off the engineering and medical admission packages; the exact discount is decided per family.
+    id: 'republic-admission-2027',
+    plans: ['Engineering Counselling', 'Medical Counselling'],
+    title: 'Republic Day offer',
+    emoji: '🇮🇳',
+    service: 'Engineering or Medical Admission Counselling (NEET, JEE, MHT CET)',
+    price: '',
+    originalPrice: '',
+    deal: 'Up to 10% off',
+    extra: '',
+    datesText: '22 to 31 Jan 2027',
+    shortDates: '22–31 Jan',
+    endText: '31 Jan',
+    validText: 'Up to 10% off, offer valid 22 to 31 Jan 2027',
+    start: '2027-01-22T00:00:00+05:30',
+    end: '2027-01-31T23:59:59+05:30',
+    source: 'Republic Day admission offer',
+    theme: 'tricolour',
+    short: 'NEET & JEE',
+    shortMore: ' Admission Counselling',
+  },
 ]
 
 /** The offer that is on at `now`, or null. The page is prepared ahead of time without it, so it never shows early or late. */
