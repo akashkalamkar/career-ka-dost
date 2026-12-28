@@ -97,7 +97,7 @@ export function Footer() {
                 </span>
               </span>
             </li>
-            <Row icon={WhatsAppIcon} iconClass="text-[#25d366]" href={`https://wa.me/${SITE.whatsappE164}`} external>
+            <Row icon={WhatsAppIcon} iconClass="text-[#25d366]" href={`https://wa.me/${SITE.whatsappE164}?text=${encodeURIComponent(`Hi ${SITE.name}, I saw your website and want guidance for career counselling.`)}`} external>
               Chat on WhatsApp
             </Row>
             <Row icon={GmailIcon} href={mailtoUrl()} onClick={onEmailClick}>

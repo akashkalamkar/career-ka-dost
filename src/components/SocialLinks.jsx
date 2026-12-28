@@ -10,7 +10,7 @@ const INSTAGRAM_GRADIENT = 'radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf
  */
 function socialLinks() {
   return [
-    { label: 'WhatsApp', href: `https://wa.me/${SITE.whatsappE164}`, icon: WhatsAppIcon, external: true, tile: 'bg-[#25d366] text-white' },
+    { label: 'WhatsApp', href: `https://wa.me/${SITE.whatsappE164}?text=${encodeURIComponent(`Hi ${SITE.name}, I saw your website and want guidance for career counselling.`)}`, icon: WhatsAppIcon, external: true, tile: 'bg-[#25d366] text-white' },
     { label: 'Call us', href: `tel:${SITE.phoneTel}`, icon: PhoneIcon, tile: 'bg-[#1b9e57] text-white' },
     { label: 'Instagram', href: SITE.instagramUrl, icon: InstagramIcon, external: true, tile: 'text-white', style: { background: INSTAGRAM_GRADIENT } },
     { label: 'Facebook', href: SITE.facebookUrl, icon: FacebookIcon, external: true, tile: 'bg-[#1877f2] text-white' },
