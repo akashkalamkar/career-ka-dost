@@ -116,6 +116,12 @@ export const ENGINEERING_ACHIEVERS = [
     name: 'Himank Chopde',
     course: 'Instrumentation and Control Engineering',
     college: 'Vishwakarma Institute of Technology (VIT), Bibwewadi, Pune',
+    photo: '/images/achievers/himank-chopde.webp',
+    fill: true,
+    // Passport photo shown whole, not cropped (owner, 29 Dec 2026).
+    fit: 'contain',
+    width: 362,
+    height: 470,
   },
   {
     round: 'CAP Round 4',
