@@ -94,3 +94,51 @@ export const ACHIEVERS = [
     height: 481,
   },
 ]
+
+/**
+ * Engineering students (owner, 29 Dec 2026). College and branch names checked against the State CET Cell
+ * CAP 2026-27 lists. Details still to come are marked; update them when the owner sends them.
+ * `badge` replaces "Final admission" while the round is not known.
+ */
+export const ENGINEERING_ACHIEVERS = [
+  {
+    name: 'Aleena Shaikh',
+    course: 'Artificial Intelligence',
+    college: 'St. Vincent Pallotti College of Engineering & Technology, Nagpur',
+    photo: '/images/achievers/aleena-shaikh.webp',
+    fill: true,
+    width: 736,
+    height: 481,
+  },
+  {
+    name: 'Himank Chopde',
+    course: 'Instrumentation and Control Engineering',
+    college: 'Vishwakarma Institute of Technology (VIT), Bibwewadi, Pune',
+  },
+  {
+    name: 'Vansh Roy',
+    course: 'Computer Science and Engineering',
+    college: 'Priyadarshini Bhagwati College of Engineering, Harpur Nagar, Umred Road, Nagpur',
+  },
+  {
+    name: 'Himanshu Ajay Umredkar',
+    course: 'CSE (AIML)',
+    college: "Ankush Shikshan Sanstha's G.H. Raisoni College of Engineering, Nagpur",
+  },
+  {
+    name: 'Kushal Humane',
+    course: 'Engineering',
+    // Owner wrote "VIT Nagpur": Vidarbha Institute of Technology, Umred Road (CAP code 04193). Branch to be confirmed.
+    college: 'Vidarbha Institute of Technology (VIT), Umred Road, Nagpur',
+  },
+  {
+    name: 'Sujal Balpande',
+    course: 'Engineering',
+    // College and branch to be confirmed by the owner.
+    college: 'College details coming soon',
+    photo: '/images/achievers/sujal-balpande.webp',
+    fill: true,
+    width: 736,
+    height: 481,
+  },
+]
