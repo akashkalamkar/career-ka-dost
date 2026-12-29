@@ -77,15 +77,20 @@ export const ACHIEVERS = [
     course: 'BAMS',
     photo: '/images/achievers/vedanshi-tamrakar.webp',
     fill: true,
-    // Show the whole photo, head to shoulders, without cropping (owner, 29 Dec 2026).
-    fit: 'contain',
-    width: 576,
-    height: 615,
+    // Cropped from the original so it fills the card with the head fully visible (owner, 29 Dec 2026).
+    pos: '50% 0%',
+    width: 736,
+    height: 481,
   },
   {
     name: 'Aayushi Shudhodhan Bagde',
     round: 'Stray Vacancy Round 1',
     college: 'Somayya Ayurveda Medical College and Hospital, Bhadravati, Chandrapur',
     course: 'BAMS',
+    photo: '/images/achievers/aayushi-bagde.webp',
+    fill: true,
+    pos: '50% 0%',
+    width: 736,
+    height: 481,
   },
 ]
