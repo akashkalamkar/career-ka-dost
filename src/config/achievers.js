@@ -1,19 +1,34 @@
 /**
  * Students shown in the "CAP Round 1 achievers" section on the Results page.
- * `photo`: transparent PNG or WebP in `public/images/achievers/` (a head-and-shoulders cutout). WebP is much smaller.
+ * `photo` (optional; without it the card shows the student's initials): transparent PNG or WebP in `public/images/achievers/` (a head-and-shoulders cutout). WebP is much smaller.
  * `width` / `height` (optional): the photo's size in pixels, so the page does not jump while it loads.
  * College names are shown exactly as supplied on the congratulation poster.
  * `fill` (optional): a normal photo with its background; it fills the photo area instead of standing in it.
- * `final` (optional): where the student finally took admission, if it changed in a later round ({ college, round }).
+ * `college` is the student's FINAL admission (owner, 29 Dec 2026: show only the final allotment, no CAP round names).
+ * `course` (optional): e.g. 'BAMS'.
+ * `round` (optional): the round of the final admission, shown before "Final admission" (owner, 29 Dec 2026).
+ * `pos` (optional, with `fill`): which part of the photo to show, as CSS object-position (default '50% 8%').
  */
-export const ACHIEVERS_ROUND = 'CAP Round 1'
 
 export const ACHIEVERS = [
   {
+    name: 'Gunjan Prashant Gotafode',
+    round: 'CAP Round 3',
+    college: 'Indutai Gaikwad Patil Ayurvedic and Research Center, Dhuti, Dongargaon, Wardha Road, Nagpur',
+    course: 'BAMS',
+    photo: '/images/achievers/gunjan-gotafode.webp',
+    fill: true,
+    // Show less wall above the head and more of the white coat (owner, 29 Dec 2026).
+    pos: '50% 30%',
+    width: 480,
+    height: 640,
+  },
+  {
     name: 'Sarvashree Rajesh Shinkar',
-    college: 'Government Ayurvedic College, Nanded',
-    // Owner (24 Dec 2026): final admission was in CAP Round 2.
-    final: { college: 'Government Ayurvedic College, Nagpur', round: 'CAP Round 2' },
+    round: 'CAP Round 2',
+    // Final admission (owner list, 29 Dec 2026).
+    college: 'Government Ayurvedic College, Nagpur',
+    course: 'BAMS',
     photo: '/images/achievers/sarvashree-shinkar-final.webp',
     // A normal photo (with its background), not a cut-out: it fills the photo area of the card.
     fill: true,
@@ -22,37 +37,48 @@ export const ACHIEVERS = [
   },
   {
     name: 'Falguni Dilip Lepse',
+    round: 'CAP Round 1',
     college: 'Smt. Shalinitai Meghe Ayurved Medical College & Hospital Research Centre at Bhilewada, Bhandara',
+    course: 'BAMS',
     photo: '/images/achievers/falguni-lepse.webp',
     width: 283,
     height: 408,
   },
   {
     name: 'Jay Hemraj Chandankhede',
-    college: 'Shivpriya Ayurvedic College Hospital and Research Center, Ketapar, Kalameshwar, Nagpur',
+    round: 'CAP Round 4',
+    college: 'Govindrao Wanjari Ayurvedic College and Research Center, Chikna Village, Nagpur',
+    course: 'BAMS',
     photo: '/images/achievers/jay-chandankhede.webp',
     width: 338,
     height: 390,
   },
   {
-    name: 'Tejal Bablu Dhoke',
-    college: 'Anand HMC, Vaijapur, Aurangabad',
-    photo: '/images/achievers/tejal-dhoke.webp',
-    width: 244,
-    height: 393,
-  },
-  {
-    name: 'Rucha Kishor Kadu',
-    college: 'Indutai Gaikwad AC Dhuti, Nagpur',
-    photo: '/images/achievers/rucha-kadu.webp',
-    width: 246,
-    height: 344,
-  },
-  {
     name: 'Krishna Shailendra Moglewar',
-    college: 'Matoshree Asarabai Darade Homoeopathy Mahavidyalay, Yeola, Nashik',
+    round: 'CAP Round 3',
+    college: 'Anantrao Kanse Homoeopathic Medical College, Alephata, Junnar, Pune',
+    course: 'BHMS',
     photo: '/images/achievers/krishna-moglewar.webp',
     width: 298,
     height: 346,
+  },
+  {
+    name: 'Siddhi Dnyaneshwar Thosare',
+    round: 'CAP Round 3',
+    college: 'SSS Radhikabai Pandav College of Physiotherapy, Nagpur',
+    course: 'BPTh',
+    // Photo to come (owner, 29 Dec 2026): the card shows initials until then.
+  },
+  {
+    name: 'Vedanshi Ajay Tamrakar',
+    round: 'Stray Vacancy Round 3',
+    college: 'Vilasrao Deshmukh Ayurvedic Medical College and Research Centre, Mouda, Nagpur',
+    course: 'BAMS',
+  },
+  {
+    name: 'Aayushi Shudhodhan Bagde',
+    round: 'Stray Vacancy Round 1',
+    college: 'Somayya Ayurveda Medical College and Hospital, Bhadravati, Chandrapur',
+    course: 'BAMS',
   },
 ]
