@@ -65,8 +65,9 @@ function ServiceBlock({ slug, planName, line, priceLine, group }) {
     openLeadForm({ service: hasPrice ? `${name} (${plan.price})` : name, source: `Services page (${group})` })
   }
 
+  // The whole card opens the service page (owner, 29 Dec 2026): the "Details" link is stretched over the card; "Book counselling" sits above it.
   return (
-    <article className="flex flex-col border border-line border-t-4 border-t-brand bg-white p-5 sm:p-6">
+    <article className="relative flex cursor-pointer flex-col border border-line border-t-4 border-t-brand bg-white p-5 transition hover:-translate-y-0.5 hover:shadow-lg sm:p-6">
       {plan && plan.offer && !priceLine ? (
         <p className="-mx-5 -mt-5 mb-4 bg-brand px-5 py-2 text-sm font-extrabold sm:-mx-6 sm:-mt-6 sm:px-6">
           <OfferIcon offer={plan.offer} />{' '}
@@ -92,11 +93,11 @@ function ServiceBlock({ slug, planName, line, priceLine, group }) {
           <p className="font-display text-lg font-extrabold leading-snug">{priceLine || (plan && plan.priceText) || 'Price on request'}</p>
         )}
       </div>
-      <button type="button" onClick={book} className={`${btnPrimary} mt-4 w-full`}>
+      <button type="button" onClick={book} className={`${btnPrimary} relative z-10 mt-4 w-full`}>
         Book counselling
         <ArrowIcon className="h-4 w-4" />
       </button>
-      <a href={`/${slug}`} className="mt-3 block py-1 text-center text-sm font-bold underline decoration-brand decoration-2 underline-offset-4">
+      <a href={`/${slug}`} className="mt-3 block py-1 text-center text-sm font-bold underline decoration-brand decoration-2 underline-offset-4 after:absolute after:inset-0 after:content-['']">
         Details
       </a>
     </article>

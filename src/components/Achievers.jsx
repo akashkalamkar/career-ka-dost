@@ -36,7 +36,7 @@ export function Achievers() {
                         loading="lazy"
                         width={s.width}
                         height={s.height}
-                        style={s.fill && s.pos ? { objectPosition: s.pos } : undefined}
+                        style={s.fill ? { ...(s.pos ? { objectPosition: s.pos } : {}), ...(s.fit ? { objectFit: s.fit } : {}) } : undefined}
                         className={
                           s.fill ? 'h-full w-full object-cover object-[50%_8%]' : 'max-h-full w-auto max-w-full object-contain drop-shadow-[0_14px_14px_rgba(0,0,0,0.18)] [transform:translateZ(50px)]'
                         }

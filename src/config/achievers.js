@@ -7,6 +7,7 @@
  * `college` is the student's FINAL admission (owner, 29 Dec 2026: show only the final allotment, no CAP round names).
  * `course` (optional): e.g. 'BAMS'.
  * `round` (optional): the round of the final admission, shown before "Final admission" (owner, 29 Dec 2026).
+ * `fit: 'contain'` (optional, with `fill`): show the whole photo without cropping.
  * `pos` (optional, with `fill`): which part of the photo to show, as CSS object-position (default '50% 8%').
  */
 
@@ -74,6 +75,12 @@ export const ACHIEVERS = [
     round: 'Stray Vacancy Round 3',
     college: 'Vilasrao Deshmukh Ayurvedic Medical College and Research Centre, Mouda, Nagpur',
     course: 'BAMS',
+    photo: '/images/achievers/vedanshi-tamrakar.webp',
+    fill: true,
+    // Show the whole photo, head to shoulders, without cropping (owner, 29 Dec 2026).
+    fit: 'contain',
+    width: 576,
+    height: 615,
   },
   {
     name: 'Aayushi Shudhodhan Bagde',
