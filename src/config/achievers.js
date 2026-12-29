@@ -102,6 +102,7 @@ export const ACHIEVERS = [
  */
 export const ENGINEERING_ACHIEVERS = [
   {
+    round: 'CAP Round 4',
     name: 'Aleena Shaikh',
     course: 'Artificial Intelligence',
     college: 'St. Vincent Pallotti College of Engineering & Technology, Nagpur',
@@ -111,30 +112,43 @@ export const ENGINEERING_ACHIEVERS = [
     height: 481,
   },
   {
+    round: 'CAP Round 4',
     name: 'Himank Chopde',
     course: 'Instrumentation and Control Engineering',
     college: 'Vishwakarma Institute of Technology (VIT), Bibwewadi, Pune',
   },
   {
+    round: 'CAP Round 4',
     name: 'Vansh Roy',
     course: 'Computer Science and Engineering',
     college: 'Priyadarshini Bhagwati College of Engineering, Harpur Nagar, Umred Road, Nagpur',
   },
   {
+    round: 'CAP Round 4',
     name: 'Himanshu Ajay Umredkar',
     course: 'CSE (AIML)',
     college: "Ankush Shikshan Sanstha's G.H. Raisoni College of Engineering, Nagpur",
+    photo: '/images/achievers/himanshu-umredkar.webp',
+    fill: true,
+    width: 736,
+    height: 481,
   },
   {
+    round: 'CAP Round 4',
     name: 'Kushal Humane',
     course: 'Engineering',
-    // Owner wrote "VIT Nagpur": Vidarbha Institute of Technology, Umred Road (CAP code 04193). Branch to be confirmed.
+    // Vidarbha Institute of Technology, Umred Road (CAP code 04193), confirmed by the owner; branch not shown.
     college: 'Vidarbha Institute of Technology (VIT), Umred Road, Nagpur',
+    photo: '/images/achievers/kushal-humane.webp',
+    fill: true,
+    width: 736,
+    height: 481,
   },
   {
+    round: 'CAP Round 4',
     name: 'Sujal Balpande',
     course: 'Engineering',
-    // College and branch to be confirmed by the owner.
+    // College not given by the owner (29 Dec 2026): keep as is.
     college: 'College details coming soon',
     photo: '/images/achievers/sujal-balpande.webp',
     fill: true,
