@@ -1148,6 +1148,21 @@ function nextInvoiceNumber_() {
   return INVOICE_PREFIX + '-' + ('0000' + seq).slice(-4)
 }
 
+/** The bill date sent from the browser, checked: blank -> today; otherwise yyyy-mm-dd, not future, max 1 year back. */
+function invoiceDate_(raw, today) {
+  const d = String(raw || '').trim()
+  if (!d) return today
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d)
+  if (!m) fail('Please pick a valid bill date.')
+  const dt = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])))
+  if (dt.getUTCFullYear() !== Number(m[1]) || dt.getUTCMonth() !== Number(m[2]) - 1 || dt.getUTCDate() !== Number(m[3])) fail('Please pick a valid bill date.')
+  if (d > today) fail('The bill date cannot be in the future.')
+  const t = today.split('-').map(Number)
+  const yearAgo = Date.UTC(t[0] - 1, t[1] - 1, t[2])
+  if (dt.getTime() < yearAgo) fail('The bill date can be at most one year back.')
+  return d
+}
+
 /**
  * Any logged-in staff member (owner or employee) can create a bill. The server recomputes every number
  * itself from the raw services/discount sent - it never just trusts a total typed in the browser -
@@ -1206,13 +1221,16 @@ function createInvoice(user, req) {
   const notes = String(req.notes || '').trim()
 
   const t = nowParts()
+  // Bill date: today unless the person picked another day (e.g. a bill made late for an earlier visit).
+  // It must be a real date, not in the future and at most a year back. The time is always the real time.
+  const billDate = invoiceDate_(req.invoiceDate, t.date)
   const invoiceNo = nextInvoiceNumber_()
   const sheet = invoicesSheet()
   const row = sheet.getLastRow() + 1
   const servicesText = items.map(function (it) { return it.name + ' (Rs ' + it.price + ')' }).join('; ')
   sheet.getRange(row, 1, 1, INVOICE_HEADERS.length).setNumberFormat('@')
   sheet.getRange(row, 1, 1, INVOICE_HEADERS.length).setValues([[
-    invoiceNo, t.date, t.time, user.username, user.name,
+    invoiceNo, billDate, t.time, user.username, user.name,
     studentName, phone, classOrCourse, city,
     servicesText, subtotal, discountPercent, discountAmount, total,
     paymentMode, paymentStatus, amountPaid, balanceDue, notes,
@@ -1224,7 +1242,7 @@ function createInvoice(user, req) {
     ok: true,
     invoice: {
       invoiceNo: invoiceNo,
-      date: t.date,
+      date: billDate,
       time: t.time,
       createdByUsername: user.username,
       createdByName: user.name,

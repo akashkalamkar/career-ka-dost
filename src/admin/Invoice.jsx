@@ -15,6 +15,18 @@ const money = (n) => `Rs ${round2(n).toLocaleString('en-IN', { minimumFractionDi
 // Adding services to the bill
 // ---------------------------------------------------------------------------------------------
 
+
+/** Today in India as yyyy-mm-dd (the bill date box starts here). */
+function todayIndia() {
+  return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })
+}
+
+/** One year before today in India: the earliest bill date the server accepts. */
+function yearAgoIndia() {
+  const [y, m, d] = todayIndia().split('-')
+  return `${Number(y) - 1}-${m}-${d}`
+}
+
 function ServicePicker({ onAdd }) {
   const [serviceId, setServiceId] = useState(SERVICES[0] ? SERVICES[0].id : 'custom')
   const [customName, setCustomName] = useState('')
@@ -289,6 +301,7 @@ export function GenerateBill({ token, onAuthError }) {
   const run = useCaller(token, onAuthError)
   usePreloadPdfTools()
 
+  const [billDate, setBillDate] = useState(todayIndia)
   const [studentName, setStudentName] = useState('')
   const [phone, setPhone] = useState('')
   const [classOrCourse, setClassOrCourse] = useState('')
@@ -337,6 +350,7 @@ export function GenerateBill({ token, onAuthError }) {
   }
 
   function reset() {
+    setBillDate(todayIndia())
     setStudentName('')
     setPhone('')
     setClassOrCourse('')
@@ -363,6 +377,7 @@ export function GenerateBill({ token, onAuthError }) {
     setBusy(true)
     try {
       const data = await run('createInvoice', {
+        invoiceDate: billDate,
         studentName,
         phone,
         classOrCourse,
@@ -440,10 +455,14 @@ export function GenerateBill({ token, onAuthError }) {
   return (
     <div ref={topRef} className={`${card} scroll-mt-32`}>
       <h2 className="font-display text-2xl font-extrabold md:text-3xl">Generate invoice</h2>
-      <p className="mt-2 text-ink-soft">Pick the service(s), add a discount if needed, and print a receipt. The invoice number, date and time are filled in automatically.</p>
+      <p className="mt-2 text-ink-soft">Pick the service(s), add a discount if needed, and print a receipt. The invoice number and time are filled in automatically. The date is today, and you can change it if the bill is for another day.</p>
 
       <form onSubmit={submit} className="mt-6 space-y-7">
         <div className="grid gap-4 sm:grid-cols-2">
+          <label className="block text-sm font-bold sm:col-span-2 sm:max-w-xs">
+            Bill date <span className="font-normal text-mute">(today by default; tap to change)</span>
+            <input type="date" required value={billDate} max={todayIndia()} min={yearAgoIndia()} onChange={(e) => setBillDate(e.target.value)} className={inputClass} />
+          </label>
           <label className="block text-sm font-bold">
             Student name
             <input required value={studentName} onChange={(e) => setStudentName(e.target.value)} className={inputClass} />

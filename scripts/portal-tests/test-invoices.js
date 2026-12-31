@@ -177,6 +177,22 @@ async function loginAs(u, first, next) {
   r = await post({ action: 'recordPayment', token: o, invoiceNo: r.invoice.invoiceNo, amount: 3500, mode: 'Card' })
   t("the owner can record a payment on an employee's bill", r.ok && r.invoice.balanceDue === 0 && r.invoice.payments[0].by === 'Bharat Rai', r)
 
+  // bill date: today by default, or a picked day (not future, at most a year back)
+  const base = { action: 'createInvoice', token: k, studentName: 'Date Test', phone: '3333333333', items: [{ name: 'DMIT', price: 1000 }], discountMode: 'percent', discountPercent: 0, paymentMode: 'Cash', paymentStatus: 'Paid in full' }
+  r = await post(base)
+  t('no bill date sent -> today', r.ok && r.invoice.date === '2026-10-29', r)
+  r = await post({ ...base, invoiceDate: '2026-10-20' })
+  t('a picked earlier date is used', r.ok && r.invoice.date === '2026-10-20', r)
+  const dated = r.invoice.invoiceNo
+  r = await post({ action: 'listInvoices', token: o })
+  t('the picked date is saved in the sheet', r.invoices.find((x) => x.invoiceNo === dated).date === '2026-10-20', r)
+  r = await post({ ...base, invoiceDate: '2026-10-30' })
+  t('a future bill date is refused', !r.ok && /future/.test(r.error), r)
+  r = await post({ ...base, invoiceDate: '2025-10-28' })
+  t('a date more than a year back is refused', !r.ok && /one year/.test(r.error), r)
+  r = await post({ ...base, invoiceDate: '2026-02-30' })
+  t('a date that does not exist is refused', !r.ok && /valid bill date/.test(r.error), r)
+
   console.log(`\n${pass} passed, ${bad} failed`)
   process.exit(bad ? 1 : 0)
 })()

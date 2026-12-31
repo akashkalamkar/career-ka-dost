@@ -64,7 +64,7 @@ export function Achievers() {
           </h3>
           <p className="mt-2 text-ink-soft">NEET UG and AYUSH (BAMS, BHMS, BUMS) college seats.</p>
           <div className="mt-8">
-            <CardSlider label="Medical results" items={ACHIEVERS} renderItem={achieverCard} />
+            <CardSlider label="Medical results" items={ACHIEVERS} renderItem={achieverCard} arrowTop="124px" />
           </div>
         </div>
 
@@ -75,7 +75,7 @@ export function Achievers() {
           </h3>
           <p className="mt-2 text-ink-soft">MHT CET (CAP) and JoSAA college seats.</p>
           <div className="mt-8">
-            <CardSlider label="Engineering results" items={ENGINEERING_ACHIEVERS} renderItem={achieverCard} />
+            <CardSlider label="Engineering results" items={ENGINEERING_ACHIEVERS} renderItem={achieverCard} arrowTop="124px" />
           </div>
         </div>
       </div>

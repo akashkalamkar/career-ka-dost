@@ -7,6 +7,7 @@ import { ForgotOwner } from './Forgot'
 import { ApplyLeave, LeaveRequests } from './Leaves'
 import { GenerateBill, InvoiceLog } from './Invoice'
 import { PaymentsDue } from './Payments'
+import { Revenue } from './Revenue'
 import { Expenses } from './Expenses'
 import { Holidays } from './Holidays'
 import { AllRecords, MyAttendance, PasswordForm, StaffTab, TeamReports, TeamToday } from './Panels'
@@ -150,6 +151,7 @@ function Dashboard({ session, boot, onBoot, onSignOut }) {
         { id: 'reports', label: 'Daily reports' },
         { id: 'leaves', label: pending ? `Leave requests (${pending})` : 'Leave requests' },
         { id: 'records', label: 'All records' },
+        { id: 'revenue', label: 'Revenue' },
         { id: 'payments', label: 'Payments due' },
         { id: 'expenses', label: 'Expenses' },
         { id: 'holidays', label: 'Holidays' },
@@ -219,6 +221,7 @@ function Dashboard({ session, boot, onBoot, onSignOut }) {
       {tab === 'records' ? <AllRecords token={token} boot={boot} onAuthError={onSignOut} /> : null}
       {tab === 'billing' ? <GenerateBill token={token} onAuthError={onSignOut} /> : null}
       {tab === 'invoices' ? <InvoiceLog token={token} onAuthError={onSignOut} /> : null}
+      {tab === 'revenue' && isOwner ? <Revenue token={token} onAuthError={onSignOut} /> : null}
       {tab === 'payments' ? <PaymentsDue token={token} onAuthError={onSignOut} /> : null}
       {tab === 'expenses' ? <Expenses token={token} boot={boot} onAuthError={onSignOut} /> : null}
       {tab === 'holidays' ? <Holidays token={token} boot={boot} onBoot={onBoot} onAuthError={onSignOut} /> : null}
