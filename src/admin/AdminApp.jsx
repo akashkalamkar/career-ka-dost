@@ -28,6 +28,64 @@ function useNoIndex() {
   }, [])
 }
 
+// Auto logout after 5 minutes with no use (no tap, click, typing or scrolling). The last 30 seconds show a
+// warning bar; any touch keeps the login going. The time of the last use is kept for the tab, so a refresh or a
+// laptop waking from sleep after 5 minutes also logs out. Logging out also ends the login on Google's side.
+const IDLE_MS = 5 * 60 * 1000
+const WARN_MS = 30 * 1000
+const IDLE_KEY = 'ckd-staff-last-active'
+
+function readLastActive() {
+  try {
+    return Number(sessionStorage.getItem(IDLE_KEY)) || Date.now()
+  } catch {
+    return Date.now()
+  }
+}
+
+function useIdleLogout(active, onIdle) {
+  const [left, setLeft] = useState(null) // seconds left, shown only in the last 30 seconds
+  useEffect(() => {
+    if (!active) return undefined
+    let last = readLastActive()
+    let lastSaved = 0
+    const touch = () => {
+      last = Date.now()
+      if (last - lastSaved > 5000) {
+        lastSaved = last
+        try {
+          sessionStorage.setItem(IDLE_KEY, String(last))
+        } catch {
+          /* private window: the timer still works for this page */
+        }
+      }
+    }
+    const check = () => {
+      const idle = Date.now() - last
+      if (idle >= IDLE_MS) {
+        setLeft(null)
+        try {
+          sessionStorage.removeItem(IDLE_KEY)
+        } catch {
+          /* ignore */
+        }
+        onIdle()
+      } else setLeft(idle >= IDLE_MS - WARN_MS ? Math.ceil((IDLE_MS - idle) / 1000) : null)
+    }
+    const events = ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart', 'wheel']
+    events.forEach((e) => window.addEventListener(e, touch, { passive: true }))
+    document.addEventListener('visibilitychange', check)
+    check()
+    const timer = setInterval(check, 1000)
+    return () => {
+      events.forEach((e) => window.removeEventListener(e, touch))
+      document.removeEventListener('visibilitychange', check)
+      clearInterval(timer)
+    }
+  }, [active, onIdle])
+  return active ? left : null
+}
+
 function Shell({ children }) {
   return (
     <section className="min-h-[60svh] bg-paper-2 py-14 print:min-h-0 print:bg-white print:py-0 md:py-20">
@@ -252,7 +310,25 @@ export function AdminApp() {
     setBoot(null)
   }, [update])
 
+  const idleOut = useCallback(() => {
+    signOut()
+    setView('login')
+    setNotice('You were logged out after 5 minutes with no use. Please log in again.')
+  }, [signOut])
+  const idleLeft = useIdleLogout(Boolean(session), idleOut)
+  const idleBar =
+    idleLeft !== null ? (
+      <p role="alert" className="fixed inset-x-0 bottom-0 z-50 bg-[#a40000] px-4 py-3 text-center text-sm font-extrabold text-white print:hidden">
+        No activity: you will be logged out in {idleLeft} seconds. Move the mouse or tap the screen to stay logged in.
+      </p>
+    ) : null
+
   function onLoggedIn(data) {
+    try {
+      sessionStorage.setItem(IDLE_KEY, String(Date.now()))
+    } catch {
+      /* ignore */
+    }
     update({ token: data.token, user: data.user })
     // After a normal login everything for the first screen is already in the reply.
     if (!data.user.mustChange) setBoot(data)
@@ -311,6 +387,7 @@ export function AdminApp() {
     return (
       <Shell>
         <PasswordForm forced token={session.token} onAuthError={signOut} onDone={() => update({ ...session, user: { ...session.user, mustChange: false } })} />
+        {idleBar}
       </Shell>
     )
   }
@@ -341,5 +418,10 @@ export function AdminApp() {
     )
   }
 
-  return <Dashboard session={session} boot={boot} onBoot={setBoot} onSignOut={signOut} />
+  return (
+    <>
+      <Dashboard session={session} boot={boot} onBoot={setBoot} onSignOut={signOut} />
+      {idleBar}
+    </>
+  )
 }
