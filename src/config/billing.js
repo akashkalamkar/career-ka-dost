@@ -8,13 +8,24 @@
  * intentionally shows no numbers yet.
  */
 export const SERVICES = [
-  { id: 'future-blueprint', name: 'Future Blueprint Session', price: 214 },
-  { id: 'dmit', name: 'DMIT (Test & Report Counselling)', price: 2000 },
-  { id: 'engineering-counselling', name: 'Engineering Counselling (JoSAA / MHT-CET)', price: 15000 },
-  { id: 'medical-counselling', name: 'Medical Counselling (MCC / State CET)', price: 15000 },
-  // No fixed price (depends on course, college and admission quota / on the school): staff type the amount on each bill.
-  { id: 'admission-guidance', name: 'Admission Guidance (Law / BBA / MBA / B.Sc / BCA)', price: null },
-  { id: 'school-session', name: 'School Awareness Session', price: null },
+  // Exactly the service cards on the Services page (/services), with the same names and normal prices
+  // (owner, 31 Dec 2026). DMIT is on both the After 10th and After 12th lists, so it is here once.
+  // A dated offer price is not used here: give it with the discount box on the bill.
+  // After 10th
+  { id: 'after-10th', name: 'Career counselling after 10th', price: 214 },
+  { id: 'career-dna', name: 'Career DNA Test', price: 214 },
+  { id: 'dmit', name: 'DMIT test', price: 2000 },
+  { id: 'online-counselling', name: 'Online career counselling', price: 214 },
+  { id: 'school-session', name: 'Career counselling for schools', price: null }, // price depends on the school
+  // After 12th
+  { id: 'after-12th', name: 'Career counselling after 12th', price: 214 },
+  { id: 'neet-counselling', name: 'NEET counselling', price: 15000 },
+  { id: 'josaa-counselling', name: 'JoSAA counselling (JEE)', price: 15000 },
+  { id: 'mht-cet-counselling', name: 'MHT CET counselling', price: 15000 },
+  { id: 'ayush-counselling', name: 'AYUSH counselling (BAMS, BHMS, BUMS)', price: 15000 },
+  { id: 'physiotherapy', name: 'Physiotherapy & allied health', price: 15000 },
+  { id: 'college-admission-sap', name: 'College admission guidance (SAP)', price: null }, // first discussion complimentary
+  { id: 'admission-guidance', name: 'Law, BBA, MBA admission guidance', price: null }, // depends on course, college, quota
 ]
 
 /** Shown on the printed invoice footer. */

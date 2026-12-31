@@ -77,13 +77,13 @@ function ServicePicker({ onAdd }) {
           onChange={(e) => {
             setServiceId(e.target.value)
             setHint('')
-          }} className={`${inputClass} sm:w-72`}>
+          }} className={`${inputClass} sm:w-[26rem]`}>
           {SERVICES.map((s) => (
             <option key={s.id} value={s.id}>
               {s.name} - {s.price === null ? 'enter price' : `Rs ${s.price.toLocaleString('en-IN')}`}
             </option>
           ))}
-          <option value="custom">Custom service...</option>
+          <option value="custom">Custom service (type any name and price)</option>
         </select>
       </label>
       {serviceId === 'custom' ? (
