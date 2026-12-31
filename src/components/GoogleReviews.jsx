@@ -2,13 +2,13 @@ import { GOOGLE_REVIEWS } from '../config/testimonials'
 import { SITE } from '../config/site'
 import { container } from '../config/ui'
 import { ReviewButton } from './ReviewButton'
-import { CardSlider } from './CardSlider'
+import { ReviewMarquee } from './ReviewMarquee'
 import { SectionHeading } from './SectionHeading'
 import { StarIcon } from './icons'
 
 /**
- * "Google reviews": public reviews from the Google Business Profile, as simple review cards in a CardSlider
- * (3 on a laptop, 1 on a phone, next set after 5 seconds, waits while held; newest first). Data: GOOGLE_REVIEWS in
+ * "Google reviews": public reviews from the Google Business Profile, as simple review cards in a ReviewMarquee
+ * (3 on a laptop, 1 on a phone, always gliding slowly, pauses while held, side arrows; newest first). Data: GOOGLE_REVIEWS in
  * src/config/testimonials.js. These are not testimonials; they sit in their own section, after the testimonials.
  */
 function Card({ r }) {
@@ -44,11 +44,11 @@ export function GoogleReviews() {
         />
       </div>
       <div className={container}>
-        <CardSlider
+        <ReviewMarquee
           label="Google reviews"
           items={GOOGLE_REVIEWS}
-          renderItem={(r, key) => (
-            <li key={key} className="flex py-2">
+          renderItem={(r, key, width, copy) => (
+            <li key={key} className={`flex py-2 ${width}`} aria-hidden={copy || undefined}>
               <Card r={r} />
             </li>
           )}
