@@ -11,7 +11,7 @@ export const POSTS = [
   {
     slug: "neet-ug-2027-application-form-checklist",
     seoTitle: "NEET UG 2027 Application Form: Documents Checklist",
-    seoDescription: "NEET UG 2027 form checklist: documents, photo and signature sizes, age rule, fee and mistakes to avoid, from NTA's official 2026 bulletin. Get ready before it opens.",
+    seoDescription: "NEET UG 2027 form checklist: documents, photo and signature sizes, age rule, fee and mistakes to avoid, from NTA's official 2026 bulletin.",
     title: "NEET UG 2027 application form: documents checklist, photo size and fee",
     category: "Medical",
     date: "2026-12-31",

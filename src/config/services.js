@@ -373,7 +373,7 @@ export const SERVICES = [
     slug: 'college-admission-guidance-nagpur',
     menu: 'College admission guidance (SAP)',
     title: 'College Admission Guidance in Nagpur & Maharashtra: CKD SAP',
-    description: 'CKD Smart Admission Program: college admission guidance in Nagpur and online across Maharashtra and India. Shortlisting, backup plan. First counselling discussion complimentary.',
+    description: 'CKD Smart Admission Program: college admission guidance in Nagpur and online across India, with shortlisting and a backup plan. First discussion complimentary.',
     eyebrow: 'Smart Admission Program (SAP)',
     h1: 'College admission guidance in Nagpur and online',
     intro: 'From stream and course choice to a realistic college list, a backup plan and every step of the admission process, with parents included at every stage. The first counselling discussion is complimentary. For families across Maharashtra and India: at our Sitabuldi, Nagpur office or online, in English, Hindi or Marathi.',
