@@ -164,7 +164,7 @@ export const SERVICES = [
       ['What if I do not get a seat in Round 1?', 'You can usually take part in the next rounds, as long as you stay registered and follow the instructions for each round. Seats also open up when students leave them, so a careful, wide choice list matters in every round.'],
       ['Should I choose a government or a private medical college?', 'Government colleges cost far less - for 2025-26 the official MBBS fee for open category was ₹1,62,100 a year, against about ₹6.2 lakh to ₹15.6 lakh a year in private colleges. Compare them in our [government vs private MBBS guide](/blog/government-vs-private-mbbs-maharashtra-fees).'],
     ],
-    blog: [
+    blog: ['neet-ug-2027-application-form-checklist', 
       'maharashtra-neet-counselling-state-quota-mbbs-bams-bds',
       'medical-colleges-in-nagpur-mbbs-bds-bams',
       'how-to-fill-maharashtra-neet-option-form',
