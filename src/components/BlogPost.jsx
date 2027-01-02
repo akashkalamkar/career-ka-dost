@@ -139,7 +139,7 @@ export function BlogPost({ slug }) {
   const headings = (body || []).filter((b) => b.type === 'h').map((b) => b.text)
 
   return (
-    <article ref={articleRef} className="py-16 md:py-24">
+    <article ref={articleRef} lang={post.lang || undefined} className="py-16 md:py-24">
       <ReadingProgress target={articleRef} />
       <div className={`${container} grid gap-12 lg:grid-cols-12`}>
         <div className="min-w-0 lg:col-span-8">

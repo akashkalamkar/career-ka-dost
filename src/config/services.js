@@ -297,7 +297,7 @@ export const SERVICES = [
       ["Do you provide career guidance for students after 10th in Nagpur?", "Yes. Career guidance after 10th is one of our main services. We compare Science, Commerce and Arts for each student and explain the career options after 10th."],
       ["What are the career options after 10th, and can counselling help me choose?", "After 10th you can choose Science, Commerce or Arts in Class 11, or routes such as diploma courses. Career options after 10th counselling in Nagpur helps you compare them using your interests, aptitude and marks. Read our guide on how to choose a stream after 10th."],
     ],
-    blog: ['how-to-choose-a-stream-after-class-10', 'fyjc-11th-admission-nagpur', 'confused-about-career-what-to-do'],
+    blog: ['polytechnic-diploma-admission-maharashtra-after-10th', 'fyjc-11th-admission-nagpur', 'how-to-choose-a-stream-after-class-10', 'confused-about-career-what-to-do'],
   },
   {
     slug: 'online-career-counselling-maharashtra',
