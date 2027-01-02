@@ -56,7 +56,7 @@ export const SERVICES = [
       ["Which engineering admission guidance is best for MHT CET students?", "Look for a service that builds your college list from previous years' official cut-offs, helps you fill the CAP option form carefully and supports you after every round. Our guide on how to choose JEE and JoSAA counselling guidance lists the questions to ask any counsellor."],
       ["Do you offer engineering career counselling in Nagpur?", "Yes. We help students choose an engineering branch and college, and then guide them through MHT CET CAP rounds and JoSAA, in person at our Sitabuldi, Nagpur office or online."],
     ],
-    blog: ['engineering-college-fees-nagpur-2026-27', 'pharmacy-colleges-in-nagpur-b-pharm-admission', 'mht-cet-2027-exam-date-registration-syllabus', 'engineering-colleges-in-nagpur-admission', 'mht-cet-cap-round-process-maharashtra-engineering-admission', 'how-to-choose-jee-josaa-counselling-guidance'],
+    blog: ['exam-calendar-2027-maharashtra', 'engineering-college-fees-nagpur-2026-27', 'pharmacy-colleges-in-nagpur-b-pharm-admission', 'mht-cet-2027-exam-date-registration-syllabus', 'engineering-colleges-in-nagpur-admission', 'mht-cet-cap-round-process-maharashtra-engineering-admission', 'how-to-choose-jee-josaa-counselling-guidance'],
   },
   {
     slug: 'josaa-counselling-nagpur',
@@ -107,7 +107,7 @@ export const SERVICES = [
       ["Where can I check the JoSAA registration and schedule?", "On the official portal, josaa.nic.in. The schedule, rounds and rules are announced every year."],
       ["What is the fee for JoSAA counselling guidance in Nagpur?", "Our Engineering Counselling fee, which covers JoSAA and MHT CET, is on the services and fees page and is confirmed with you before you pay."],
     ],
-    blog: ['engineering-college-fees-nagpur-2026-27', 'josaa-counselling-explained-for-parents', 'how-to-choose-jee-josaa-counselling-guidance', 'mht-cet-cap-round-process-maharashtra-engineering-admission'],
+    blog: ['exam-calendar-2027-maharashtra', 'engineering-college-fees-nagpur-2026-27', 'josaa-counselling-explained-for-parents', 'how-to-choose-jee-josaa-counselling-guidance', 'mht-cet-cap-round-process-maharashtra-engineering-admission'],
   },
   {
     slug: 'neet-counselling-maharashtra',
@@ -164,7 +164,7 @@ export const SERVICES = [
       ['What if I do not get a seat in Round 1?', 'You can usually take part in the next rounds, as long as you stay registered and follow the instructions for each round. Seats also open up when students leave them, so a careful, wide choice list matters in every round.'],
       ['Should I choose a government or a private medical college?', 'Government colleges cost far less - for 2025-26 the official MBBS fee for open category was ₹1,62,100 a year, against about ₹6.2 lakh to ₹15.6 lakh a year in private colleges. Compare them in our [government vs private MBBS guide](/blog/government-vs-private-mbbs-maharashtra-fees).'],
     ],
-    blog: ['bsc-nursing-admission-maharashtra-2027', 'neet-ug-2027-application-form-checklist', 
+    blog: ['bams-bhms-fees-maharashtra-2026-27', 'exam-calendar-2027-maharashtra', 'bsc-nursing-admission-maharashtra-2027', 'neet-ug-2027-application-form-checklist', 
       'maharashtra-neet-counselling-state-quota-mbbs-bams-bds',
       'medical-colleges-in-nagpur-mbbs-bds-bams',
       'how-to-fill-maharashtra-neet-option-form',
@@ -365,7 +365,7 @@ export const SERVICES = [
       ['Do you offer this guidance online?', 'Yes, for students anywhere in Maharashtra or India.'],
       ["Do you offer college and course selection counselling in Nagpur?", "Yes. We help you choose the right course and college, understand eligibility and the admission process, and prepare documents, for Law, BBA, MBA, B.Sc, BCA and other degrees."],
     ],
-    blog: ['what-to-do-after-12th-commerce', 'what-to-do-after-12th-arts', 'questions-to-ask-before-choosing-a-college'],
+    blog: ['bba-bca-admission-maharashtra-2027', 'what-to-do-after-12th-commerce', 'what-to-do-after-12th-arts', 'questions-to-ask-before-choosing-a-college'],
   },
   {
     // CKD Smart Admission Program (SAP): GBP product 5 ("College Admission Guidance in Nagpur - CKD SAP").
@@ -439,7 +439,7 @@ export const SERVICES = [
       ["What are the career options after 12th, and can counselling in Nagpur help me choose?", "The career options after 12th depend on your stream and scores: engineering, medicine, pharmacy, law, management, design, pure sciences and many more. Career options after 12th counselling in Nagpur helps you compare them with facts and plan the entrance exams and admission steps."],
       ["Do you offer college and course selection counselling in Nagpur?", "Yes. We help you shortlist courses and colleges, compare fees and eligibility, and complete the admission steps."],
     ],
-    blog: ['agriculture-admission-maharashtra-after-12th', 'pharmacy-colleges-in-nagpur-b-pharm-admission', 'bsc-nursing-admission-maharashtra-2027', 'what-to-do-after-12th', 'career-options-after-12th-science-pcm-pcb', 'what-to-do-after-12th-commerce'],
+    blog: ['bba-bca-admission-maharashtra-2027', 'exam-calendar-2027-maharashtra', 'agriculture-admission-maharashtra-after-12th', 'pharmacy-colleges-in-nagpur-b-pharm-admission', 'bsc-nursing-admission-maharashtra-2027', 'what-to-do-after-12th', 'career-options-after-12th-science-pcm-pcb', 'what-to-do-after-12th-commerce'],
   },
   {
     slug: 'ayush-counselling-bams-bhms-bums',
@@ -473,7 +473,7 @@ export const SERVICES = [
       ['Is BAMS or BHMS a good choice if I miss MBBS?', 'They are full professional degrees with their own careers in practice, hospitals, research and the wellness sector. We help you compare them honestly with your interests and budget.'],
       ['Do you guarantee admission?', 'No. Allotment depends on merit, category and seat availability. We help you make the best choices with the facts available.'],
     ],
-    blog: ['bhms-admission-maharashtra-neet', 'medical-colleges-in-nagpur-mbbs-bds-bams', 'maharashtra-neet-counselling-rounds-explained'],
+    blog: ['bams-bhms-fees-maharashtra-2026-27', 'bhms-admission-maharashtra-neet', 'medical-colleges-in-nagpur-mbbs-bds-bams', 'maharashtra-neet-counselling-rounds-explained'],
   },
   {
     slug: 'physiotherapy-bpth-admission-guidance',
@@ -507,7 +507,7 @@ export const SERVICES = [
       ['Do you guide paramedical admissions too?', 'Yes. Along with physiotherapy (BPTh), we guide admission to paramedical and allied health courses such as BOTh, BASLP, B.P&O and BNYS through the Maharashtra State CET Cell rounds: seats, cut-offs, college selection and choice filling.'],
       ['Do you guarantee admission?', 'No. Allotment depends on merit, category and seat availability. We help you make the best choices with the facts available.'],
     ],
-    blog: ['bsc-nursing-admission-maharashtra-2027', 'maharashtra-neet-counselling-state-quota-mbbs-bams-bds', 'career-options-after-12th-science-pcm-pcb', 'questions-to-ask-before-choosing-a-college'],
+    blog: ['physiotherapy-colleges-in-nagpur-bpth', 'bsc-nursing-admission-maharashtra-2027', 'maharashtra-neet-counselling-state-quota-mbbs-bams-bds', 'career-options-after-12th-science-pcm-pcb', 'questions-to-ask-before-choosing-a-college'],
   },
   {
     slug: 'career-counselling-vidarbha',
